@@ -306,7 +306,7 @@ h2{
 .univers-section{
     background:
     linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
-    url("univers1.jpg");
+    url("logo-novatech.png");
 
     background-size:cover;
     background-position:center;
@@ -927,7 +927,7 @@ h2{
 }
 
 .banner-univers{
-    background:url("univers-banner.jpg") center/cover no-repeat;
+    background:url("novatech.png") center/cover no-repeat;
 }
 
 /* BOUTON UNIVERS FORAGE WATER */
