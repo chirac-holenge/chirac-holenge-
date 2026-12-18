@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NOVATECH GROUP - Administration</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f9;
+    color: #172b46;
+}
+
+header {
+    background: linear-gradient(135deg, #061b38, #0754a0);
+    color: white;
+    padding: 25px 20px;
+}
+
+header h1 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #c7ddf5;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px 15px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.card .icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.card strong {
+    display: block;
+    font-size: 27px;
+    margin-top: 8px;
+    color: #0754a0;
+}
+
+.section {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.section h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.section p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.action {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #0754a0;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 16px;
+    text-decoration: none;
+}
+
+.action.secondary {
+    background: #e6f0fb;
+    color: #0754a0;
+}
+
+.notice {
+    background: #fff7df;
+    color: #79520a;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 400px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌐 NOVATECH GROUP</h1>
+    <p>Centre de gestion et d'administration</p>
+</header>
+
+<main class="container">
+
+    <div class="welcome">
+        <h2>Bienvenue, Administrateur 👋</h2>
+        <p>
+            Gérez les travailleurs et les programmes
+            de votre entreprise depuis cet espace.
+        </p>
+    </div>
+
+    <div class="notice">
+        🔐 Espace réservé à l'administrateur.
+        La connexion sécurisée sera activée avant
+        la mise en service de cet espace.
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">👥</div>
+            <h3>Travailleurs</h3>
+            <strong>—</strong>
+        </div>
+
+        <div class="card">
+            <div class="icon">📅</div>
+            <h3>Programmes publiés</h3>
+            <strong>—</strong>
+        </div>
+
+    </div>
+
+    <section class="section">
+        <h2>👤 Gestion des travailleurs</h2>
+        <p>
+            Enregistrez les numéros de téléphone
+            des travailleurs autorisés à accéder
+            à NOVATECH WORKSPACE.
+        </p>
+
+        <button class="action" type="button">
+            + AJOUTER UN TRAVAILLEUR
+        </button>
+    </section>
+
+    <section class="section">
+        <h2>📋 Programmation hebdomadaire</h2>
+        <p>
+            Préparez et publiez les activités
+            de l'entreprise pour chaque jour
+            de la semaine.
+        </p>
+
+        <button class="action" type="button">
+            + CRÉER UN PROGRAMME
+        </button>
+    </section>
+
+    <section class="section">
+        <h2>🔑 Sécurité des accès</h2>
+        <p>
+            Gérez le mot de passe commun
+            des travailleurs et les autorisations
+            d'accès à l'espace professionnel.
+        </p>
+
+        <button class="action secondary" type="button">
+            GÉRER LES ACCÈS
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 NOVATECH GROUP SARL
+    <br>Administration officielle
+</footer>
+
+</body>
+</html>
