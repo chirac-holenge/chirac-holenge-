@@ -177,5 +177,40 @@ et solutions durables en ressources hydriques.
 <!-- SCRIPT MENU -->
 <script src="menu.js"></script>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+(async function () {
+
+    const { data: sessionData } =
+        await supabaseClient.auth.getSession();
+
+    const session = sessionData.session;
+
+    if (!session) {
+        window.location.replace("admin-login.html");
+        return;
+    }
+
+    const { data: profil, error } = await supabaseClient
+        .from("profils")
+        .select("role")
+        .eq("id", session.user.id)
+        .maybeSingle();
+
+    if (error || !profil || profil.role !== "admin") {
+        await supabaseClient.auth.signOut();
+        window.location.replace("admin-login.html");
+        return;
+    }
+
+    console.log("Administrateur NOVATECH authentifié.");
+
+})();
+</script>
+
+
 </body>
 </html>
