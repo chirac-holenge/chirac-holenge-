@@ -7,280 +7,258 @@
 <title>Tableau de bord | NOVATECH GROUP</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: #f1f5f9;
-  color: #172554;
-}
-
-header {
-  background: linear-gradient(120deg, #071a3d, #075985);
-  color: white;
-  padding: 25px 6%;
-}
-
-header h1 {
-  font-size: 23px;
-  margin-bottom: 8px;
-}
-
-header p {
-  color: #cbd5e1;
-  font-size: 14px;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-.logout {
-  background: white;
-  color: #075985;
-  padding: 11px 17px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 13px;
-}
-
-main {
-  width: 92%;
-  max-width: 1100px;
-  margin: 30px auto;
-}
-
-.welcome {
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
-  margin-bottom: 25px;
-  box-shadow: 0 5px 20px #00000008;
-}
-
-.welcome h2 {
-  margin-bottom: 10px;
-  color: #0c4a6e;
-}
-
-.welcome p {
-  color: #64748b;
-  line-height: 1.6;
-}
-
-.section-title {
-  margin: 25px 0 15px;
-  font-size: 20px;
-}
-
-.days {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-}
-
-.day {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  border-left: 4px solid #0284c7;
-  box-shadow: 0 5px 18px #00000008;
-  min-height: 125px;
-}
-
-.day h3 {
-  color: #0369a1;
-  margin-bottom: 12px;
-}
-
-.day p {
-  color: #64748b;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.empty {
-  color: #94a3b8;
-  font-style: italic;
-}
-
-.announcement {
-  background: #e0f2fe;
-  border: 1px solid #bae6fd;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 25px;
-  line-height: 1.7;
-}
-
-.announcement h3 {
-  color: #075985;
-  margin-bottom: 8px;
-}
-
-/* ESPACE ADMINISTRATEUR */
-
-.admin-section {
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
-  margin-top: 25px;
-  text-align: center;
-  box-shadow: 0 5px 20px #00000008;
-}
-
-.admin-section h2 {
-  color: #0c4a6e;
-  margin-bottom: 10px;
-}
-
-.admin-section p {
-  color: #64748b;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.admin-button {
-  display: block;
-  background: linear-gradient(120deg, #071a3d, #075985);
-  color: white;
-  padding: 16px;
-  border-radius: 10px;
-  margin-top: 18px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.admin-button:hover {
-  opacity: 0.9;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #64748b;
-  font-size: 13px;
-}
-
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 20px;
-  }
-
-  .welcome {
-    padding: 20px;
-  }
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f5f9;color:#172554}
+header{background:linear-gradient(120deg,#071a3d,#075985);color:white;padding:25px 6%}
+header h1{font-size:23px;margin-bottom:8px}
+header p{color:#cbd5e1;font-size:14px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-top:20px}
+.logout{background:white;color:#075985;padding:11px 17px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:13px;border:0;cursor:pointer}
+main{width:92%;max-width:1100px;margin:30px auto}
+.welcome{background:white;padding:25px;border-radius:14px;margin-bottom:25px;box-shadow:0 5px 20px #00000008}
+.welcome h2{margin-bottom:10px;color:#0c4a6e}
+.welcome p{color:#64748b;line-height:1.6}
+.section-title{margin:25px 0 15px;font-size:20px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.day{background:white;padding:20px;border-radius:12px;border-left:4px solid #0284c7;box-shadow:0 5px 18px #00000008;min-height:125px}
+.day h3{color:#0369a1;margin-bottom:12px}
+.program{border-top:1px solid #e2e8f0;padding-top:12px;margin-top:12px}
+.program strong{display:block;color:#0c4a6e;margin-bottom:7px}
+.program p{color:#64748b;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.program small{display:block;color:#0369a1;margin-top:7px}
+.empty{color:#94a3b8;font-style:italic;font-size:14px;line-height:1.6}
+.announcement{background:#e0f2fe;border:1px solid #bae6fd;padding:20px;border-radius:12px;margin-top:25px;line-height:1.7}
+.announcement h3{color:#075985;margin-bottom:8px}
+.admin-section{background:white;padding:25px;border-radius:14px;margin-top:25px;text-align:center;box-shadow:0 5px 20px #00000008}
+.admin-section h2{color:#0c4a6e;margin-bottom:10px}
+.admin-section p{color:#64748b;font-size:14px;line-height:1.6}
+.admin-button{display:block;background:linear-gradient(120deg,#071a3d,#075985);color:white;padding:16px;border-radius:10px;margin-top:18px;text-decoration:none;font-weight:bold;font-size:14px}
+footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
+.status{padding:14px;background:#fff7ed;color:#9a3412;border-radius:9px;margin:15px 0;line-height:1.5;font-size:14px}
+@media(max-width:600px){header h1{font-size:20px}.welcome{padding:20px}}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>NOVATECH GROUP</h1>
-  <p>Espace de travail des collaborateurs</p>
+<h1>NOVATECH GROUP</h1>
+<p>Espace de travail des collaborateurs</p>
 
-  <div class="topbar">
-    <span>📊 Tableau de bord</span>
-    <a href="workspace.html" class="logout">
-      Se déconnecter
-    </a>
-  </div>
+<div class="topbar">
+<span>📊 Tableau de bord</span>
+<button class="logout" id="logoutBtn">Se déconnecter</button>
+</div>
 </header>
 
 <main>
 
-  <section class="welcome">
-    <h2>Bienvenue dans votre espace de travail !</h2>
-    <p>
-      Retrouvez ici les programmes, les activités,
-      les horaires et les annonces officielles
-      de NOVATECH GROUP.
-    </p>
-  </section>
+<section class="welcome">
+<h2>Bienvenue dans votre espace de travail !</h2>
+<p>
+Retrouvez ici les programmes, les activités,
+les horaires et les annonces officielles
+de NOVATECH GROUP.
+</p>
+</section>
 
-  <h2 class="section-title">📅 Programme de la semaine</h2>
+<div id="status" class="status">
+Vérification de votre accès...
+</div>
 
-  <section class="days">
+<h2 class="section-title">📅 Programme de la semaine</h2>
 
-    <div class="day">
-      <h3>Lundi</h3>
-      <p class="empty">Aucun programme publié.</p>
-    </div>
+<section class="days" id="days">
 
-    <div class="day">
-      <h3>Mardi</h3>
-      <p class="empty">Aucun programme publié.</p>
-    </div>
+<div class="day" data-day="Lundi"><h3>Lundi</h3><p class="empty">Chargement...</p></div>
+<div class="day" data-day="Mardi"><h3>Mardi</h3><p class="empty">Chargement...</p></div>
+<div class="day" data-day="Mercredi"><h3>Mercredi</h3><p class="empty">Chargement...</p></div>
+<div class="day" data-day="Jeudi"><h3>Jeudi</h3><p class="empty">Chargement...</p></div>
+<div class="day" data-day="Vendredi"><h3>Vendredi</h3><p class="empty">Chargement...</p></div>
+<div class="day" data-day="Samedi"><h3>Samedi</h3><p class="empty">Chargement...</p></div>
+<div class="day" data-day="Dimanche"><h3>Dimanche</h3><p class="empty">Chargement...</p></div>
 
-    <div class="day">
-      <h3>Mercredi</h3>
-      <p class="empty">Aucun programme publié.</p>
-    </div>
+</section>
 
-    <div class="day">
-      <h3>Jeudi</h3>
-      <p class="empty">Aucun programme publié.</p>
-    </div>
+<section class="announcement">
+<h3>📢 Annonces de la direction</h3>
+<p>
+Bienvenue dans l'espace officiel des collaborateurs
+de NOVATECH GROUP. Consultez régulièrement cette
+rubrique pour recevoir les informations importantes.
+</p>
+</section>
 
-    <div class="day">
-      <h3>Vendredi</h3>
-      <p class="empty">Aucun programme publié.</p>
-    </div>
-
-    <div class="day">
-      <h3>Samedi</h3>
-      <p class="empty">Aucun programme publié.</p>
-    </div>
-
-    <div class="day">
-      <h3>Dimanche</h3>
-      <p class="empty">Aucun programme publié.</p>
-    </div>
-
-  </section>
-
-  <section class="announcement">
-    <h3>📢 Annonces de la direction</h3>
-    <p>
-      Bienvenue dans l'espace officiel des collaborateurs
-      de NOVATECH GROUP. Consultez régulièrement cette
-      rubrique pour recevoir les informations importantes.
-    </p>
-  </section>
-
-  <!-- ACCÈS ADMINISTRATEUR -->
-
-  <section class="admin-section">
-    <h2>🔐 Espace administrateur</h2>
-
-    <p>
-      Cet espace est réservé à la direction de NOVATECH GROUP.
-      Une authentification administrateur est nécessaire
-      pour accéder à la gestion de la plateforme.
-    </p>
-
-    <a href="admin-login.html" class="admin-button">
-      ACCÉDER À L'ESPACE ADMINISTRATEUR
-    </a>
-  </section>
+<section class="admin-section">
+<h2>🔐 Espace administrateur</h2>
+<p>
+Cet espace est réservé à la direction de NOVATECH GROUP.
+Une authentification administrateur est nécessaire
+pour accéder à la gestion de la plateforme.
+</p>
+<a href="admin-login.html" class="admin-button">
+ACCÉDER À L'ESPACE ADMINISTRATEUR
+</a>
+</section>
 
 </main>
 
 <footer>
-  © 2026 NOVATECH GROUP — Espace réservé aux collaborateurs.
+© 2026 NOVATECH GROUP — Espace réservé aux collaborateurs.
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const statusBox = document.getElementById("status");
+const logoutBtn = document.getElementById("logoutBtn");
+
+function afficherErreur(message){
+    statusBox.textContent = message;
+    statusBox.style.display = "block";
+}
+
+function afficherHeures(programme){
+    if(!programme.heure_debut && !programme.heure_fin) return "";
+
+    const debut = programme.heure_debut
+        ? programme.heure_debut.slice(0,5) : "";
+
+    const fin = programme.heure_fin
+        ? programme.heure_fin.slice(0,5) : "";
+
+    return debut && fin ? debut + " - " + fin : debut || fin;
+}
+
+async function chargerProgrammes(){
+    const {data, error} = await supabaseClient
+        .from("programmes")
+        .select("titre,jour,description,heure_debut,heure_fin")
+        .eq("publie", true);
+
+    if(error){
+        console.error(error);
+        afficherErreur("Impossible de charger les programmes. Veuillez réessayer.");
+        return;
+    }
+
+    document.querySelectorAll(".day").forEach(carte => {
+        const jour = carte.dataset.day;
+        const programmes = data.filter(p => p.jour === jour);
+
+        carte.querySelectorAll(".program, .empty").forEach(el => el.remove());
+
+        if(programmes.length === 0){
+            const vide = document.createElement("p");
+            vide.className = "empty";
+            vide.textContent = "Aucun programme publié.";
+            carte.appendChild(vide);
+            return;
+        }
+
+        programmes.forEach(p => {
+            const bloc = document.createElement("div");
+            bloc.className = "program";
+
+            const titre = document.createElement("strong");
+            titre.textContent = p.titre;
+
+            bloc.appendChild(titre);
+
+            if(p.description){
+                const description = document.createElement("p");
+                description.textContent = p.description;
+                bloc.appendChild(description);
+            }
+
+            const heures = afficherHeures(p);
+
+            if(heures){
+                const horaire = document.createElement("small");
+                horaire.textContent = "🕒 " + heures;
+                bloc.appendChild(horaire);
+            }
+
+            carte.appendChild(bloc);
+        });
+    });
+}
+
+async function verifierAcces(){
+    try{
+        const {data: sessionData, error: sessionError} =
+            await supabaseClient.auth.getSession();
+
+        if(sessionError) throw sessionError;
+
+        const user = sessionData.session?.user;
+
+        if(!user){
+            window.location.replace("workspace.html");
+            return;
+        }
+
+        const {data: profil, error: profilError} =
+            await supabaseClient
+                .from("profils")
+                .select("role")
+                .eq("id", user.id)
+                .maybeSingle();
+
+        if(profilError) throw profilError;
+
+        if(!profil || profil.role !== "travailleur"){
+            await supabaseClient.auth.signOut();
+            window.location.replace("workspace.html");
+            return;
+        }
+
+        const {data: travailleur, error: travailleurError} =
+            await supabaseClient
+                .from("travailleurs")
+                .select("actif")
+                .eq("auth_user_id", user.id)
+                .maybeSingle();
+
+        if(travailleurError) throw travailleurError;
+
+        if(!travailleur || travailleur.actif !== true){
+            await supabaseClient.auth.signOut();
+            window.location.replace("workspace.html");
+            return;
+        }
+
+        statusBox.textContent = "Accès autorisé. Bienvenue dans votre espace professionnel.";
+        statusBox.style.background = "#dcfce7";
+        statusBox.style.color = "#166534";
+
+        await chargerProgrammes();
+
+    }catch(error){
+        console.error(error);
+        afficherErreur("Erreur de vérification : " + error.message);
+    }
+}
+
+logoutBtn.addEventListener("click", async function(){
+    logoutBtn.disabled = true;
+    logoutBtn.textContent = "Déconnexion...";
+
+    const {error} = await supabaseClient.auth.signOut();
+
+    if(error){
+        afficherErreur("La déconnexion a échoué. Réessayez.");
+        logoutBtn.disabled = false;
+        logoutBtn.textContent = "Se déconnecter";
+        return;
+    }
+
+    window.location.replace("workspace.html");
+});
+
+verifierAcces();
+</script>
 
 </body>
 </html>
