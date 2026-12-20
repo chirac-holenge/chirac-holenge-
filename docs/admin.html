@@ -37,10 +37,10 @@ textarea{min-height:100px;resize:vertical}
 .worker{padding:13px 0;border-bottom:1px solid #e2e8f0;font-size:14px;line-height:1.6}
 .worker:last-child{border:0}
 .worker small{color:#64748b}
-.programme{padding:15px 0;border-bottom:1px solid #e2e8f0}
-.programme:last-child{border:0}
-.programme h3{font-size:16px;color:#0754a0;margin-bottom:7px}
-.programme p{margin:6px 0;white-space:pre-wrap}
+.programme,.annonce{padding:15px 0;border-bottom:1px solid #e2e8f0}
+.programme:last-child,.annonce:last-child{border:0}
+.programme h3,.annonce h3{font-size:16px;color:#0754a0;margin-bottom:7px}
+.programme p,.annonce p{margin:6px 0;white-space:pre-wrap}
 .statut{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;margin-top:7px;background:#e2e8f0;color:#334155}
 .publie{background:#dcfce7;color:#166534}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -65,7 +65,7 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
 
 <div class="welcome">
 <h2>Bienvenue, Administrateur 👋</h2>
-<p>Gérez les travailleurs et les programmes de votre entreprise.</p>
+<p>Gérez les travailleurs, les programmes et les annonces de votre entreprise.</p>
 </div>
 
 <div class="cards">
@@ -80,6 +80,8 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
 <strong id="nombreProgrammes">...</strong>
 </div>
 </div>
+
+<!-- GESTION DES TRAVAILLEURS -->
 
 <section class="section">
 <h2>👤 Gestion des travailleurs</h2>
@@ -118,6 +120,8 @@ Le mot de passe choisi sera celui que le travailleur utilisera pour ses connexio
 <h2>📋 Travailleurs enregistrés</h2>
 <div id="listeTravailleurs">Chargement des travailleurs...</div>
 </section>
+
+<!-- PROGRAMMATION HEBDOMADAIRE -->
 
 <section class="section">
 <h2>📅 Programmation hebdomadaire</h2>
@@ -162,14 +166,8 @@ Le mot de passe choisi sera celui que le travailleur utilisera pour ses connexio
 <option value="true">Publier pour les travailleurs</option>
 </select>
 
-<button class="action" id="boutonEnregistrer" type="submit">
-ENREGISTRER LE PROGRAMME
-</button>
-
-<button class="action secondary" id="annulerProgramme" type="button">
-ANNULER
-</button>
-
+<button class="action" id="boutonEnregistrer" type="submit">ENREGISTRER LE PROGRAMME</button>
+<button class="action secondary" id="annulerProgramme" type="button">ANNULER</button>
 </form>
 
 <div id="messageProgramme" class="message"></div>
@@ -177,8 +175,53 @@ ANNULER
 
 <h3 style="margin-top:25px;margin-bottom:12px">📋 Tous les programmes</h3>
 <div id="listeProgrammes">Chargement des programmes...</div>
-
 </section>
+
+<!-- GESTION DES ANNONCES -->
+
+<section class="section">
+<h2>📢 Gestion des annonces</h2>
+<p>Communiquez les informations importantes à tous les travailleurs de NOVATECH GROUP.</p>
+
+<button class="action" id="ouvrirAnnonce" type="button">
++ CRÉER UNE ANNONCE
+</button>
+
+<div class="formulaire" id="formulaireAnnonce">
+<h3 id="titreFormAnnonce">Nouvelle annonce</h3>
+
+<form id="formAnnonce">
+
+<label for="titreAnnonce">Titre de l'annonce</label>
+<input id="titreAnnonce" type="text" placeholder="Ex : Information importante" required>
+
+<label for="messageAnnonce">Message à transmettre</label>
+<textarea id="messageAnnonce" placeholder="Écrivez ici votre annonce pour les travailleurs..." required></textarea>
+
+<label for="publicationAnnonce">État de l'annonce</label>
+<select id="publicationAnnonce" required>
+<option value="false">Enregistrer comme brouillon</option>
+<option value="true">Publier pour les travailleurs</option>
+</select>
+
+<button class="action" id="boutonEnregistrerAnnonce" type="submit">
+ENREGISTRER L'ANNONCE
+</button>
+
+<button class="action secondary" id="annulerAnnonce" type="button">
+ANNULER
+</button>
+
+</form>
+
+<div id="messageAnnonceStatut" class="message"></div>
+</div>
+
+<h3 style="margin-top:25px;margin-bottom:12px">📋 Toutes les annonces</h3>
+<div id="listeAnnonces">Chargement des annonces...</div>
+</section>
+
+<!-- SÉCURITÉ -->
 
 <section class="section">
 <h2>🔐 Sécurité des accès</h2>
@@ -202,23 +245,30 @@ Administration officielle
 (async function(){
 
 const {data:sessionData,error:sessionError} =
-    await supabaseClient.auth.getSession();
+await supabaseClient.auth.getSession();
 
 if(sessionError || !sessionData.session){
-    window.location.replace("admin-login.html");
-    return;
+window.location.replace("admin-login.html");
+return;
 }
 
 const {data:profil,error:erreurProfil} = await supabaseClient
-    .from("profils")
-    .select("role")
-    .eq("id",sessionData.session.user.id)
-    .maybeSingle();
+.from("profils")
+.select("role")
+.eq("id",sessionData.session.user.id)
+.maybeSingle();
 
 if(erreurProfil || !profil || profil.role !== "admin"){
-    await supabaseClient.auth.signOut();
-    window.location.replace("admin-login.html");
-    return;
+await supabaseClient.auth.signOut();
+window.location.replace("admin-login.html");
+return;
+}
+
+/* FONCTION POUR AFFICHER LES MESSAGES */
+
+function afficherMessage(element,texte,type){
+element.textContent = texte;
+element.className = "message " + type;
 }
 
 /* GESTION DES TRAVAILLEURS */
@@ -228,107 +278,110 @@ const messageTravailleur = document.getElementById("messageTravailleur");
 const boutonCreer = document.getElementById("boutonCreer");
 
 document.getElementById("ouvrirFormulaire").onclick = function(){
-    formulaireTravailleur.classList.add("visible");
+formulaireTravailleur.classList.add("visible");
 };
 
 document.getElementById("fermerFormulaire").onclick = function(){
-    formulaireTravailleur.classList.remove("visible");
+formulaireTravailleur.classList.remove("visible");
 };
-
-function afficherMessage(element,texte,type){
-    element.textContent = texte;
-    element.className = "message " + type;
-}
 
 async function chargerTravailleurs(){
 
-    const {data:travailleurs,error} = await supabaseClient
-        .from("travailleurs")
-        .select("id,nom,telephone,actif,date_creation")
-        .order("date_creation",{ascending:false});
+const {data:travailleurs,error} = await supabaseClient
+.from("travailleurs")
+.select("id,nom,telephone,actif,date_creation")
+.order("date_creation",{ascending:false});
 
-    if(error){
-        document.getElementById("listeTravailleurs").textContent =
-            "Impossible de charger les travailleurs.";
-        return;
-    }
+if(error){
+document.getElementById("listeTravailleurs").textContent =
+"Impossible de charger les travailleurs.";
+return;
+}
 
-    document.getElementById("nombreTravailleurs").textContent =
-        travailleurs.length;
+document.getElementById("nombreTravailleurs").textContent =
+travailleurs.length;
 
-    const liste = document.getElementById("listeTravailleurs");
-    liste.replaceChildren();
+const liste = document.getElementById("listeTravailleurs");
+liste.replaceChildren();
 
-    if(travailleurs.length === 0){
-        liste.textContent = "Aucun travailleur enregistré.";
-        return;
-    }
+if(travailleurs.length === 0){
+liste.textContent = "Aucun travailleur enregistré.";
+return;
+}
 
-    travailleurs.forEach(function(t){
-        const ligne = document.createElement("div");
-        ligne.className = "worker";
+travailleurs.forEach(function(t){
 
-        const nom = document.createElement("strong");
-        nom.textContent = t.nom;
+const ligne = document.createElement("div");
+ligne.className = "worker";
 
-        const telephone = document.createElement("div");
-        telephone.textContent = t.telephone;
+const nom = document.createElement("strong");
+nom.textContent = t.nom;
 
-        const statut = document.createElement("small");
-        statut.textContent = t.actif ? "Compte actif" : "Compte désactivé";
+const telephone = document.createElement("div");
+telephone.textContent = t.telephone;
 
-        ligne.append(nom,telephone,statut);
-        liste.appendChild(ligne);
-    });
+const statut = document.createElement("small");
+statut.textContent = t.actif ? "Compte actif" : "Compte désactivé";
+
+ligne.append(nom,telephone,statut);
+liste.appendChild(ligne);
+
+});
 }
 
 document.getElementById("formTravailleur").addEventListener("submit",async function(e){
 
-    e.preventDefault();
+e.preventDefault();
 
-    const nom = document.getElementById("nom").value.trim();
-    const telephone = document.getElementById("telephone").value.replace(/[ \-().]/g,"");
-    const motDePasse = document.getElementById("motDePasse").value;
+const nom = document.getElementById("nom").value.trim();
+const telephone = document.getElementById("telephone").value.replace(/[ \-().]/g,"");
+const motDePasse = document.getElementById("motDePasse").value;
 
-    if(!/^\+243\d{9}$/.test(telephone)){
-        afficherMessage(messageTravailleur,"Le numéro doit respecter le format +243XXXXXXXXX.","erreur");
-        return;
-    }
+if(!/^\+243\d{9}$/.test(telephone)){
+afficherMessage(messageTravailleur,"Le numéro doit respecter le format +243XXXXXXXXX.","erreur");
+return;
+}
 
-    if(motDePasse.length < 8){
-        afficherMessage(messageTravailleur,"Le mot de passe doit contenir au moins 8 caractères.","erreur");
-        return;
-    }
+if(motDePasse.length < 8){
+afficherMessage(messageTravailleur,"Le mot de passe doit contenir au moins 8 caractères.","erreur");
+return;
+}
 
-    boutonCreer.disabled = true;
-    boutonCreer.textContent = "CRÉATION EN COURS...";
+boutonCreer.disabled = true;
+boutonCreer.textContent = "CRÉATION EN COURS...";
 
-    try{
-        const {data,error} = await supabaseClient.functions.invoke(
-            "create-worker-",
-            {
-                body:{
-                    nom:nom,
-                    telephone:telephone,
-                    motDePasse:motDePasse,
-                    doitChangerMotDePasse:false
-                }
-            }
-        );
+try{
 
-        if(error) throw new Error(error.message || "Erreur Supabase.");
-        if(!data || !data.success) throw new Error(data?.error || "Création échouée.");
+const {data,error} = await supabaseClient.functions.invoke(
+"create-worker-",
+{
+body:{
+nom:nom,
+telephone:telephone,
+motDePasse:motDePasse,
+doitChangerMotDePasse:false
+}
+}
+);
 
-        afficherMessage(messageTravailleur,"Travailleur créé avec succès !","succes");
-        document.getElementById("formTravailleur").reset();
-        await chargerTravailleurs();
+if(error) throw new Error(error.message || "Erreur Supabase.");
+if(!data || !data.success) throw new Error(data?.error || "Création échouée.");
 
-    }catch(error){
-        afficherMessage(messageTravailleur,error.message || "Une erreur est survenue.","erreur");
-    }finally{
-        boutonCreer.disabled = false;
-        boutonCreer.textContent = "CRÉER LE COMPTE";
-    }
+afficherMessage(messageTravailleur,"Travailleur créé avec succès !","succes");
+document.getElementById("formTravailleur").reset();
+await chargerTravailleurs();
+
+}catch(error){
+
+afficherMessage(messageTravailleur,error.message || "Une erreur est survenue.","erreur");
+
+}finally{
+
+boutonCreer.disabled = false;
+boutonCreer.textContent = "CRÉER LE COMPTE";
+
+}
+
 });
 
 /* GESTION DES PROGRAMMES */
@@ -341,256 +394,307 @@ const boutonEnregistrer = document.getElementById("boutonEnregistrer");
 let programmeEnModification = null;
 
 document.getElementById("ouvrirProgramme").onclick = function(){
-    programmeEnModification = null;
-    formProgramme.reset();
-    document.getElementById("titreFormProgramme").textContent = "Nouveau programme";
-    boutonEnregistrer.textContent = "ENREGISTRER LE PROGRAMME";
-    formulaireProgramme.classList.add("visible");
-    messageProgramme.className = "message";
-    formulaireProgramme.scrollIntoView({behavior:"smooth"});
+
+programmeEnModification = null;
+formProgramme.reset();
+
+document.getElementById("titreFormProgramme").textContent = "Nouveau programme";
+boutonEnregistrer.textContent = "ENREGISTRER LE PROGRAMME";
+
+formulaireProgramme.classList.add("visible");
+messageProgramme.className = "message";
+formulaireProgramme.scrollIntoView({behavior:"smooth"});
+
 };
 
 document.getElementById("annulerProgramme").onclick = function(){
-    formulaireProgramme.classList.remove("visible");
-    programmeEnModification = null;
-    formProgramme.reset();
+
+formulaireProgramme.classList.remove("visible");
+programmeEnModification = null;
+formProgramme.reset();
+
 };
 
 function afficherHeure(p){
-    const debut = p.heure_debut ? p.heure_debut.slice(0,5) : "";
-    const fin = p.heure_fin ? p.heure_fin.slice(0,5) : "";
 
-    if(debut && fin) return debut + " - " + fin;
-    return debut || fin || "Horaire non défini";
+const debut = p.heure_debut ? p.heure_debut.slice(0,5) : "";
+const fin = p.heure_fin ? p.heure_fin.slice(0,5) : "";
+
+if(debut && fin) return debut + " - " + fin;
+return debut || fin || "Horaire non défini";
+
 }
 
 async function chargerProgrammes(){
 
-    const {data:programmes,error} = await supabaseClient
-        .from("programmes")
-        .select("id,titre,jour,description,heure_debut,heure_fin,publie")
-        .order("id",{ascending:true});
+const {data:programmes,error} = await supabaseClient
+.from("programmes")
+.select("id,titre,jour,description,heure_debut,heure_fin,publie")
+.order("id",{ascending:true});
 
-    if(error){
-        document.getElementById("listeProgrammes").textContent =
-            "Impossible de charger les programmes.";
-        document.getElementById("nombreProgrammes").textContent = "—";
-        return;
-    }
+if(error){
 
-    const nombrePublies = programmes.filter(p => p.publie === true).length;
-    document.getElementById("nombreProgrammes").textContent = nombrePublies;
+document.getElementById("listeProgrammes").textContent =
+"Impossible de charger les programmes.";
 
-    const liste = document.getElementById("listeProgrammes");
-    liste.replaceChildren();
+document.getElementById("nombreProgrammes").textContent = "—";
+return;
 
-    if(programmes.length === 0){
-        liste.textContent = "Aucun programme enregistré pour le moment.";
-        return;
-    }
+}
 
-    programmes.forEach(function(p){
+const nombrePublies = programmes.filter(p => p.publie === true).length;
+document.getElementById("nombreProgrammes").textContent = nombrePublies;
 
-        const bloc = document.createElement("div");
-        bloc.className = "programme";
+const liste = document.getElementById("listeProgrammes");
+liste.replaceChildren();
 
-        const titre = document.createElement("h3");
-        titre.textContent = p.titre;
+if(programmes.length === 0){
+liste.textContent = "Aucun programme enregistré pour le moment.";
+return;
+}
 
-        const jour = document.createElement("p");
-        jour.textContent = "📅 " + p.jour;
+programmes.forEach(function(p){
 
-        const horaire = document.createElement("p");
-        horaire.textContent = "🕒 " + afficherHeure(p);
+const bloc = document.createElement("div");
+bloc.className = "programme";
 
-        bloc.append(titre,jour,horaire);
+const titre = document.createElement("h3");
+titre.textContent = p.titre;
 
-        if(p.description){
-            const description = document.createElement("p");
-            description.textContent = p.description;
-            bloc.appendChild(description);
-        }
+const jour = document.createElement("p");
+jour.textContent = "📅 " + p.jour;
 
-        const statut = document.createElement("span");
-        statut.className = p.publie ? "statut publie" : "statut";
-        statut.textContent = p.publie ? "Publié" : "Brouillon";
-        bloc.appendChild(statut);
+const horaire = document.createElement("p");
+horaire.textContent = "🕒 " + afficherHeure(p);
 
-        const actions = document.createElement("div");
-        actions.className = "actions";
+bloc.append(titre,jour,horaire);
 
-        const modifier = document.createElement("button");
-        modifier.className = "edit";
-        modifier.textContent = "MODIFIER";
-        modifier.onclick = function(){
-            modifierProgramme(p);
-        };
+if(p.description){
 
-        const publication = document.createElement("button");
-        publication.className = "publish";
-        publication.textContent = p.publie ? "DÉPUBLIER" : "PUBLIER";
-        publication.onclick = function(){
-            changerPublication(p);
-        };
+const description = document.createElement("p");
+description.textContent = p.description;
+bloc.appendChild(description);
 
-        const supprimer = document.createElement("button");
-        supprimer.className = "delete";
-        supprimer.textContent = "SUPPRIMER";
-        supprimer.onclick = function(){
-            supprimerProgramme(p);
-        };
+}
 
-        actions.append(modifier,publication,supprimer);
-        bloc.appendChild(actions);
-        liste.appendChild(bloc);
-    });
+const statut = document.createElement("span");
+statut.className = p.publie ? "statut publie" : "statut";
+statut.textContent = p.publie ? "Publié" : "Brouillon";
+bloc.appendChild(statut);
+
+const actions = document.createElement("div");
+actions.className = "actions";
+
+const modifier = document.createElement("button");
+modifier.className = "edit";
+modifier.textContent = "MODIFIER";
+modifier.onclick = function(){modifierProgramme(p);};
+
+const publication = document.createElement("button");
+publication.className = "publish";
+publication.textContent = p.publie ? "DÉPUBLIER" : "PUBLIER";
+publication.onclick = function(){changerPublication(p);};
+
+const supprimer = document.createElement("button");
+supprimer.className = "delete";
+supprimer.textContent = "SUPPRIMER";
+supprimer.onclick = function(){supprimerProgramme(p);};
+
+actions.append(modifier,publication,supprimer);
+bloc.appendChild(actions);
+liste.appendChild(bloc);
+
+});
+
 }
 
 function modifierProgramme(p){
 
-    programmeEnModification = p.id;
+programmeEnModification = p.id;
 
-    document.getElementById("titreFormProgramme").textContent = "Modifier le programme";
-    document.getElementById("titre").value = p.titre;
-    document.getElementById("jour").value = p.jour;
-    document.getElementById("description").value = p.description || "";
-    document.getElementById("heureDebut").value = p.heure_debut || "";
-    document.getElementById("heureFin").value = p.heure_fin || "";
-    document.getElementById("publication").value = String(p.publie);
+document.getElementById("titreFormProgramme").textContent = "Modifier le programme";
+document.getElementById("titre").value = p.titre;
+document.getElementById("jour").value = p.jour;
+document.getElementById("description").value = p.description || "";
+document.getElementById("heureDebut").value = p.heure_debut || "";
+document.getElementById("heureFin").value = p.heure_fin || "";
+document.getElementById("publication").value = String(p.publie);
 
-    boutonEnregistrer.textContent = "ENREGISTRER LES MODIFICATIONS";
+boutonEnregistrer.textContent = "ENREGISTRER LES MODIFICATIONS";
 
-    messageProgramme.className = "message";
-    formulaireProgramme.classList.add("visible");
-    formulaireProgramme.scrollIntoView({behavior:"smooth"});
+messageProgramme.className = "message";
+formulaireProgramme.classList.add("visible");
+formulaireProgramme.scrollIntoView({behavior:"smooth"});
+
 }
 
 formProgramme.addEventListener("submit",async function(e){
 
-    e.preventDefault();
+e.preventDefault();
 
-    const titre = document.getElementById("titre").value.trim();
-    const jour = document.getElementById("jour").value;
-    const description = document.getElementById("description").value.trim();
-    const heureDebut = document.getElementById("heureDebut").value;
-    const heureFin = document.getElementById("heureFin").value;
-    const publie = document.getElementById("publication").value === "true";
+const titre = document.getElementById("titre").value.trim();
+const jour = document.getElementById("jour").value;
+const description = document.getElementById("description").value.trim();
+const heureDebut = document.getElementById("heureDebut").value;
+const heureFin = document.getElementById("heureFin").value;
+const publie = document.getElementById("publication").value === "true";
 
-    if(heureDebut && heureFin && heureFin <= heureDebut){
-        afficherMessage(messageProgramme,"L'heure de fin doit être après l'heure de début.","erreur");
-        return;
-    }
+if(heureDebut && heureFin && heureFin <= heureDebut){
+afficherMessage(messageProgramme,"L'heure de fin doit être après l'heure de début.","erreur");
+return;
+}
 
-    const programme = {
-        titre:titre,
-        jour:jour,
-        description:description || null,
-        heure_debut:heureDebut || null,
-        heure_fin:heureFin || null,
-        publie:publie
-    };
+const programme = {
+titre:titre,
+jour:jour,
+description:description || null,
+heure_debut:heureDebut || null,
+heure_fin:heureFin || null,
+publie:publie
+};
 
-    boutonEnregistrer.disabled = true;
-    boutonEnregistrer.textContent = "ENREGISTREMENT...";
+boutonEnregistrer.disabled = true;
+boutonEnregistrer.textContent = "ENREGISTREMENT...";
 
-    try{
+try{
 
-        let resultat;
+let resultat;
 
-        if(programmeEnModification !== null){
-            resultat = await supabaseClient
-                .from("programmes")
-                .update(programme)
-                .eq("id",programmeEnModification);
-        }else{
-            resultat = await supabaseClient
-                .from("programmes")
-                .insert(programme);
-        }
+if(programmeEnModification !== null){
 
-        if(resultat.error) throw resultat.error;
+resultat = await supabaseClient
+.from("programmes")
+.update(programme)
+.eq("id",programmeEnModification);
 
-        afficherMessage(
-            messageProgramme,
-            programmeEnModification !== null
-                ? "Programme modifié avec succès !"
-                : "Programme enregistré avec succès !",
-            "succes"
-        );
+}else{
 
-        programmeEnModification = null;
-        formProgramme.reset();
-        document.getElementById("titreFormProgramme").textContent = "Nouveau programme";
-        boutonEnregistrer.textContent = "ENREGISTRER LE PROGRAMME";
+resultat = await supabaseClient
+.from("programmes")
+.insert(programme);
 
-        await chargerProgrammes();
+}
 
-    }catch(error){
-        console.error(error);
-        afficherMessage(messageProgramme,error.message || "Impossible d'enregistrer le programme.","erreur");
-    }finally{
-        boutonEnregistrer.disabled = false;
-    }
+if(resultat.error) throw resultat.error;
+
+afficherMessage(
+messageProgramme,
+programmeEnModification !== null
+? "Programme modifié avec succès !"
+: "Programme enregistré avec succès !",
+"succes"
+);
+
+programmeEnModification = null;
+formProgramme.reset();
+
+document.getElementById("titreFormProgramme").textContent = "Nouveau programme";
+boutonEnregistrer.textContent = "ENREGISTRER LE PROGRAMME";
+
+await chargerProgrammes();
+
+}catch(error){
+
+console.error(error);
+afficherMessage(messageProgramme,error.message || "Impossible d'enregistrer le programme.","erreur");
+
+}finally{
+
+boutonEnregistrer.disabled = false;
+
+}
+
 });
 
 async function changerPublication(p){
 
-    const nouveauStatut = !p.publie;
+const nouveauStatut = !p.publie;
 
-    const {error} = await supabaseClient
-        .from("programmes")
-        .update({publie:nouveauStatut})
-        .eq("id",p.id);
+const {error} = await supabaseClient
+.from("programmes")
+.update({publie:nouveauStatut})
+.eq("id",p.id);
 
-    if(error){
-        alert("Impossible de modifier la publication : " + error.message);
-        return;
-    }
+if(error){
+alert("Impossible de modifier la publication : " + error.message);
+return;
+}
 
-    await chargerProgrammes();
+await chargerProgrammes();
+
 }
 
 async function supprimerProgramme(p){
 
-    if(!confirm("Voulez-vous vraiment supprimer le programme « " + p.titre + " » ?")){
-        return;
-    }
-
-    const {error} = await supabaseClient
-        .from("programmes")
-        .delete()
-        .eq("id",p.id);
-
-    if(error){
-        alert("Impossible de supprimer le programme : " + error.message);
-        return;
-    }
-
-    alert("Programme supprimé avec succès.");
-    await chargerProgrammes();
+if(!confirm("Voulez-vous vraiment supprimer le programme « " + p.titre + " » ?")){
+return;
 }
 
-/* DÉCONNEXION */
+const {error} = await supabaseClient
+.from("programmes")
+.delete()
+.eq("id",p.id);
 
-document.getElementById("deconnexion").onclick = async function(){
+if(error){
+alert("Impossible de supprimer le programme : " + error.message);
+return;
+}
 
-    const {error} = await supabaseClient.auth.signOut();
-
-    if(error){
-        alert("La déconnexion a échoué. Réessayez.");
-        return;
-    }
-
-    window.location.replace("admin-login.html");
-};
-
-/* CHARGEMENT INITIAL */
-
-await chargerTravailleurs();
+alert("Programme supprimé avec succès.");
 await chargerProgrammes();
 
-})();
-</script>
+}
 
-</body>
-</html>
+/* GESTION DES ANNONCES */
+
+const formulaireAnnonce = document.getElementById("formulaireAnnonce");
+const formAnnonce = document.getElementById("formAnnonce");
+const messageAnnonceStatut = document.getElementById("messageAnnonceStatut");
+const boutonEnregistrerAnnonce = document.getElementById("boutonEnregistrerAnnonce");
+
+let annonceEnModification = null;
+
+document.getElementById("ouvrirAnnonce").onclick = function(){
+
+annonceEnModification = null;
+formAnnonce.reset();
+
+document.getElementById("titreFormAnnonce").textContent = "Nouvelle annonce";
+boutonEnregistrerAnnonce.textContent = "ENREGISTRER L'ANNONCE";
+
+formulaireAnnonce.classList.add("visible");
+messageAnnonceStatut.className = "message";
+formulaireAnnonce.scrollIntoView({behavior:"smooth"});
+
+};
+
+document.getElementById("annulerAnnonce").onclick = function(){
+
+formulaireAnnonce.classList.remove("visible");
+annonceEnModification = null;
+formAnnonce.reset();
+
+};
+
+async function chargerAnnonces(){
+
+const {data:annonces,error} = await supabaseClient
+.from("annonces")
+.select("id,titre,message,publie,date_creation")
+.order("date_creation",{ascending:false});
+
+const liste = document.getElementById("listeAnnonces");
+
+if(error){
+
+liste.textContent = "Impossible de charger les annonces : " + error.message;
+return;
+
+}
+
+liste.replaceChildren();
+
+if(annonces.length === 0){
+
+liste.textContent = "Aucune annonce enregistrée pour le moment.";
+retur
