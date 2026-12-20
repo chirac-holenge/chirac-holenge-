@@ -2,231 +2,285 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tableau de bord | NOVATECH GROUP</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau de bord | NOVATECH GROUP</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
 
-    body {
-      background: #f1f5f9;
-      color: #172554;
-    }
+body {
+  background: #f1f5f9;
+  color: #172554;
+}
 
-    header {
-      background: linear-gradient(120deg, #071a3d, #075985);
-      color: white;
-      padding: 25px 6%;
-    }
+header {
+  background: linear-gradient(120deg, #071a3d, #075985);
+  color: white;
+  padding: 25px 6%;
+}
 
-    header h1 {
-      font-size: 23px;
-      margin-bottom: 8px;
-    }
+header h1 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
 
-    header p {
-      color: #cbd5e1;
-      font-size: 14px;
-    }
+header p {
+  color: #cbd5e1;
+  font-size: 14px;
+}
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-      margin-top: 20px;
-    }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
 
-    .logout {
-      background: #fff;
-      color: #075985;
-      padding: 11px 17px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 13px;
-    }
+.logout {
+  background: white;
+  color: #075985;
+  padding: 11px 17px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 13px;
+}
 
-    main {
-      width: 92%;
-      max-width: 1100px;
-      margin: 30px auto;
-    }
+main {
+  width: 92%;
+  max-width: 1100px;
+  margin: 30px auto;
+}
 
-    .welcome {
-      background: white;
-      padding: 25px;
-      border-radius: 14px;
-      margin-bottom: 25px;
-      box-shadow: 0 5px 20px #00000008;
-    }
+.welcome {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px #00000008;
+}
 
-    .welcome h2 {
-      margin-bottom: 10px;
-      color: #0c4a6e;
-    }
+.welcome h2 {
+  margin-bottom: 10px;
+  color: #0c4a6e;
+}
 
-    .welcome p {
-      color: #64748b;
-      line-height: 1.6;
-    }
+.welcome p {
+  color: #64748b;
+  line-height: 1.6;
+}
 
-    .section-title {
-      margin: 25px 0 15px;
-      font-size: 20px;
-    }
+.section-title {
+  margin: 25px 0 15px;
+  font-size: 20px;
+}
 
-    .days {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-    }
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
 
-    .day {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      border-left: 4px solid #0284c7;
-      box-shadow: 0 5px 18px #00000008;
-      min-height: 125px;
-    }
+.day {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #0284c7;
+  box-shadow: 0 5px 18px #00000008;
+  min-height: 125px;
+}
 
-    .day h3 {
-      color: #0369a1;
-      margin-bottom: 12px;
-    }
+.day h3 {
+  color: #0369a1;
+  margin-bottom: 12px;
+}
 
-    .day p {
-      color: #64748b;
-      font-size: 14px;
-      line-height: 1.6;
-    }
+.day p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
 
-    .empty {
-      color: #94a3b8;
-      font-style: italic;
-    }
+.empty {
+  color: #94a3b8;
+  font-style: italic;
+}
 
-    .announcement {
-      background: #e0f2fe;
-      border: 1px solid #bae6fd;
-      padding: 20px;
-      border-radius: 12px;
-      margin-top: 25px;
-      line-height: 1.7;
-    }
+.announcement {
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 25px;
+  line-height: 1.7;
+}
 
-    .announcement h3 {
-      color: #075985;
-      margin-bottom: 8px;
-    }
+.announcement h3 {
+  color: #075985;
+  margin-bottom: 8px;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #64748b;
-      font-size: 13px;
-    }
+/* ESPACE ADMINISTRATEUR */
 
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 20px;
-      }
+.admin-section {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  margin-top: 25px;
+  text-align: center;
+  box-shadow: 0 5px 20px #00000008;
+}
 
-      .welcome {
-        padding: 20px;
-      }
-    }
-  </style>
+.admin-section h2 {
+  color: #0c4a6e;
+  margin-bottom: 10px;
+}
+
+.admin-section p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.admin-button {
+  display: block;
+  background: linear-gradient(120deg, #071a3d, #075985);
+  color: white;
+  padding: 16px;
+  border-radius: 10px;
+  margin-top: 18px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.admin-button:hover {
+  opacity: 0.9;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 20px;
+  }
+
+  .welcome {
+    padding: 20px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>NOVATECH GROUP</h1>
-    <p>Espace de travail des collaborateurs</p>
+<header>
+  <h1>NOVATECH GROUP</h1>
+  <p>Espace de travail des collaborateurs</p>
 
-    <div class="topbar">
-      <span>📊 Tableau de bord</span>
-      <a href="workspace.html" class="logout">
-        Se déconnecter
-      </a>
+  <div class="topbar">
+    <span>📊 Tableau de bord</span>
+    <a href="workspace.html" class="logout">
+      Se déconnecter
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <section class="welcome">
+    <h2>Bienvenue dans votre espace de travail !</h2>
+    <p>
+      Retrouvez ici les programmes, les activités,
+      les horaires et les annonces officielles
+      de NOVATECH GROUP.
+    </p>
+  </section>
+
+  <h2 class="section-title">📅 Programme de la semaine</h2>
+
+  <section class="days">
+
+    <div class="day">
+      <h3>Lundi</h3>
+      <p class="empty">Aucun programme publié.</p>
     </div>
-  </header>
 
-  <main>
+    <div class="day">
+      <h3>Mardi</h3>
+      <p class="empty">Aucun programme publié.</p>
+    </div>
 
-    <section class="welcome">
-      <h2>Bienvenue dans votre espace de travail !</h2>
-      <p>
-        Retrouvez ici les programmes, les activités,
-        les horaires et les annonces officielles
-        de NOVATECH GROUP.
-      </p>
-    </section>
+    <div class="day">
+      <h3>Mercredi</h3>
+      <p class="empty">Aucun programme publié.</p>
+    </div>
 
-    <h2 class="section-title">📅 Programme de la semaine</h2>
+    <div class="day">
+      <h3>Jeudi</h3>
+      <p class="empty">Aucun programme publié.</p>
+    </div>
 
-    <section class="days">
+    <div class="day">
+      <h3>Vendredi</h3>
+      <p class="empty">Aucun programme publié.</p>
+    </div>
 
-      <div class="day">
-        <h3>Lundi</h3>
-        <p class="empty">Aucun programme publié.</p>
-      </div>
+    <div class="day">
+      <h3>Samedi</h3>
+      <p class="empty">Aucun programme publié.</p>
+    </div>
 
-      <div class="day">
-        <h3>Mardi</h3>
-        <p class="empty">Aucun programme publié.</p>
-      </div>
+    <div class="day">
+      <h3>Dimanche</h3>
+      <p class="empty">Aucun programme publié.</p>
+    </div>
 
-      <div class="day">
-        <h3>Mercredi</h3>
-        <p class="empty">Aucun programme publié.</p>
-      </div>
+  </section>
 
-      <div class="day">
-        <h3>Jeudi</h3>
-        <p class="empty">Aucun programme publié.</p>
-      </div>
+  <section class="announcement">
+    <h3>📢 Annonces de la direction</h3>
+    <p>
+      Bienvenue dans l'espace officiel des collaborateurs
+      de NOVATECH GROUP. Consultez régulièrement cette
+      rubrique pour recevoir les informations importantes.
+    </p>
+  </section>
 
-      <div class="day">
-        <h3>Vendredi</h3>
-        <p class="empty">Aucun programme publié.</p>
-      </div>
+  <!-- ACCÈS ADMINISTRATEUR -->
 
-      <div class="day">
-        <h3>Samedi</h3>
-        <p class="empty">Aucun programme publié.</p>
-      </div>
+  <section class="admin-section">
+    <h2>🔐 Espace administrateur</h2>
 
-      <div class="day">
-        <h3>Dimanche</h3>
-        <p class="empty">Aucun programme publié.</p>
-      </div>
+    <p>
+      Cet espace est réservé à la direction de NOVATECH GROUP.
+      Une authentification administrateur est nécessaire
+      pour accéder à la gestion de la plateforme.
+    </p>
 
-    </section>
+    <a href="admin-login.html" class="admin-button">
+      ACCÉDER À L'ESPACE ADMINISTRATEUR
+    </a>
+  </section>
 
-    <section class="announcement">
-      <h3>📢 Annonces de la direction</h3>
-      <p>
-        Bienvenue dans l'espace officiel des collaborateurs
-        de NOVATECH GROUP. Consultez régulièrement cette
-        rubrique pour recevoir les informations importantes.
-      </p>
-    </section>
+</main>
 
-  </main>
-
-  <footer>
-    © 2026 NOVATECH GROUP — Espace réservé aux collaborateurs.
-  </footer>
+<footer>
+  © 2026 NOVATECH GROUP — Espace réservé aux collaborateurs.
+</footer>
 
 </body>
 </html>
