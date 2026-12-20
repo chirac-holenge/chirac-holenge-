@@ -4,237 +4,289 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>NOVATECH GROUP - Administration</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f0f4f9;
-    color: #172b46;
-}
-
-header {
-    background: linear-gradient(135deg, #061b38, #0754a0);
-    color: white;
-    padding: 25px 20px;
-}
-
-header h1 {
-    font-size: 22px;
-    margin-bottom: 8px;
-}
-
-header p {
-    color: #c7ddf5;
-    font-size: 13px;
-}
-
-.container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
-}
-
-.welcome {
-    margin-bottom: 25px;
-}
-
-.welcome h2 {
-    font-size: 23px;
-    margin-bottom: 8px;
-}
-
-.welcome p {
-    color: #64748b;
-    font-size: 14px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.card {
-    background: white;
-    padding: 22px 15px;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-}
-
-.card .icon {
-    font-size: 27px;
-    margin-bottom: 12px;
-}
-
-.card h3 {
-    font-size: 14px;
-    color: #64748b;
-}
-
-.card strong {
-    display: block;
-    font-size: 27px;
-    margin-top: 8px;
-    color: #0754a0;
-}
-
-.section {
-    background: white;
-    padding: 22px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-}
-
-.section h2 {
-    font-size: 18px;
-    margin-bottom: 12px;
-}
-
-.section p {
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.action {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    background: #0754a0;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    text-align: center;
-    margin-top: 16px;
-    text-decoration: none;
-}
-
-.action.secondary {
-    background: #e6f0fb;
-    color: #0754a0;
-}
-
-.notice {
-    background: #fff7df;
-    color: #79520a;
-    padding: 14px;
-    border-radius: 10px;
-    font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #64748b;
-    font-size: 12px;
-}
-
-@media (max-width: 400px) {
-    .cards {
-        grid-template-columns: 1fr;
-    }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f0f4f9;color:#172b46}
+header{background:linear-gradient(135deg,#061b38,#0754a0);color:white;padding:25px 20px}
+header h1{font-size:22px;margin-bottom:8px}
+header p{color:#c7ddf5;font-size:13px}
+.container{max-width:1000px;margin:auto;padding:20px}
+.welcome{margin-bottom:25px}
+.welcome h2{font-size:23px;margin-bottom:8px}
+.welcome p,.section p{color:#64748b;font-size:14px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-bottom:25px}
+.card,.section{background:white;padding:22px 15px;border-radius:14px;box-shadow:0 4px 15px rgba(0,0,0,.05)}
+.card .icon{font-size:27px;margin-bottom:12px}
+.card h3{font-size:14px;color:#64748b}
+.card strong{display:block;font-size:27px;margin-top:8px;color:#0754a0}
+.section{margin-bottom:20px;padding:22px}
+.section h2{font-size:18px;margin-bottom:12px}
+.action{display:block;width:100%;padding:15px;border:0;border-radius:10px;background:#0754a0;color:white;font-size:15px;font-weight:bold;text-align:center;margin-top:16px;cursor:pointer}
+.secondary{background:#e6f0fb;color:#0754a0}
+.formulaire{display:none;margin-top:20px;padding:18px;background:#f5f8fc;border-radius:12px}
+.formulaire.visible{display:block}
+label{display:block;font-size:14px;font-weight:bold;margin:14px 0 7px}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+.message{margin-top:15px;padding:12px;border-radius:8px;font-size:14px;line-height:1.5;display:none}
+.succes{display:block;background:#dcfce7;color:#166534}
+.erreur{display:block;background:#fee2e2;color:#991b1b}
+.worker{padding:13px 0;border-bottom:1px solid #e2e8f0;font-size:14px;line-height:1.6}
+.worker:last-child{border:0}
+.worker small{color:#64748b}
+footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
+@media(max-width:400px){.cards{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>🌐 NOVATECH GROUP</h1>
-    <p>Centre de gestion et d'administration</p>
+<h1>🌐 NOVATECH GROUP</h1>
+<p>Centre de gestion et d'administration</p>
 </header>
 
 <main class="container">
 
-    <div class="welcome">
-        <h2>Bienvenue, Administrateur 👋</h2>
-        <p>
-            Gérez les travailleurs et les programmes
-            de votre entreprise depuis cet espace.
-        </p>
-    </div>
+<div class="welcome">
+<h2>Bienvenue, Administrateur 👋</h2>
+<p>Gérez les travailleurs et les programmes de votre entreprise.</p>
+</div>
 
-    <div class="notice">
-        🔐 Espace réservé à l'administrateur.
-        La connexion sécurisée sera activée avant
-        la mise en service de cet espace.
-    </div>
+<div class="cards">
+<div class="card">
+<div class="icon">👥</div>
+<h3>Travailleurs enregistrés</h3>
+<strong id="nombreTravailleurs">...</strong>
+</div>
+<div class="card">
+<div class="icon">📅</div>
+<h3>Programmes publiés</h3>
+<strong id="nombreProgrammes">...</strong>
+</div>
+</div>
 
-    <div class="cards">
+<section class="section">
+<h2>👤 Gestion des travailleurs</h2>
+<p>Créez les comptes individuels des travailleurs autorisés à accéder à NOVATECH WORKSPACE.</p>
 
-        <div class="card">
-            <div class="icon">👥</div>
-            <h3>Travailleurs</h3>
-            <strong>—</strong>
-        </div>
+<button class="action" id="ouvrirFormulaire" type="button">
++ AJOUTER UN TRAVAILLEUR
+</button>
 
-        <div class="card">
-            <div class="icon">📅</div>
-            <h3>Programmes publiés</h3>
-            <strong>—</strong>
-        </div>
+<div class="formulaire" id="formulaireTravailleur">
+<h3>Nouveau travailleur</h3>
 
-    </div>
+<form id="formTravailleur">
+<label for="nom">Nom complet</label>
+<input id="nom" type="text" placeholder="Nom du travailleur" required>
 
-    <section class="section">
-        <h2>👤 Gestion des travailleurs</h2>
-        <p>
-            Enregistrez les numéros de téléphone
-            des travailleurs autorisés à accéder
-            à NOVATECH WORKSPACE.
-        </p>
+<label for="telephone">Numéro de téléphone</label>
+<input id="telephone" type="tel" placeholder="+243XXXXXXXXX" required>
 
-        <button class="action" type="button">
-            + AJOUTER UN TRAVAILLEUR
-        </button>
-    </section>
+<label for="motDePasse">Mot de passe individuel</label>
+<input id="motDePasse" type="password" minlength="8" placeholder="Minimum 8 caractères" required>
 
-    <section class="section">
-        <h2>📋 Programmation hebdomadaire</h2>
-        <p>
-            Préparez et publiez les activités
-            de l'entreprise pour chaque jour
-            de la semaine.
-        </p>
+<p style="margin-top:10px;font-size:12px;color:#64748b">
+Le mot de passe choisi sera celui que le travailleur utilisera pour ses connexions.
+</p>
 
-        <button class="action" type="button">
-            + CRÉER UN PROGRAMME
-        </button>
-    </section>
+<button class="action" id="boutonCreer" type="submit">
+CRÉER LE COMPTE
+</button>
+<button class="action secondary" id="fermerFormulaire" type="button">
+ANNULER
+</button>
+</form>
 
-    <section class="section">
-        <h2>🔑 Sécurité des accès</h2>
-        <p>
-            Gérez le mot de passe commun
-            des travailleurs et les autorisations
-            d'accès à l'espace professionnel.
-        </p>
+<div id="message" class="message"></div>
+</div>
+</section>
 
-        <button class="action secondary" type="button">
-            GÉRER LES ACCÈS
-        </button>
-    </section>
+<section class="section">
+<h2>📋 Travailleurs enregistrés</h2>
+<div id="listeTravailleurs">Chargement des travailleurs...</div>
+</section>
+
+<section class="section">
+<h2>📋 Programmation hebdomadaire</h2>
+<p>La gestion des programmes sera activée dans la prochaine étape.</p>
+</section>
+
+<section class="section">
+<h2>🔐 Sécurité des accès</h2>
+<p>Chaque travailleur possède son propre numéro et son propre mot de passe.</p>
+<button class="action secondary" id="deconnexion" type="button">
+SE DÉCONNECTER
+</button>
+</section>
 
 </main>
 
 <footer>
-    © 2026 NOVATECH GROUP SARL
-    <br>Administration officielle
+© 2026 NOVATECH GROUP SARL<br>
+Administration officielle
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+(async function(){
+
+const {data:sessionData} = await supabaseClient.auth.getSession();
+const session = sessionData.session;
+
+if(!session){
+    window.location.replace("admin-login.html");
+    return;
+}
+
+const {data:profil,error:erreurProfil} = await supabaseClient
+    .from("profils")
+    .select("role")
+    .eq("id",session.user.id)
+    .maybeSingle();
+
+if(erreurProfil || !profil || profil.role !== "admin"){
+    await supabaseClient.auth.signOut();
+    window.location.replace("admin-login.html");
+    return;
+}
+
+const formulaire = document.getElementById("formulaireTravailleur");
+const message = document.getElementById("message");
+const bouton = document.getElementById("boutonCreer");
+
+document.getElementById("ouvrirFormulaire").onclick = function(){
+    formulaire.classList.add("visible");
+};
+
+document.getElementById("fermerFormulaire").onclick = function(){
+    formulaire.classList.remove("visible");
+};
+
+function afficherMessage(texte,type){
+    message.textContent = texte;
+    message.className = "message " + type;
+}
+
+async function chargerDonnees(){
+
+    const {data:travailleurs,error:e1} = await supabaseClient
+        .from("travailleurs")
+        .select("id,nom,telephone,actif,date_creation")
+        .order("date_creation",{ascending:false});
+
+    if(e1){
+        document.getElementById("listeTravailleurs").textContent =
+            "Impossible de charger les travailleurs.";
+    }else{
+        document.getElementById("nombreTravailleurs").textContent =
+            travailleurs.length;
+
+        const liste = document.getElementById("listeTravailleurs");
+        liste.replaceChildren();
+
+        if(travailleurs.length === 0){
+            liste.textContent = "Aucun travailleur enregistré pour le moment.";
+        }
+
+        travailleurs.forEach(function(t){
+            const ligne = document.createElement("div");
+            ligne.className = "worker";
+
+            const nom = document.createElement("strong");
+            nom.textContent = t.nom;
+
+            const telephone = document.createElement("div");
+            telephone.textContent = t.telephone;
+
+            const statut = document.createElement("small");
+            statut.textContent = t.actif ? "Compte actif" : "Compte désactivé";
+
+            ligne.append(nom,telephone,statut);
+            liste.appendChild(ligne);
+        });
+    }
+
+    const {count,error:e2} = await supabaseClient
+        .from("programmes")
+        .select("id",{count:"exact",head:true})
+        .eq("publie",true);
+
+    document.getElementById("nombreProgrammes").textContent =
+        e2 ? "—" : count;
+}
+
+document.getElementById("formTravailleur").addEventListener("submit",async function(e){
+
+    e.preventDefault();
+
+    const nom = document.getElementById("nom").value.trim();
+    const telephone = document.getElementById("telephone").value
+        .replace(/[ \-().]/g,"");
+    const motDePasse = document.getElementById("motDePasse").value;
+
+    if(!/^\+243\d{9}$/.test(telephone)){
+        afficherMessage("Le numéro doit respecter le format +243XXXXXXXXX.","erreur");
+        return;
+    }
+
+    if(motDePasse.length < 8){
+        afficherMessage("Le mot de passe doit contenir au moins 8 caractères.","erreur");
+        return;
+    }
+
+    bouton.disabled = true;
+    bouton.textContent = "CRÉATION EN COURS...";
+    message.className = "message";
+    
+    try{
+        const {data,error} = await supabaseClient.functions.invoke(
+            "create-worker-",
+            {
+                body:{
+                    nom:nom,
+                    telephone:telephone,
+                    motDePasse:motDePasse,
+                    doitChangerMotDePasse:false
+                }
+            }
+        );
+
+        if(error){
+            throw new Error(error.message || "Erreur de connexion à Supabase.");
+        }
+
+        if(!data || !data.success){
+            throw new Error(data?.error || "La création du compte a échoué.");
+        }
+
+        afficherMessage("Travailleur créé avec succès !","succes");
+
+        document.getElementById("formTravailleur").reset();
+
+        await chargerDonnees();
+
+    }catch(error){
+        afficherMessage(error.message || "Une erreur est survenue.","erreur");
+    }finally{
+        bouton.disabled = false;
+        bouton.textContent = "CRÉER LE COMPTE";
+    }
+});
+
+document.getElementById("deconnexion").onclick = async function(){
+    await supabaseClient.auth.signOut();
+    window.location.replace("admin-login.html");
+};
+
+await chargerDonnees();
+
+})();
+</script>
 
 </body>
 </html>
