@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion Administrateur - NOVATECH</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #061b38, #0754a0);
+}
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 24px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #0754a0;
+    text-align: center;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+    font-weight: bold;
+    color: #172b46;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    margin-top: 23px;
+    padding: 15px;
+    background: #0754a0;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+}
+
+#message {
+    margin-top: 17px;
+    font-size: 14px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.footer {
+    margin-top: 25px;
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>🌐 NOVATECH GROUP</h1>
+
+    <p class="subtitle">
+        Espace sécurisé de l'administrateur
+    </p>
+
+    <form id="loginForm">
+
+        <label for="email">Adresse Gmail</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Votre adresse Gmail"
+            required
+        >
+
+        <label for="password">Mot de passe</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Votre mot de passe"
+            required
+        >
+
+        <button type="submit" id="loginButton">
+            SE CONNECTER
+        </button>
+
+    </form>
+
+    <p id="message" role="status"></p>
+
+    <div class="footer">
+        © 2026 NOVATECH GROUP SARL
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
+
+loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Connexion en cours...";
+    message.textContent = "";
+
+    try {
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+        if (error) throw error;
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profils")
+                .select("role")
+                .eq("id", data.user.id)
+                .maybeSingle();
+
+        if (profileError) throw profileError;
+
+        if (!profile || profile.role !== "admin") {
+            await supabaseClient.auth.signOut();
+            throw new Error("Accès refusé : ce compte n'est pas administrateur.");
+        }
+
+        message.style.color = "green";
+        message.textContent = "Connexion réussie !";
+
+        window.location.href = "admin.html";
+
+    } catch (error) {
+        message.style.color = "#dc2626";
+        message.textContent = error.message ||
+            "Impossible de se connecter.";
+    }
+
+    loginButton.disabled = false;
+    loginButton.textContent = "SE CONNECTER";
+});
+</script>
+
+</body>
+</html>
