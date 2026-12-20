@@ -79,6 +79,20 @@ button:disabled {
     opacity: 0.6;
 }
 
+.forgot {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #0754a0;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.forgot:hover {
+    text-decoration: underline;
+}
+
 #message {
     margin-top: 17px;
     font-size: 14px;
@@ -129,6 +143,10 @@ button:disabled {
 
     </form>
 
+    <a href="#" class="forgot" id="forgotPassword">
+        Mot de passe oublié ?
+    </a>
+
     <p id="message" role="status"></p>
 
     <div class="footer">
@@ -144,6 +162,7 @@ button:disabled {
 const loginForm = document.getElementById("loginForm");
 const message = document.getElementById("message");
 const loginButton = document.getElementById("loginButton");
+const forgotPassword = document.getElementById("forgotPassword");
 
 loginForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -192,7 +211,47 @@ loginForm.addEventListener("submit", async function(event) {
     loginButton.disabled = false;
     loginButton.textContent = "SE CONNECTER";
 });
+
+forgotPassword.addEventListener("click", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+
+    if (!email) {
+        message.style.color = "#dc2626";
+        message.textContent = "Veuillez d'abord saisir votre adresse Gmail.";
+        document.getElementById("email").focus();
+        return;
+    }
+
+    forgotPassword.style.pointerEvents = "none";
+    message.style.color = "#0754a0";
+    message.textContent = "Envoi du lien de récupération en cours...";
+
+    try {
+        const { error } =
+            await supabaseClient.auth.resetPasswordForEmail(email, {
+                redirectTo: window.location.origin +
+                    "/reset-password.html"
+            });
+
+        if (error) throw error;
+
+        message.style.color = "green";
+        message.textContent =
+            "Si cette adresse correspond à un compte, un lien de récupération sera envoyé. Vérifiez votre Gmail.";
+
+    } catch (error) {
+        message.style.color = "#dc2626";
+        message.textContent = error.message ||
+            "Impossible d'envoyer le lien. Réessayez.";
+
+    } finally {
+        forgotPassword.style.pointerEvents = "auto";
+    }
+});
 </script>
 
 </body>
 </html>
+
