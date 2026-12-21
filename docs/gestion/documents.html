@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossiers et documents | NOVATECH GROUP</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/documents.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="../logo-novatech.png" alt="NOVATECH">
+            <h2>NOVATECH GROUP</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Tableau de bord</a>
+            <a href="departements.html">Départements</a>
+            <a href="personnel.html">Personnel</a>
+            <a href="presences.html">Présences</a>
+            <a href="conges.html">Congés</a>
+            <a href="finances.html">Finances et paie</a>
+            <a href="materiels.html">Matériels et stocks</a>
+            <a href="vehicules.html">Véhicules</a>
+            <a href="missions.html">Missions</a>
+            <a href="taches.html">Tâches et objectifs</a>
+            <a href="reunions.html">Réunions</a>
+            <a href="rapports.html">Rapports</a>
+            <a href="formations.html">Formations et certificats</a>
+            <a href="documents.html" class="active">Dossiers et documents</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html">Retour au site commercial</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuButton" class="menu-button">☰</button>
+            <h1>Dossiers et documents</h1>
+            <button id="logoutButton" class="logout-button">
+                Déconnexion
+            </button>
+        </header>
+
+        <section class="document-content">
+
+            <div class="document-banner">
+                <h2>Gestion administrative du personnel</h2>
+                <p>
+                    Centralisez les dossiers, contrats et documents
+                    professionnels des travailleurs de NOVATECH GROUP.
+                </p>
+            </div>
+
+            <div class="document-stats">
+
+                <div class="stat-card">
+                    <h3>Dossiers du personnel</h3>
+                    <p id="totalFiles">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Contrats enregistrés</h3>
+                    <p id="totalContracts">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Documents à vérifier</h3>
+                    <p id="pendingDocuments">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Cartes professionnelles</h3>
+                    <p id="totalCards">0</p>
+                </div>
+
+            </div>
+
+            <div class="document-toolbar">
+
+                <input
+                    type="search"
+                    id="searchDocument"
+                    placeholder="Rechercher un travailleur ou document..."
+                >
+
+                <select id="documentCategory">
+                    <option value="">Toutes les catégories</option>
+                    <option value="Contrat">Contrats</option>
+                    <option value="Identité">Pièces d'identité</option>
+                    <option value="Diplôme">Diplômes</option>
+                    <option value="Attestation">Attestations</option>
+                    <option value="Professionnel">Documents professionnels</option>
+                    <option value="Autre">Autres documents</option>
+                </select>
+
+                <button id="addDocumentButton">
+                    + Ajouter un document
+                </button>
+
+            </div>
+
+            <div id="documentMessage" class="document-message"></div>
+
+            <section class="document-panel">
+                <h2>Dossiers des travailleurs</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Travailleur</th>
+                                <th>Département</th>
+                                <th>Type de contrat</th>
+                                <th>Date d'engagement</th>
+                                <th>Statut</th>
+                                <th>Dossier</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="workerFileList">
+                            <tr>
+                                <td colspan="6">
+                                    Aucun dossier enregistré.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="document-panel">
+                <h2>Documents administratifs</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Travailleur</th>
+                                <th>Document</th>
+                                <th>Catégorie</th>
+                                <th>Date d'ajout</th>
+                                <th>Vérification</th>
+                                <th>Fichier</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="documentList">
+                            <tr>
+                                <td colspan="6">
+                                    Aucun document enregistré.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="document-panel">
+                <h2>Cartes professionnelles</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Travailleur</th>
+                                <th>Numéro professionnel</th>
+                                <th>Département</th>
+                                <th>Date de création</th>
+                                <th>Validité</th>
+                                <th>Carte PDF / QR</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="professionalCardList">
+                            <tr>
+                                <td colspan="6">
+                                    Aucune carte professionnelle créée.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="document-security-note">
+                <strong>Confidentialité et sécurité :</strong>
+                les contrats, pièces personnelles et documents confidentiels
+                doivent être accessibles uniquement aux administrateurs
+                autorisés. Les responsables de département ne doivent pas
+                accéder aux dossiers confidentiels sans autorisation.
+            </div>
+
+            <p id="connectionStatus">
+                Vérification de la connexion...
+            </p>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/documents.js"></script>
+
+</body>
+</html>
