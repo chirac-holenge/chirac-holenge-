@@ -27,7 +27,6 @@
             </div>
 
             <form id="loginForm">
-
                 <div class="form-group">
                     <label for="telephone">Identifiant ou téléphone</label>
                     <input
@@ -36,8 +35,7 @@
                         name="telephone"
                         placeholder="Votre identifiant"
                         autocomplete="username"
-                        required
-                    >
+                        required>
                 </div>
 
                 <div class="form-group">
@@ -48,8 +46,7 @@
                         name="password"
                         placeholder="Votre mot de passe"
                         autocomplete="current-password"
-                        required
-                    >
+                        required>
                 </div>
 
                 <div class="forgot-password">
@@ -63,12 +60,10 @@
                 </button>
 
                 <p id="loginMessage" role="status"></p>
-
             </form>
 
             <div class="security">
-                <span>🔒</span>
-                Connexion sécurisée NOVATECH GROUP
+                🔒 Connexion sécurisée NOVATECH GROUP
             </div>
 
         </div>
@@ -77,6 +72,10 @@
             © 2026 NOVATECH GROUP — Tous droits réservés.
         </footer>
     </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase.js"></script>
+    <script src="js/login.js"></script>
 
 </body>
 </html>
