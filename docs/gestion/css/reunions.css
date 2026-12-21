@@ -1,0 +1,222 @@
+
+/* =================================
+   NOVATECH GROUP - REUNIONS
+================================= */
+
+.meeting-content {
+    padding: 25px;
+}
+
+/* Bannière */
+
+.meeting-banner {
+    background: linear-gradient(135deg, #142d4e, #2875b5);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.meeting-banner h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.meeting-banner p {
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* Statistiques */
+
+.meeting-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.meeting-stats .stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    border-left: 4px solid #2875b5;
+}
+
+.meeting-stats .stat-card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.meeting-stats .stat-card p {
+    font-size: 27px;
+    font-weight: bold;
+    color: #142d4e;
+}
+
+/* Barre d'outils */
+
+.meeting-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.meeting-toolbar input,
+.meeting-toolbar select {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+    outline: none;
+}
+
+.meeting-toolbar input:focus,
+.meeting-toolbar select:focus {
+    border-color: #2875b5;
+}
+
+.meeting-toolbar button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2875b5;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.meeting-toolbar button:hover {
+    background: #142d4e;
+}
+
+/* Messages */
+
+.meeting-message {
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    background: #eef5ff;
+    color: #174a7e;
+}
+
+.meeting-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.meeting-message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Panneaux */
+
+.meeting-panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.meeting-panel h2 {
+    color: #142d4e;
+    margin-bottom: 20px;
+    font-size: 19px;
+}
+
+/* Tableaux */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.meeting-panel table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.meeting-panel th,
+.meeting-panel td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5eaf0;
+    font-size: 13px;
+}
+
+.meeting-panel th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: bold;
+}
+
+.meeting-panel td {
+    color: #475569;
+}
+
+.meeting-panel tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Connexion */
+
+#connectionStatus {
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .meeting-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .meeting-content {
+        padding: 15px;
+    }
+
+    .meeting-banner {
+        padding: 22px;
+    }
+
+    .meeting-banner h2 {
+        font-size: 20px;
+    }
+
+    .meeting-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .meeting-stats .stat-card {
+        padding: 15px;
+    }
+
+    .meeting-stats .stat-card p {
+        font-size: 22px;
+    }
+
+    .meeting-toolbar {
+        flex-direction: column;
+    }
+
+    .meeting-toolbar input,
+    .meeting-toolbar select,
+    .meeting-toolbar button {
+        width: 100%;
+    }
+
+    .meeting-panel {
+        padding: 15px;
+    }
+}
