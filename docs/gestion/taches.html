@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des tâches - NOVATECH GROUP</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/taches.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+            <h2>NOVATECH GROUP</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Tableau de bord</a>
+            <a href="departements.html">Départements</a>
+            <a href="personnel.html">Personnel</a>
+            <a href="presences.html">Présences</a>
+            <a href="conges.html">Congés</a>
+            <a href="finances.html">Finances et paie</a>
+            <a href="materiels.html">Matériel et stocks</a>
+            <a href="vehicules.html">Véhicules</a>
+            <a href="missions.html">Missions</a>
+            <a href="taches.html" class="active">Tâches et objectifs</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="return-public">
+                Retour au site commercial
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuButton" class="menu-button">☰</button>
+
+            <h1>Tâches et objectifs</h1>
+
+            <button id="logoutButton" class="logout-button">
+                Déconnexion
+            </button>
+        </header>
+
+        <section class="task-content">
+
+            <div class="task-banner">
+                <h2>Organisation et suivi du travail</h2>
+                <p>
+                    Attribuez des tâches, fixez des objectifs et
+                    suivez les performances des équipes.
+                </p>
+            </div>
+
+            <div class="task-stats">
+
+                <div class="stat-card">
+                    <h3>Total des tâches</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Tâches en attente</h3>
+                    <p id="pendingTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Tâches en cours</h3>
+                    <p id="activeTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Tâches terminées</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+
+            </div>
+
+            <div class="task-toolbar">
+
+                <input
+                    type="search"
+                    id="searchTask"
+                    placeholder="Rechercher une tâche..."
+                >
+
+                <select id="taskStatus">
+                    <option value="">Tous les statuts</option>
+                    <option value="En attente">En attente</option>
+                    <option value="En cours">En cours</option>
+                    <option value="Terminée">Terminée</option>
+                    <option value="Annulée">Annulée</option>
+                </select>
+
+                <select id="taskPriority">
+                    <option value="">Toutes les priorités</option>
+                    <option value="Basse">Basse</option>
+                    <option value="Normale">Normale</option>
+                    <option value="Haute">Haute</option>
+                    <option value="Urgente">Urgente</option>
+                </select>
+
+                <button id="addTaskButton">
+                    + Nouvelle tâche
+                </button>
+
+            </div>
+
+            <div id="taskMessage" class="task-message">
+                Module en préparation.
+            </div>
+
+            <section class="task-panel">
+
+                <h2>Liste des tâches attribuées</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tâche</th>
+                                <th>Travailleur</th>
+                                <th>Département</th>
+                                <th>Date d'attribution</th>
+                                <th>Date limite</th>
+                                <th>Priorité</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="taskList">
+                            <tr>
+                                <td colspan="8">
+                                    Aucune tâche enregistrée.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section class="task-panel">
+
+                <h2>Suivi des objectifs</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Objectif</th>
+                                <th>Département</th>
+                                <th>Responsable</th>
+                                <th>Date limite</th>
+                                <th>Progression</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="objectiveList">
+                            <tr>
+                                <td colspan="6">
+                                    Aucun objectif enregistré.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <div id="connectionStatus"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/taches.js"></script>
+
+</body>
+</html>
