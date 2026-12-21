@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avances | NOVATECH GROUP</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/avances.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="../logo-novatech.png" alt="NOVATECH">
+            <h2>NOVATECH GROUP</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Tableau de bord</a>
+            <a href="departements.html">Départements</a>
+            <a href="personnel.html">Personnel</a>
+            <a href="presences.html">Présences</a>
+            <a href="conges.html">Congés</a>
+            <a href="finances.html">Finances et paie</a>
+            <a href="avances.html" class="active">Avances</a>
+            <a href="materiels.html">Matériels et stocks</a>
+            <a href="vehicules.html">Véhicules</a>
+            <a href="missions.html">Missions</a>
+            <a href="taches.html">Tâches et objectifs</a>
+            <a href="reunions.html">Réunions</a>
+            <a href="rapports.html">Rapports</a>
+            <a href="formations.html">Formations et certificats</a>
+            <a href="documents.html">Dossiers et documents</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html">Retour au site commercial</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuButton" class="menu-button">☰</button>
+            <h1>Gestion des avances</h1>
+            <button id="logoutButton" class="logout-button">
+                Déconnexion
+            </button>
+        </header>
+
+        <section class="advance-content">
+
+            <div class="advance-banner">
+                <h2>Avances sur rémunération</h2>
+                <p>
+                    Gérez les demandes, les validations,
+                    les décaissements et les remboursements
+                    des travailleurs.
+                </p>
+            </div>
+
+            <div class="advance-stats">
+
+                <div class="stat-card">
+                    <h3>Demandes reçues</h3>
+                    <p id="totalRequests">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>En attente</h3>
+                    <p id="pendingRequests">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Avances accordées</h3>
+                    <p id="approvedAdvances">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Montant à rembourser</h3>
+                    <p id="remainingAmount">0 USD</p>
+                </div>
+
+            </div>
+
+            <div class="advance-toolbar">
+
+                <input
+                    type="search"
+                    id="searchAdvance"
+                    placeholder="Rechercher un travailleur..."
+                >
+
+                <select id="advanceStatus">
+                    <option value="">Tous les statuts</option>
+                    <option value="En attente">En attente</option>
+                    <option value="Approuvée">Approuvée</option>
+                    <option value="Refusée">Refusée</option>
+                    <option value="Payée">Payée</option>
+                    <option value="Remboursée">Remboursée</option>
+                </select>
+
+                <button id="addAdvanceButton">
+                    + Enregistrer une avance
+                </button>
+
+            </div>
+
+            <div id="advanceMessage" class="advance-message"></div>
+
+            <section class="advance-panel">
+                <h2>Demandes d'avances</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Travailleur</th>
+                                <th>Département</th>
+                                <th>Montant demandé</th>
+                                <th>Motif</th>
+                                <th>Date de demande</th>
+                                <th>Statut</th>
+                                <th>Validation</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="advanceList">
+                            <tr>
+                                <td colspan="7">
+                                    Aucune demande enregistrée.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="advance-panel">
+                <h2>Suivi des remboursements</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Travailleur</th>
+                                <th>Montant accordé</th>
+                                <th>Montant remboursé</th>
+                                <th>Solde restant</th>
+                                <th>Mode de remboursement</th>
+                                <th>Prochaine échéance</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="repaymentList">
+                            <tr>
+                                <td colspan="7">
+                                    Aucun remboursement enregistré.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="advance-panel">
+                <h2>Historique des opérations</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Travailleur</th>
+                                <th>Opération</th>
+                                <th>Montant</th>
+                                <th>Référence</th>
+                                <th>Responsable</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="advanceHistory">
+                            <tr>
+                                <td colspan="6">
+                                    Aucune opération enregistrée.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="advance-note">
+                <strong>Règle de gestion :</strong>
+                aucune avance ne doit être considérée comme payée
+                avant la confirmation effective du décaissement.
+                Les remboursements et retenues doivent être justifiés,
+                enregistrés et autorisés.
+            </div>
+
+            <p id="connectionStatus">
+                Vérification de la connexion...
+            </p>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/avances.js"></script>
+
+</body>
+</html>
