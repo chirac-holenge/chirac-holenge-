@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formations et certificats | NOVATECH GROUP</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/formations.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="../logo-novatech.png" alt="NOVATECH">
+            <h2>NOVATECH GROUP</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Tableau de bord</a>
+            <a href="departements.html">Départements</a>
+            <a href="personnel.html">Personnel</a>
+            <a href="presences.html">Présences</a>
+            <a href="conges.html">Congés</a>
+            <a href="finances.html">Finances et paie</a>
+            <a href="materiels.html">Matériels et stocks</a>
+            <a href="vehicules.html">Véhicules</a>
+            <a href="missions.html">Missions</a>
+            <a href="taches.html">Tâches et objectifs</a>
+            <a href="reunions.html">Réunions</a>
+            <a href="rapports.html">Rapports</a>
+            <a href="formations.html" class="active">Formations et certificats</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html">Retour au site commercial</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuButton" class="menu-button">☰</button>
+            <h1>Formations et certificats</h1>
+            <button id="logoutButton" class="logout-button">
+                Déconnexion
+            </button>
+        </header>
+
+        <section class="formation-content">
+
+            <div class="formation-banner">
+                <h2>Développer les compétences de nos travailleurs</h2>
+                <p>
+                    Organisez les formations, suivez les participants
+                    et valorisez les compétences acquises.
+                </p>
+            </div>
+
+            <div class="formation-stats">
+
+                <div class="stat-card">
+                    <h3>Formations</h3>
+                    <p id="totalFormations">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>En cours</h3>
+                    <p id="activeFormations">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Participants</h3>
+                    <p id="totalParticipants">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Certificats délivrés</h3>
+                    <p id="totalCertificates">0</p>
+                </div>
+
+            </div>
+
+            <div class="formation-toolbar">
+                <input
+                    type="search"
+                    id="searchFormation"
+                    placeholder="Rechercher une formation..."
+                >
+
+                <select id="formationStatus">
+                    <option value="">Tous les statuts</option>
+                    <option value="Prévue">Prévue</option>
+                    <option value="En cours">En cours</option>
+                    <option value="Terminée">Terminée</option>
+                    <option value="Annulée">Annulée</option>
+                </select>
+
+                <button id="addFormationButton">
+                    + Nouvelle formation
+                </button>
+            </div>
+
+            <div id="formationMessage" class="formation-message"></div>
+
+            <section class="formation-panel">
+                <h2>Liste des formations</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Formation</th>
+                                <th>Formateur</th>
+                                <th>Département</th>
+                                <th>Date de début</th>
+                                <th>Date de fin</th>
+                                <th>Participants</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="formationList">
+                            <tr>
+                                <td colspan="7">
+                                    Aucune formation enregistrée.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="formation-panel">
+                <h2>Suivi des participants</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Travailleur</th>
+                                <th>Formation</th>
+                                <th>Département</th>
+                                <th>Participation</th>
+                                <th>Résultat</th>
+                                <th>Observation</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="participantList">
+                            <tr>
+                                <td colspan="6">
+                                    Aucun participant enregistré.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="formation-panel">
+                <h2>Certificats et attestations</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Travailleur</th>
+                                <th>Formation</th>
+                                <th>Type de document</th>
+                                <th>Date de délivrance</th>
+                                <th>Référence</th>
+                                <th>Document</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="certificateList">
+                            <tr>
+                                <td colspan="6">
+                                    Aucun certificat délivré.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="formation-note">
+                <strong>Important :</strong>
+                Les formations et certificats seront reliés aux dossiers
+                individuels des travailleurs après la configuration
+                de la base de données.
+            </div>
+
+            <p id="connectionStatus">
+                Vérification de la connexion...
+            </p>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/formations.js"></script>
+
+</body>
+</html>
