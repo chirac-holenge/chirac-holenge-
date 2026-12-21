@@ -1,0 +1,191 @@
+.advance-content {
+    padding: 25px;
+}
+
+.advance-banner {
+    background: linear-gradient(135deg, #17365d, #2874a6);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.advance-banner h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.advance-banner p {
+    line-height: 1.6;
+}
+
+.advance-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.advance-stats .stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 4px solid #2874a6;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.advance-stats .stat-card h3 {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.advance-stats .stat-card p {
+    color: #17365d;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.advance-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.advance-toolbar input,
+.advance-toolbar select {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+}
+
+.advance-toolbar button {
+    background: #2874a6;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.advance-toolbar button:hover {
+    background: #17365d;
+}
+
+.advance-message {
+    display: none;
+    padding: 13px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+}
+
+.advance-panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.advance-panel h2 {
+    color: #17365d;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.advance-panel table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+.advance-panel th,
+.advance-panel td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.advance-panel th {
+    background: #f3f6fa;
+    color: #263b55;
+}
+
+.advance-panel td {
+    color: #555;
+}
+
+.advance-note {
+    background: #fff7e6;
+    border-left: 4px solid #d99a21;
+    color: #66501f;
+    padding: 18px;
+    border-radius: 8px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+#connectionStatus {
+    padding: 12px;
+    color: #555;
+    font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+    .advance-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .advance-content {
+        padding: 15px;
+    }
+
+    .advance-banner {
+        padding: 22px;
+    }
+
+    .advance-banner h2 {
+        font-size: 20px;
+    }
+
+    .advance-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .advance-stats .stat-card {
+        padding: 15px;
+    }
+
+    .advance-stats .stat-card p {
+        font-size: 21px;
+    }
+
+    .advance-toolbar {
+        flex-direction: column;
+    }
+
+    .advance-toolbar input,
+    .advance-toolbar select,
+    .advance-toolbar button {
+        width: 100%;
+    }
+
+    .advance-panel {
+        padding: 15px;
+    }
+}
