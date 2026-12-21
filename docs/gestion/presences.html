@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestion des présences | NOVATECH GROUP</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/presences.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- MENU LATÉRAL -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+            <h2>NOVATECH GROUP</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html">Tableau de bord</a>
+            <a href="departements.html">Départements</a>
+            <a href="personnel.html">Personnel</a>
+            <a href="presences.html" class="active">Présences</a>
+            <a href="#">Congés et absences</a>
+            <a href="#">Finances et paie</a>
+            <a href="#">Matériels et stocks</a>
+            <a href="#">Commerce</a>
+            <a href="#">Partenaires</a>
+            <a href="#">Rapports</a>
+            <a href="#">Administration</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="return-public">
+                Retour au site commercial
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button id="menuButton" class="menu-toggle">
+                ☰
+            </button>
+
+            <div class="topbar-title">
+                <h2>Gestion des présences</h2>
+                <p>Suivi des heures de travail et des présences</p>
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                Déconnexion
+            </button>
+
+        </header>
+
+        <section class="attendance-content">
+
+            <!-- BANNIÈRE -->
+            <div class="attendance-banner">
+                <h1>Suivi des présences</h1>
+
+                <p>
+                    Contrôlez les arrivées, les départs, les retards
+                    et les absences des travailleurs.
+                </p>
+            </div>
+
+            <!-- STATISTIQUES -->
+            <div class="attendance-stats">
+
+                <div class="stat-card">
+                    <span>Présents aujourd'hui</span>
+                    <h2 id="presentCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Absents aujourd'hui</span>
+                    <h2 id="absentCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Retards aujourd'hui</span>
+                    <h2 id="lateCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Départs enregistrés</span>
+                    <h2 id="departureCount">0</h2>
+                </div>
+
+            </div>
+
+            <!-- DATE ET FILTRES -->
+            <div class="attendance-toolbar">
+
+                <div class="date-filter">
+                    <label for="attendanceDate">Date :</label>
+
+                    <input
+                        type="date"
+                        id="attendanceDate"
+                    >
+                </div>
+
+                <select id="departmentFilter">
+                    <option value="all">Tous les départements</option>
+                </select>
+
+                <select id="attendanceFilter">
+                    <option value="all">Tous les statuts</option>
+                    <option value="present">Présent</option>
+                    <option value="absent">Absent</option>
+                    <option value="late">En retard</option>
+                </select>
+
+            </div>
+
+            <!-- MESSAGES -->
+            <div
+                id="attendanceMessage"
+                class="attendance-message"
+                style="display:none;"
+            ></div>
+
+            <!-- TABLEAU DES PRÉSENCES -->
+            <div class="attendance-panel">
+
+                <div class="panel-heading">
+                    <h2>Registre des présences</h2>
+
+                    <p>
+                        Consultez les horaires et les statuts
+                        de chaque travailleur.
+                    </p>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="attendance-table">
+
+                        <thead>
+                            <tr>
+                                <th>Travailleur</th>
+                                <th>Département</th>
+                                <th>Arrivée</th>
+                                <th>Départ</th>
+                                <th>Durée</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="attendanceList">
+
+                            <tr>
+                                <td colspan="6">
+                                    Chargement des présences...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- INFORMATIONS -->
+            <div class="attendance-note">
+
+                <h3>Gestion et validation</h3>
+
+                <p>
+                    Les responsables de département pourront transmettre
+                    leurs rapports de présence. L'administrateur conservera
+                    la validation finale des corrections et des registres.
+                </p>
+
+            </div>
+
+            <div class="connection-status">
+                <span id="connectionStatus">
+                    Vérification de la connexion...
+                </span>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/presences.js"></script>
+
+</body>
+</html>
