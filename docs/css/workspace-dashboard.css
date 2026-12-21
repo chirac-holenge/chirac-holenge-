@@ -1,0 +1,132 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #172554;
+}
+
+header {
+    background: linear-gradient(120deg, #071a3d, #075985);
+    color: white;
+    padding: 25px 6%;
+}
+
+header h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #dbeafe;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.welcome {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+    color: #075985;
+}
+
+.status {
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.section-title {
+    margin: 25px 0 15px;
+    color: #0f172a;
+}
+
+.programmes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.day {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #0284c7;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.day h3 {
+    color: #0369a1;
+    margin-bottom: 10px;
+}
+
+.day p {
+    line-height: 1.6;
+    color: #475569;
+}
+
+.announcements {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.admin-link {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: #075985;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.admin-link:hover {
+    background: #0c4a6e;
+}
+
+.logout-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .welcome {
+        padding: 18px;
+    }
+}
