@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commerce - NOVATECH GROUP</title>
+    <link rel="stylesheet" href="css/commerce.css">
+</head>
+<body>
+
+<header class="topbar">
+    <button id="menuButton" class="menu-button">☰</button>
+
+    <div class="brand">
+        <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+        <span>NOVATECH GROUP</span>
+    </div>
+
+    <span id="connectionStatus">Vérification...</span>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+        <h2>Administration</h2>
+
+        <a href="dashboard.html">Tableau de bord</a>
+        <a href="departements.html">Départements</a>
+        <a href="personnel.html">Personnel</a>
+        <a href="presences.html">Présences</a>
+        <a href="conges.html">Congés</a>
+        <a href="finances.html">Finances</a>
+        <a href="materiels.html">Matériels</a>
+        <a href="vehicules.html">Véhicules</a>
+        <a href="missions.html">Missions</a>
+        <a href="taches.html">Tâches</a>
+        <a href="reunions.html">Réunions</a>
+        <a href="rapports.html">Rapports</a>
+        <a href="formations.html">Formations</a>
+        <a href="documents.html">Documents</a>
+        <a href="avances.html">Avances</a>
+        <a href="discipline.html">Discipline</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="commerce.html" class="active">Commerce</a>
+
+        <a href="../index.html">Retour au site public</a>
+
+        <button id="logoutButton">Déconnexion</button>
+    </aside>
+
+    <main class="content">
+
+        <div class="page-heading">
+            <p>ACTIVITÉS COMMERCIALES</p>
+            <h1>Gestion du commerce</h1>
+            <span>Suivi des produits, ventes, commandes et clients de NOVATECH GROUP.</span>
+        </div>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span>Produits enregistrés</span>
+                <strong id="totalProducts">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Ventes réalisées</span>
+                <strong id="totalSales">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Commandes en attente</span>
+                <strong id="pendingOrders">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Clients enregistrés</span>
+                <strong id="totalCustomers">0</strong>
+            </article>
+
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Gestion des produits</h2>
+                <p>Préparer le catalogue commercial.</p>
+            </div>
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="productName">Nom du produit</label>
+                    <input type="text" id="productName"
+                        placeholder="Nom du produit">
+                </div>
+
+                <div>
+                    <label for="productCategory">Catégorie</label>
+                    <input type="text" id="productCategory"
+                        placeholder="Catégorie">
+                </div>
+
+                <div>
+                    <label for="productPrice">Prix de vente (USD)</label>
+                    <input type="number" id="productPrice"
+                        min="0" step="0.01" placeholder="0.00">
+                </div>
+
+                <div>
+                    <label for="productStock">Quantité en stock</label>
+                    <input type="number" id="productStock"
+                        min="0" placeholder="0">
+                </div>
+
+            </div>
+
+            <button type="button" id="prepareProductButton"
+                class="primary-button">
+                Préparer le produit
+            </button>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Commandes commerciales</h2>
+                <p>Suivi des commandes et de leur traitement.</p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Référence</th>
+                            <th>Client</th>
+                            <th>Montant</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTable">
+                        <tr>
+                            <td colspan="5">
+                                Les commandes apparaîtront ici après
+                                la configuration de Supabase.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Historique des ventes</h2>
+                <p>Consultation des opérations commerciales.</p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Référence</th>
+                            <th>Produit</th>
+                            <th>Quantité</th>
+                            <th>Montant</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="salesTable">
+                        <tr>
+                            <td colspan="5">
+                                L'historique sera disponible après
+                                la connexion à Supabase.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="notice">
+            Cette interface est en préparation.
+            Les opérations commerciales réelles seront activées
+            après la configuration de la base de données et des autorisations.
+        </p>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/commerce.js"></script>
+
+</body>
+</html>
