@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matériel et Stocks - NOVATECH GROUP</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/materiels.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+            <h2>NOVATECH GROUP</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Tableau de bord</a>
+            <a href="departements.html">Départements</a>
+            <a href="personnel.html">Personnel</a>
+            <a href="presences.html">Présences</a>
+            <a href="conges.html">Congés et absences</a>
+            <a href="finances.html">Finances et paie</a>
+            <a href="materiels.html" class="active">Matériel et stocks</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="return-public">
+                ← Retour au site commercial
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuButton" class="menu-button">☰</button>
+            <h2>Matériel et Stocks</h2>
+            <button id="logoutButton">Déconnexion</button>
+        </header>
+
+        <section class="equipment-content">
+
+            <div class="equipment-banner">
+                <h1>Gestion du matériel et des stocks</h1>
+                <p>
+                    Suivez les équipements, les fournitures,
+                    les entrées, les sorties et les attributions
+                    de matériel de NOVATECH GROUP.
+                </p>
+            </div>
+
+            <div class="equipment-stats">
+
+                <div class="stat-card">
+                    <h3>Articles enregistrés</h3>
+                    <p id="totalItems">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Stock disponible</h3>
+                    <p id="availableItems">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Matériels attribués</h3>
+                    <p id="assignedItems">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Stock faible</h3>
+                    <p id="lowStockItems">0</p>
+                </div>
+
+            </div>
+
+            <div class="equipment-toolbar">
+
+                <input
+                    type="search"
+                    id="searchEquipment"
+                    placeholder="Rechercher un matériel..."
+                >
+
+                <select id="equipmentCategory">
+                    <option value="">Toutes les catégories</option>
+                    <option value="informatique">Informatique</option>
+                    <option value="bureau">Matériel de bureau</option>
+                    <option value="mobilier">Mobilier</option>
+                    <option value="vehicule">Véhicules</option>
+                    <option value="outillage">Outillage</option>
+                    <option value="autre">Autres</option>
+                </select>
+
+                <select id="equipmentStatus">
+                    <option value="">Tous les statuts</option>
+                    <option value="disponible">Disponible</option>
+                    <option value="attribue">Attribué</option>
+                    <option value="maintenance">En maintenance</option>
+                    <option value="endommage">Endommagé</option>
+                </select>
+
+                <button id="addEquipmentButton">
+                    + Ajouter un matériel
+                </button>
+
+            </div>
+
+            <div id="equipmentMessage" class="equipment-message"></div>
+
+            <div class="equipment-panel">
+
+                <div class="panel-header">
+                    <h2>Inventaire du matériel</h2>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Référence</th>
+                                <th>Désignation</th>
+                                <th>Catégorie</th>
+                                <th>Quantité</th>
+                                <th>Disponible</th>
+                                <th>État</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="equipmentList">
+                            <tr>
+                                <td colspan="7">
+                                    L'inventaire sera disponible
+                                    après la configuration de Supabase.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="equipment-panel">
+
+                <div class="panel-header">
+                    <h2>Derniers mouvements de stock</h2>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Matériel</th>
+                                <th>Type de mouvement</th>
+                                <th>Quantité</th>
+                                <th>Responsable</th>
+                                <th>Observation</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="stockMovements">
+                            <tr>
+                                <td colspan="6">
+                                    Aucun mouvement enregistré pour le moment.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="equipment-note">
+                <h3>Gestion et traçabilité du matériel</h3>
+                <p>
+                    Chaque entrée, sortie, attribution ou retour
+                    devra être enregistré avec son responsable,
+                    sa date et son historique.
+                </p>
+                <p>
+                    Les suppressions et corrections sensibles
+                    seront réservées aux administrateurs autorisés.
+                </p>
+            </div>
+
+            <div id="connectionStatus">
+                Vérification de la connexion...
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/materiels.js"></script>
+
+</body>
+</html>
