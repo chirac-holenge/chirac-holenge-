@@ -1,0 +1,193 @@
+.formation-content {
+    padding: 25px;
+}
+
+.formation-banner {
+    background: linear-gradient(135deg, #102b50, #1769aa);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.formation-banner h2 {
+    margin-bottom: 12px;
+    font-size: 25px;
+}
+
+.formation-banner p {
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+.formation-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.formation-stats .stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid #1769aa;
+}
+
+.stat-card h3 {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    color: #102b50;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.formation-toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.formation-toolbar input,
+.formation-toolbar select {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+}
+
+.formation-toolbar button {
+    background: #1769aa;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.formation-toolbar button:hover {
+    background: #102b50;
+}
+
+.formation-message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    display: none;
+}
+
+.formation-panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.formation-panel h2 {
+    color: #102b50;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.formation-panel table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.formation-panel th,
+.formation-panel td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.formation-panel th {
+    background: #f3f6fa;
+    color: #263b55;
+    font-weight: bold;
+}
+
+.formation-panel td {
+    color: #555;
+}
+
+.formation-note {
+    background: #eef5fc;
+    border-left: 4px solid #1769aa;
+    padding: 17px;
+    border-radius: 8px;
+    color: #34495e;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+#connectionStatus {
+    padding: 12px;
+    color: #555;
+    font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+    .formation-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .formation-content {
+        padding: 15px;
+    }
+
+    .formation-banner {
+        padding: 22px;
+    }
+
+    .formation-banner h2 {
+        font-size: 20px;
+    }
+
+    .formation-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .formation-stats .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card p {
+        font-size: 23px;
+    }
+
+    .formation-toolbar {
+        flex-direction: column;
+    }
+
+    .formation-toolbar input,
+    .formation-toolbar select,
+    .formation-toolbar button {
+        width: 100%;
+    }
+
+    .formation-panel {
+        padding: 15px;
+    }
+}
