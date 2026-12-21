@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152e">
+    <title>Connexion | NOVATECH GROUP</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+    <main class="login-container">
+        <div class="login-card">
+
+            <div class="logo-container">
+                <img src="../logo-novatech.png"
+                     alt="Logo NOVATECH GROUP">
+            </div>
+
+            <h1>NOVATECH GROUP</h1>
+            <p class="subtitle">Espace professionnel sécurisé</p>
+
+            <div class="welcome">
+                <h2>Bienvenue !</h2>
+                <p>Connectez-vous pour accéder à votre espace de travail.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="telephone">Identifiant ou téléphone</label>
+                    <input
+                        type="text"
+                        id="telephone"
+                        name="telephone"
+                        placeholder="Votre identifiant"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Votre mot de passe"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="forgot-password">
+                    <a href="../reset-password.html">
+                        Mot de passe oublié ?
+                    </a>
+                </div>
+
+                <button type="submit" id="loginButton">
+                    SE CONNECTER
+                </button>
+
+                <p id="loginMessage" role="status"></p>
+
+            </form>
+
+            <div class="security">
+                <span>🔒</span>
+                Connexion sécurisée NOVATECH GROUP
+            </div>
+
+        </div>
+
+        <footer>
+            © 2026 NOVATECH GROUP — Tous droits réservés.
+        </footer>
+    </main>
+
+</body>
+</html>
