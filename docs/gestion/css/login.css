@@ -173,3 +173,22 @@ footer {
         height: 95px;
     }
 }
+
+
+.return-public {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px;
+    border: 1px solid #1769aa;
+    border-radius: 10px;
+    color: #1769aa;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.return-public:hover {
+    background: #eaf3fc;
+}
