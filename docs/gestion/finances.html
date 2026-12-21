@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finances et Paie - NOVATECH GROUP</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/finances.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+            <h2>NOVATECH GROUP</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Tableau de bord</a>
+            <a href="departements.html">Départements</a>
+            <a href="personnel.html">Personnel</a>
+            <a href="presences.html">Présences</a>
+            <a href="conges.html">Congés et absences</a>
+            <a href="finances.html" class="active">Finances et paie</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="return-public">
+                ← Retour au site commercial
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuButton" class="menu-button">☰</button>
+
+            <h2>Finances et Paie</h2>
+
+            <button id="logoutButton">Déconnexion</button>
+        </header>
+
+        <section class="finance-content">
+
+            <div class="finance-banner">
+                <h1>Gestion financière et salariale</h1>
+                <p>
+                    Gérez les salaires, les avances, les primes,
+                    les déductions et les paiements des travailleurs.
+                </p>
+            </div>
+
+            <div class="finance-stats">
+
+                <div class="stat-card">
+                    <h3>Masse salariale</h3>
+                    <p id="totalPayroll">0 USD</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Salaires payés</h3>
+                    <p id="paidSalaries">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Salaires en attente</h3>
+                    <p id="pendingSalaries">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Avances en cours</h3>
+                    <p id="activeAdvances">0</p>
+                </div>
+
+            </div>
+
+            <div class="finance-toolbar">
+
+                <div>
+                    <label for="payrollMonth">Mois de paie</label>
+                    <input type="month" id="payrollMonth">
+                </div>
+
+                <div>
+                    <label for="salaryDepartment">Département</label>
+                    <select id="salaryDepartment">
+                        <option value="">Tous les départements</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="salaryStatus">Statut du paiement</label>
+                    <select id="salaryStatus">
+                        <option value="">Tous les statuts</option>
+                        <option value="paid">Payé</option>
+                        <option value="pending">En attente</option>
+                        <option value="approved">Validé</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="finance-panel">
+
+                <div class="panel-header">
+                    <h2>Gestion des salaires</h2>
+                    <button id="addSalaryButton">
+                        + Préparer un salaire
+                    </button>
+                </div>
+
+                <div id="financeMessage" class="finance-message"></div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Travailleur</th>
+                                <th>Département</th>
+                                <th>Salaire mensuel</th>
+                                <th>Avances</th>
+                                <th>Déductions</th>
+                                <th>Net à payer</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="salaryList">
+                            <tr>
+                                <td colspan="8">
+                                    Les données financières seront disponibles
+                                    après la configuration de Supabase.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="finance-panel">
+
+                <div class="panel-header">
+                    <h2>Historique des paiements</h2>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Travailleur</th>
+                                <th>Période</th>
+                                <th>Montant</th>
+                                <th>Mode de paiement</th>
+                                <th>Date de paiement</th>
+                                <th>Référence</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="paymentHistory">
+                            <tr>
+                                <td colspan="6">
+                                    Aucun historique disponible pour le moment.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="finance-note">
+                <h3>🔐 Confidentialité financière</h3>
+                <p>
+                    Les salaires, avances, primes, déductions et historiques
+                    de paiement sont des informations strictement confidentielles.
+                    Leur consultation et leur gestion sont réservées aux
+                    administrateurs autorisés.
+                </p>
+                <p>
+                    Toute validation de paiement devra être enregistrée
+                    et contrôlée avant son exécution.
+                </p>
+            </div>
+
+            <div id="connectionStatus">
+                Vérification de la connexion...
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/finances.js"></script>
+
+</body>
+</html>
