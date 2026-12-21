@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - NOVATECH GROUP</title>
+    <link rel="stylesheet" href="css/administration.css">
+</head>
+<body>
+
+<header class="topbar">
+    <button id="menuButton" class="menu-button">☰</button>
+
+    <div class="brand">
+        <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+        <span>NOVATECH GROUP</span>
+    </div>
+
+    <span id="connectionStatus">Vérification...</span>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+        <h2>Administration</h2>
+
+        <a href="dashboard.html">Tableau de bord</a>
+        <a href="departements.html">Départements</a>
+        <a href="personnel.html">Personnel</a>
+        <a href="presences.html">Présences</a>
+        <a href="conges.html">Congés</a>
+        <a href="finances.html">Finances</a>
+        <a href="materiels.html">Matériels</a>
+        <a href="vehicules.html">Véhicules</a>
+        <a href="missions.html">Missions</a>
+        <a href="taches.html">Tâches</a>
+        <a href="reunions.html">Réunions</a>
+        <a href="rapports.html">Rapports</a>
+        <a href="formations.html">Formations</a>
+        <a href="documents.html">Documents</a>
+        <a href="avances.html">Avances</a>
+        <a href="discipline.html">Discipline</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="commerce.html">Commerce</a>
+        <a href="partenaires.html">Partenaires</a>
+        <a href="administration.html" class="active">Administration</a>
+
+        <a href="../index.html">Retour au site public</a>
+
+        <button id="logoutButton">Déconnexion</button>
+    </aside>
+
+    <main class="content">
+
+        <div class="page-heading">
+            <p>CONTRÔLE ET SÉCURITÉ</p>
+            <h1>Administration générale</h1>
+            <span>Gestion des accès, des administrateurs et de la sécurité de NOVATECH GROUP.</span>
+        </div>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span>Administrateurs</span>
+                <strong id="totalAdmins">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Comptes actifs</span>
+                <strong id="activeAccounts">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Accès en attente</span>
+                <strong id="pendingAccess">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Activités enregistrées</span>
+                <strong id="totalActivities">0</strong>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Gestion des administrateurs</h2>
+                <p>Préparer la gestion des comptes administratifs.</p>
+            </div>
+
+            <form id="adminForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="adminName">Nom complet</label>
+                        <input type="text" id="adminName"
+                            placeholder="Nom de l'administrateur">
+                    </div>
+
+                    <div>
+                        <label for="adminPhone">Téléphone</label>
+                        <input type="tel" id="adminPhone"
+                            placeholder="+243...">
+                    </div>
+
+                    <div>
+                        <label for="adminEmail">Adresse e-mail</label>
+                        <input type="email" id="adminEmail"
+                            placeholder="administrateur@exemple.com">
+                    </div>
+
+                    <div>
+                        <label for="adminRole">Niveau d'autorisation</label>
+                        <select id="adminRole">
+                            <option value="super_admin">Super administrateur</option>
+                            <option value="gestionnaire">Gestionnaire</option>
+                            <option value="finance">Responsable financier</option>
+                            <option value="rh">Responsable RH</option>
+                            <option value="lecture">Lecture seule</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Préparer le compte
+                </button>
+
+            </form>
+
+            <p class="notice">
+                La création réelle des comptes et l'attribution des autorisations
+                seront activées après la configuration sécurisée de Supabase.
+            </p>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Répertoire des administrateurs</h2>
+                <p>Consultation des comptes et de leurs autorisations.</p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>E-mail</th>
+                            <th>Rôle</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminsTable">
+                        <tr>
+                            <td colspan="4">
+                                Les administrateurs apparaîtront ici après
+                                la configuration de Supabase.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Sécurité et autorisations</h2>
+                <p>Préparation des contrôles de sécurité.</p>
+            </div>
+
+            <div class="security-list">
+
+                <article>
+                    <h3>Gestion des rôles</h3>
+                    <p>Limiter chaque administrateur aux fonctions autorisées.</p>
+                </article>
+
+                <article>
+                    <h3>Protection des comptes</h3>
+                    <p>Préparer les contrôles de connexion et les protections contre les tentatives répétées.</p>
+                </article>
+
+                <article>
+                    <h3>Journal d'activité</h3>
+                    <p>Conserver une trace des opérations administratives importantes.</p>
+                </article>
+
+                <article>
+                    <h3>Double validation</h3>
+                    <p>Prévoir une deuxième approbation pour les opérations sensibles.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Journal des activités</h2>
+                <p>Suivi des actions réalisées dans le système.</p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Utilisateur</th>
+                            <th>Action</th>
+                            <th>Module</th>
+                            <th>Date</th>
+                            <th>Résultat</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activityTable">
+                        <tr>
+                            <td colspan="5">
+                                Le journal sera disponible après
+                                la configuration de Supabase.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/administration.js"></script>
+
+</body>
+</html>
