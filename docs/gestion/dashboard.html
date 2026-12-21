@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152e">
+    <title>Tableau de bord | NOVATECH GROUP</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+            <div>
+                <h2>NOVATECH</h2>
+                <span>GROUP</span>
+            </div>
+        </div>
+
+        <div class="admin-label">
+            ESPACE ADMINISTRATEUR
+        </div>
+
+        <nav class="navigation">
+            <a href="#overview" class="nav-link active" data-section="overview">
+                <span>▦</span> Vue d'ensemble
+            </a>
+
+            <a href="#departments" class="nav-link" data-section="departments">
+                <span>▤</span> Départements
+            </a>
+
+            <a href="#personnel" class="nav-link" data-section="personnel">
+                <span>♙</span> Gestion du personnel
+            </a>
+
+            <a href="#attendance" class="nav-link" data-section="attendance">
+                <span>◷</span> Présences et temps
+            </a>
+
+            <a href="#leaves" class="nav-link" data-section="leaves">
+                <span>▣</span> Congés et absences
+            </a>
+
+            <a href="#finance" class="nav-link" data-section="finance">
+                <span>◇</span> Finances et salaires
+            </a>
+
+            <a href="#materials" class="nav-link" data-section="materials">
+                <span>▦</span> Matériels et stocks
+            </a>
+
+            <a href="#commerce" class="nav-link" data-section="commerce">
+                <span>◈</span> Commerce
+            </a>
+
+            <a href="#partners" class="nav-link" data-section="partners">
+                <span>♧</span> Partenaires
+            </a>
+
+            <a href="#reports" class="nav-link" data-section="reports">
+                <span>▤</span> Rapports
+            </a>
+
+            <a href="#administration" class="nav-link" data-section="administration">
+                <span>⚙</span> Administration
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Innovation – Organisation – Performance</p>
+            <button id="logoutButton" type="button">
+                ↪ Déconnexion
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button id="menuButton" class="menu-button" type="button">
+                ☰
+            </button>
+
+            <div class="page-heading">
+                <h1>Tableau de bord</h1>
+                <p>Bienvenue dans votre espace de gestion.</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button type="button" class="notification-button"
+                    aria-label="Notifications">
+                    ♧
+                </button>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <strong>Administrateur</strong>
+                        <span>Administration générale</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="dashboard-section" id="overview">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">NOVATECH GROUP</span>
+                    <h2>Vue d'ensemble de l'entreprise</h2>
+                    <p>
+                        Pilotez les activités, les équipes et les
+                        différents départements depuis un seul espace.
+                    </p>
+                </div>
+                <div class="welcome-icon">✦</div>
+            </div>
+
+            <div class="section-title">
+                <div>
+                    <h2>Situation générale</h2>
+                    <p>Indicateurs principaux de l'entreprise</p>
+                </div>
+
+                <select id="periodFilter">
+                    <option value="today">Aujourd'hui</option>
+                    <option value="week">Cette semaine</option>
+                    <option value="month" selected>Ce mois</option>
+                    <option value="year">Cette année</option>
+                </select>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">♙</div>
+                    <div>
+                        <p>Travailleurs</p>
+                        <h3 id="workersCount">—</h3>
+                        <span>Personnel enregistré</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">▤</div>
+                    <div>
+                        <p>Départements</p>
+                        <h3 id="departmentsCount">—</h3>
+                        <span>Services de l'entreprise</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">◷</div>
+                    <div>
+                        <p>Présences</p>
+                        <h3 id="attendanceCount">—</h3>
+                        <span>Présences enregistrées</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">◇</div>
+                    <div>
+                        <p>Salaires payés</p>
+                        <h3 id="payrollCount">—</h3>
+                        <span>Paiements du mois</span>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="content-grid">
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Départements</h2>
+                            <p>Organisation de NOVATECH GROUP</p>
+                        </div>
+                    </div>
+
+                    <div id="departmentCards" class="department-grid">
+                        <p class="empty-state">
+                            Les départements apparaîtront ici.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Alertes importantes</h2>
+                            <p>Éléments nécessitant une attention</p>
+                        </div>
+                    </div>
+
+                    <div id="alertsList">
+                        <p class="empty-state">
+                            Aucune alerte chargée pour le moment.
+                        </p>
+                    </div>
+                </section>
+
+            </div>
+
+            <section class="panel activity-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Activités récentes</h2>
+                        <p>Historique des opérations</p>
+                    </div>
+                </div>
+
+                <div id="recentActivities">
+                    <p class="empty-state">
+                        Les activités récentes apparaîtront ici.
+                    </p>
+                </div>
+            </section>
+
+        </section>
+
+        <footer class="main-footer">
+            NOVATECH GROUP © 2026 — Innovation – Organisation – Performance
+        </footer>
+
+    </main>
+
+</div>
+
+<div id="connectionStatus" class="connection-status">
+    Vérification de la connexion...
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
