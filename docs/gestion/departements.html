@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152e">
+
+    <title>Départements | NOVATECH GROUP</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/departements.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+            <div>
+                <h2>NOVATECH</h2>
+                <span>GROUP</span>
+            </div>
+        </div>
+
+        <div class="admin-label">
+            ESPACE ADMINISTRATEUR
+        </div>
+
+        <nav class="navigation">
+
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Vue d'ensemble
+            </a>
+
+            <a href="departements.html"
+               class="nav-link active">
+                <span>▤</span> Départements
+            </a>
+
+            <a href="dashboard.html#personnel" class="nav-link">
+                <span>♙</span> Gestion du personnel
+            </a>
+
+            <a href="dashboard.html#attendance" class="nav-link">
+                <span>◷</span> Présences et temps
+            </a>
+
+            <a href="dashboard.html#leaves" class="nav-link">
+                <span>▣</span> Congés et absences
+            </a>
+
+            <a href="dashboard.html#finance" class="nav-link">
+                <span>◇</span> Finances et salaires
+            </a>
+
+            <a href="dashboard.html#materials" class="nav-link">
+                <span>▦</span> Matériels et stocks
+            </a>
+
+            <a href="dashboard.html#commerce" class="nav-link">
+                <span>◈</span> Commerce
+            </a>
+
+            <a href="dashboard.html#partners" class="nav-link">
+                <span>♧</span> Partenaires
+            </a>
+
+            <a href="dashboard.html#reports" class="nav-link">
+                <span>▤</span> Rapports
+            </a>
+
+            <a href="dashboard.html#administration" class="nav-link">
+                <span>⚙</span> Administration
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <p>Innovation – Organisation – Performance</p>
+
+            <a href="../index.html" class="return-public">
+                ← Retour au site commercial
+            </a>
+
+            <button id="logoutButton" type="button">
+                ↪ Déconnexion
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button id="menuButton"
+                    class="menu-button"
+                    type="button"
+                    aria-label="Ouvrir le menu">
+                ☰
+            </button>
+
+            <div class="page-heading">
+                <h1>Gestion des départements</h1>
+                <p>Organisation des services de l'entreprise.</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <strong>Administrateur</strong>
+                        <span>Administration générale</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="departments-section">
+
+            <div class="department-banner">
+                <span>NOVATECH GROUP</span>
+                <h2>Nos départements</h2>
+                <p>
+                    Organisez les services, désignez les responsables
+                    et gérez les équipes de votre entreprise.
+                </p>
+            </div>
+
+            <div class="department-toolbar">
+
+                <div>
+                    <h2>Organisation administrative</h2>
+                    <p>
+                        Gestion centrale des différents départements.
+                    </p>
+                </div>
+
+                <button type="button"
+                        id="addDepartmentButton"
+                        class="primary-button">
+                    + Nouveau département
+                </button>
+
+            </div>
+
+            <div class="department-summary">
+
+                <article class="summary-card">
+                    <span>Départements créés</span>
+                    <strong id="departmentTotal">—</strong>
+                </article>
+
+                <article class="summary-card">
+                    <span>Responsables désignés</span>
+                    <strong id="managerTotal">—</strong>
+                </article>
+
+                <article class="summary-card">
+                    <span>Départements actifs</span>
+                    <strong id="activeTotal">—</strong>
+                </article>
+
+            </div>
+
+            <section class="department-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Liste des départements</h2>
+                        <p>
+                            Consultez et organisez les différents services.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="departmentsList">
+
+                    <div class="department-empty">
+                        <div class="empty-icon">▤</div>
+
+                        <h3>Aucun département chargé</h3>
+
+                        <p>
+                            Les départements seront affichés ici
+                            après leur configuration.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div id="departmentMessage"
+                 class="department-message"
+                 role="status">
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            NOVATECH GROUP © 2026 —
+            Innovation – Organisation – Performance
+        </footer>
+
+    </main>
+
+</div>
+
+<div id="connectionStatus" class="connection-status">
+    Vérification de la connexion...
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/departements.js"></script>
+
+</body>
+</html>
