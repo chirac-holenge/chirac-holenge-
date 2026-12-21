@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des véhicules - NOVATECH GROUP</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/vehicules.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+            <h2>NOVATECH GROUP</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Tableau de bord</a>
+            <a href="departements.html">Départements</a>
+            <a href="personnel.html">Personnel</a>
+            <a href="presences.html">Présences</a>
+            <a href="conges.html">Congés et absences</a>
+            <a href="finances.html">Finances et paie</a>
+            <a href="materiels.html">Matériel et stocks</a>
+            <a href="vehicules.html" class="active">Véhicules</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="return-public">
+                ← Retour au site commercial
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuButton" class="menu-button">☰</button>
+            <h2>Gestion des véhicules</h2>
+            <button id="logoutButton">Déconnexion</button>
+        </header>
+
+        <section class="vehicle-content">
+
+            <div class="vehicle-banner">
+                <h1>Parc automobile NOVATECH GROUP</h1>
+                <p>
+                    Gérez les véhicules, les chauffeurs,
+                    les déplacements, le carburant,
+                    les entretiens et les dépenses.
+                </p>
+            </div>
+
+            <div class="vehicle-stats">
+
+                <div class="stat-card">
+                    <h3>Total véhicules</h3>
+                    <p id="totalVehicles">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Véhicules disponibles</h3>
+                    <p id="availableVehicles">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>En mission</h3>
+                    <p id="vehiclesOnMission">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>En maintenance</h3>
+                    <p id="vehiclesMaintenance">0</p>
+                </div>
+
+            </div>
+
+            <div class="vehicle-toolbar">
+
+                <input
+                    type="search"
+                    id="searchVehicle"
+                    placeholder="Rechercher un véhicule..."
+                >
+
+                <select id="vehicleStatus">
+                    <option value="">Tous les statuts</option>
+                    <option value="disponible">Disponible</option>
+                    <option value="mission">En mission</option>
+                    <option value="maintenance">En maintenance</option>
+                    <option value="indisponible">Indisponible</option>
+                </select>
+
+                <button id="addVehicleButton">
+                    + Ajouter un véhicule
+                </button>
+
+            </div>
+
+            <div id="vehicleMessage" class="vehicle-message"></div>
+
+            <div class="vehicle-panel">
+
+                <div class="panel-header">
+                    <h2>Parc automobile</h2>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Immatriculation</th>
+                                <th>Marque</th>
+                                <th>Modèle</th>
+                                <th>Chauffeur</th>
+                                <th>Kilométrage</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="vehicleList">
+                            <tr>
+                                <td colspan="7">
+                                    Les véhicules seront disponibles
+                                    après la configuration de Supabase.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="vehicle-panel">
+
+                <div class="panel-header">
+                    <h2>Dernières dépenses et opérations</h2>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Véhicule</th>
+                                <th>Type d'opération</th>
+                                <th>Montant</th>
+                                <th>Responsable</th>
+                                <th>Observation</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="vehicleOperations">
+                            <tr>
+                                <td colspan="6">
+                                    Aucune opération enregistrée pour le moment.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="vehicle-note">
+                <h3>Suivi et sécurité des véhicules</h3>
+                <p>
+                    Chaque déplacement, attribution,
+                    ravitaillement, entretien et réparation
+                    devra être enregistré avec une date
+                    et un responsable.
+                </p>
+                <p>
+                    Les dépenses et validations sensibles
+                    seront contrôlées par les administrateurs autorisés.
+                </p>
+            </div>
+
+            <div id="connectionStatus">
+                Vérification de la connexion...
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/vehicules.js"></script>
+
+</body>
+</html>
