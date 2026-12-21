@@ -549,3 +549,24 @@ button, select {
         flex-direction: column;
     }
 }
+
+
+.return-public {
+    display: block;
+    width: 100%;
+    padding: 12px 8px;
+    margin-bottom: 10px;
+    border: 1px solid #456180;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.return-public:hover {
+    background: #173c68;
+}
+
