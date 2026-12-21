@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réunions - NOVATECH GROUP</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/reunions.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+            <h2>NOVATECH GROUP</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Tableau de bord</a>
+            <a href="departements.html">Départements</a>
+            <a href="personnel.html">Personnel</a>
+            <a href="presences.html">Présences</a>
+            <a href="conges.html">Congés</a>
+            <a href="finances.html">Finances et paie</a>
+            <a href="materiels.html">Matériel et stocks</a>
+            <a href="vehicules.html">Véhicules</a>
+            <a href="missions.html">Missions</a>
+            <a href="taches.html">Tâches et objectifs</a>
+            <a href="reunions.html" class="active">Réunions</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="return-public">
+                Retour au site commercial
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuButton" class="menu-button">☰</button>
+
+            <h1>Réunions et comptes rendus</h1>
+
+            <button id="logoutButton" class="logout-button">
+                Déconnexion
+            </button>
+        </header>
+
+        <section class="meeting-content">
+
+            <div class="meeting-banner">
+                <h2>Organisation des réunions</h2>
+                <p>
+                    Planifiez les réunions, gérez les participants,
+                    conservez les décisions et suivez les engagements.
+                </p>
+            </div>
+
+            <div class="meeting-stats">
+
+                <div class="stat-card">
+                    <h3>Total des réunions</h3>
+                    <p id="totalMeetings">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Réunions programmées</h3>
+                    <p id="plannedMeetings">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Réunions terminées</h3>
+                    <p id="completedMeetings">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Comptes rendus disponibles</h3>
+                    <p id="availableReports">0</p>
+                </div>
+
+            </div>
+
+            <div class="meeting-toolbar">
+
+                <input
+                    type="search"
+                    id="searchMeeting"
+                    placeholder="Rechercher une réunion..."
+                >
+
+                <select id="meetingStatus">
+                    <option value="">Tous les statuts</option>
+                    <option value="Programmée">Programmée</option>
+                    <option value="En cours">En cours</option>
+                    <option value="Terminée">Terminée</option>
+                    <option value="Annulée">Annulée</option>
+                </select>
+
+                <button id="addMeetingButton">
+                    + Nouvelle réunion
+                </button>
+
+            </div>
+
+            <div id="meetingMessage" class="meeting-message">
+                Module en préparation.
+            </div>
+
+            <section class="meeting-panel">
+
+                <h2>Calendrier et liste des réunions</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Objet</th>
+                                <th>Département</th>
+                                <th>Date</th>
+                                <th>Heure</th>
+                                <th>Lieu</th>
+                                <th>Responsable</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="meetingList">
+                            <tr>
+                                <td colspan="8">
+                                    Aucune réunion enregistrée.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section class="meeting-panel">
+
+                <h2>Participants aux réunions</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Réunion</th>
+                                <th>Participant</th>
+                                <th>Département</th>
+                                <th>Présence</th>
+                                <th>Observation</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="meetingParticipants">
+                            <tr>
+                                <td colspan="5">
+                                    Aucun participant enregistré.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section class="meeting-panel">
+
+                <h2>Comptes rendus et décisions</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Réunion</th>
+                                <th>Rédacteur</th>
+                                <th>Décisions prises</th>
+                                <th>Actions à suivre</th>
+                                <th>Document</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="meetingReports">
+                            <tr>
+                                <td colspan="6">
+                                    Aucun compte rendu enregistré.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <div id="connectionStatus"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/reunions.js"></script>
+
+</body>
+</html>
