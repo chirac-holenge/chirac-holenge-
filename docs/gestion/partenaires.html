@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partenaires - NOVATECH GROUP</title>
+    <link rel="stylesheet" href="css/partenaires.css">
+</head>
+<body>
+
+<header class="topbar">
+    <button id="menuButton" class="menu-button">☰</button>
+
+    <div class="brand">
+        <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+        <span>NOVATECH GROUP</span>
+    </div>
+
+    <span id="connectionStatus">Vérification...</span>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+        <h2>Administration</h2>
+
+        <a href="dashboard.html">Tableau de bord</a>
+        <a href="departements.html">Départements</a>
+        <a href="personnel.html">Personnel</a>
+        <a href="presences.html">Présences</a>
+        <a href="conges.html">Congés</a>
+        <a href="finances.html">Finances</a>
+        <a href="materiels.html">Matériels</a>
+        <a href="vehicules.html">Véhicules</a>
+        <a href="missions.html">Missions</a>
+        <a href="taches.html">Tâches</a>
+        <a href="reunions.html">Réunions</a>
+        <a href="rapports.html">Rapports</a>
+        <a href="formations.html">Formations</a>
+        <a href="documents.html">Documents</a>
+        <a href="avances.html">Avances</a>
+        <a href="discipline.html">Discipline</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="commerce.html">Commerce</a>
+        <a href="partenaires.html" class="active">Partenaires</a>
+
+        <a href="../index.html">Retour au site public</a>
+
+        <button id="logoutButton">Déconnexion</button>
+    </aside>
+
+    <main class="content">
+
+        <div class="page-heading">
+            <p>RÉSEAU PROFESSIONNEL</p>
+            <h1>Gestion des partenaires</h1>
+            <span>Administration des relations et collaborations professionnelles.</span>
+        </div>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span>Total partenaires</span>
+                <strong id="totalPartners">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Partenaires actifs</span>
+                <strong id="activePartners">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Fournisseurs</span>
+                <strong id="totalSuppliers">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Accords en cours</span>
+                <strong id="activeAgreements">0</strong>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Préparer une fiche partenaire</h2>
+                <p>Informations générales sur une entreprise ou un collaborateur.</p>
+            </div>
+
+            <form id="partnerForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="partnerName">Nom du partenaire</label>
+                        <input type="text" id="partnerName"
+                            placeholder="Nom de l'entreprise ou personne">
+                    </div>
+
+                    <div>
+                        <label for="partnerType">Type de partenariat</label>
+                        <select id="partnerType">
+                            <option value="commercial">Partenaire commercial</option>
+                            <option value="fournisseur">Fournisseur</option>
+                            <option value="technique">Partenaire technique</option>
+                            <option value="institutionnel">Partenaire institutionnel</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="partnerContact">Personne de contact</label>
+                        <input type="text" id="partnerContact"
+                            placeholder="Nom du responsable">
+                    </div>
+
+                    <div>
+                        <label for="partnerPhone">Téléphone</label>
+                        <input type="tel" id="partnerPhone"
+                            placeholder="+243...">
+                    </div>
+
+                    <div>
+                        <label for="partnerEmail">Adresse e-mail</label>
+                        <input type="email" id="partnerEmail"
+                            placeholder="contact@exemple.com">
+                    </div>
+
+                    <div>
+                        <label for="partnerAddress">Adresse</label>
+                        <input type="text" id="partnerAddress"
+                            placeholder="Adresse du partenaire">
+                    </div>
+
+                </div>
+
+                <label for="partnerDescription">Description de la collaboration</label>
+                <textarea id="partnerDescription" rows="4"
+                    placeholder="Décrivez la collaboration envisagée..."></textarea>
+
+                <button type="submit" class="primary-button">
+                    Préparer la fiche
+                </button>
+
+            </form>
+
+            <p class="notice">
+                Les fiches seront réellement enregistrées après
+                la configuration de Supabase.
+            </p>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Répertoire des partenaires</h2>
+                <p>Liste et suivi des relations professionnelles.</p>
+            </div>
+
+            <div class="filters">
+                <input type="search" id="searchPartners"
+                    placeholder="Rechercher un partenaire...">
+
+                <select id="filterPartnerType">
+                    <option value="all">Tous les types</option>
+                    <option value="commercial">Commercial</option>
+                    <option value="fournisseur">Fournisseur</option>
+                    <option value="technique">Technique</option>
+                    <option value="institutionnel">Institutionnel</option>
+                    <option value="autre">Autre</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Partenaire</th>
+                            <th>Type</th>
+                            <th>Contact</th>
+                            <th>Téléphone</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="partnersTable">
+                        <tr>
+                            <td colspan="5">
+                                Les partenaires apparaîtront ici après
+                                la configuration de Supabase.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script src="js/partenaires.js"></script>
+
+</body>
+</html>
