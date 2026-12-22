@@ -1,47 +1,95 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // =====================================
+    // ELEMENTS DE LA PAGE
+    // =====================================
+
     const connectionStatus = document.getElementById("connectionStatus");
     const menuButton = document.getElementById("menuButton");
     const sidebar = document.getElementById("sidebar");
     const logoutButton = document.getElementById("logoutButton");
     const equipmentMessage = document.getElementById("equipmentMessage");
 
-    // Vérification de Supabase
-    if (typeof supabaseClient === "undefined") {
-        afficherMessage(
-            "La connexion à Supabase n'est pas disponible.",
-            "error"
-        );
+    // =====================================
+    // MENU HAMBURGER
+    // =====================================
 
-        connectionStatus.textContent = "Connexion indisponible";
-        return;
+    if (menuButton && sidebar) {
+
+        menuButton.addEventListener("click", () => {
+
+            const ouvert = sidebar.classList.toggle("open");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(ouvert)
+            );
+
+            menuButton.setAttribute(
+                "aria-label",
+                ouvert ? "Fermer le menu" : "Ouvrir le menu"
+            );
+
+        });
+
+        sidebar.querySelectorAll(".nav-link").forEach(lien => {
+
+            lien.addEventListener("click", () => {
+
+                sidebar.classList.remove("open");
+
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Ouvrir le menu");
+
+            });
+
+        });
+
+    } else {
+
+        console.error("Menu hamburger ou sidebar introuvable.");
+
     }
 
-    // Affichage des messages
+    // =====================================
+    // AFFICHAGE DES MESSAGES
+    // =====================================
+
     function afficherMessage(message, type = "info") {
 
         if (!equipmentMessage) return;
 
         equipmentMessage.textContent = message;
         equipmentMessage.className = "equipment-message " + type;
+        equipmentMessage.style.display = "block";
+
     }
 
-    // Vérification de la connexion Internet
+    // =====================================
+    // CONNEXION INTERNET
+    // =====================================
+
     function verifierConnexionInternet() {
 
+        if (!connectionStatus) return;
+
         if (navigator.onLine) {
+
             connectionStatus.textContent =
                 "● Connexion Internet disponible";
 
             connectionStatus.style.color = "#15803d";
 
         } else {
+
             connectionStatus.textContent =
                 "● Connexion Internet indisponible";
 
             connectionStatus.style.color = "#dc2626";
+
         }
+
     }
 
     window.addEventListener("online", verifierConnexionInternet);
@@ -49,16 +97,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
     verifierConnexionInternet();
 
-    // Menu mobile
-    if (menuButton && sidebar) {
+    // =====================================
+    // STATISTIQUES
+    // =====================================
 
-        menuButton.addEventListener("click", () => {
-            sidebar.classList.toggle("active");
-        });
+    function initialiserStatistiques() {
+
+        const total = document.getElementById("totalItems");
+        const disponible = document.getElementById("availableItems");
+        const attribue = document.getElementById("assignedItems");
+        const stockFaible = document.getElementById("lowStockItems");
+
+        if (total) total.textContent = "0";
+        if (disponible) disponible.textContent = "0";
+        if (attribue) attribue.textContent = "0";
+        if (stockFaible) stockFaible.textContent = "0";
 
     }
 
-    // Vérification des droits administrateur
+    initialiserStatistiques();
+
+    // =====================================
+    // VERIFICATION SUPABASE
+    // =====================================
+
+    function supabaseDisponible() {
+
+        return (
+            typeof supabaseClient !== "undefined" &&
+            supabaseClient !== null &&
+            supabaseClient.auth
+        );
+
+    }
+
+    // =====================================
+    // VERIFICATION ADMINISTRATEUR
+    // =====================================
+
     async function verifierAdministrateur() {
 
         try {
@@ -95,6 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
 
                 window.location.href = "login.html";
+
                 return false;
 
             }
@@ -104,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
 
             console.error(
-                "Erreur de vérification des droits :",
+                "Erreur de vérification administrateur :",
                 error
             );
 
@@ -119,7 +196,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // Déconnexion
+    // =====================================
+    // DECONNEXION
+    // =====================================
+
     if (logoutButton) {
 
         logoutButton.addEventListener("click", async () => {
@@ -130,13 +210,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!confirmation) return;
 
-            const { error } =
-                await supabaseClient.auth.signOut();
-
-            if (error) {
+            if (!supabaseDisponible()) {
 
                 afficherMessage(
-                    "Erreur pendant la déconnexion.",
+                    "Connexion Supabase indisponible.",
                     "error"
                 );
 
@@ -144,33 +221,91 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
-            window.location.href = "login.html";
+            try {
+
+                const { error } =
+                    await supabaseClient.auth.signOut();
+
+                if (error) {
+
+                    afficherMessage(
+                        "Erreur pendant la déconnexion.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+                window.location.href = "login.html";
+
+            } catch (error) {
+
+                console.error(error);
+
+                afficherMessage(
+                    "Une erreur est survenue pendant la déconnexion.",
+                    "error"
+                );
+
+            }
 
         });
 
     }
 
-    // Initialisation des statistiques
-    function initialiserStatistiques() {
+    // =====================================
+    // BOUTON AJOUTER UN MATERIEL
+    // =====================================
 
-        document.getElementById("totalItems").textContent = "0";
-        document.getElementById("availableItems").textContent = "0";
-        document.getElementById("assignedItems").textContent = "0";
-        document.getElementById("lowStockItems").textContent = "0";
+    const addEquipmentButton =
+        document.getElementById("addEquipmentButton");
+
+    if (addEquipmentButton) {
+
+        addEquipmentButton.addEventListener("click", () => {
+
+            afficherMessage(
+                "La fonction d'enregistrement du matériel sera activée après la configuration de la base de données.",
+                "info"
+            );
+
+        });
 
     }
 
-    // Initialisation du module
+    // =====================================
+    // INITIALISATION DU MODULE
+    // =====================================
+
     async function initialiserModule() {
+
+        if (!supabaseDisponible()) {
+
+            afficherMessage(
+                "La connexion à Supabase n'est pas disponible.",
+                "error"
+            );
+
+            if (connectionStatus) {
+
+                connectionStatus.textContent =
+                    "Connexion indisponible";
+
+                connectionStatus.style.color = "#dc2626";
+
+            }
+
+            return;
+
+        }
 
         const autorise = await verifierAdministrateur();
 
         if (!autorise) return;
 
-        initialiserStatistiques();
-
         afficherMessage(
-            "Accès administrateur confirmé. Le module matériel et stocks sera activé après la configuration des tables et des règles de sécurité.",
+            "Accès administrateur confirmé. Le module matériels et stocks sera activé après la configuration des tables et des règles de sécurité.",
             "info"
         );
 
