@@ -1,20 +1,39 @@
 
-/* =================================
-   NOVATECH GROUP - REUNIONS
-================================= */
+/* ==========================================
+   NOVATECH GROUP - GESTION DES REUNIONS
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* CONTENU PRINCIPAL */
 
 .meeting-content {
+    width: 100%;
+    min-width: 0;
     padding: 25px;
 }
 
-/* Bannière */
+/* BANNIERE */
 
 .meeting-banner {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(135deg, #142d4e, #2875b5);
     color: white;
     padding: 30px;
     border-radius: 15px;
     margin-bottom: 25px;
+}
+
+.banner-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    margin-bottom: 12px;
 }
 
 .meeting-banner h2 {
@@ -25,22 +44,24 @@
 .meeting-banner p {
     line-height: 1.6;
     opacity: 0.95;
+    max-width: 750px;
 }
 
-/* Statistiques */
+/* STATISTIQUES */
 
 .meeting-stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 25px;
 }
 
 .meeting-stats .stat-card {
+    min-width: 0;
     background: white;
     padding: 22px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
     border-left: 4px solid #2875b5;
 }
 
@@ -48,6 +69,7 @@
     font-size: 14px;
     color: #64748b;
     margin-bottom: 12px;
+    line-height: 1.5;
 }
 
 .meeting-stats .stat-card p {
@@ -56,7 +78,7 @@
     color: #142d4e;
 }
 
-/* Barre d'outils */
+/* BARRE D'OUTILS */
 
 .meeting-toolbar {
     display: flex;
@@ -69,18 +91,24 @@
 .meeting-toolbar select {
     flex: 1;
     min-width: 180px;
+    min-height: 45px;
     padding: 13px;
     border: 1px solid #d5dce5;
     border-radius: 8px;
     outline: none;
+    background: white;
+    color: #334155;
+    font-size: 14px;
 }
 
 .meeting-toolbar input:focus,
 .meeting-toolbar select:focus {
     border-color: #2875b5;
+    box-shadow: 0 0 0 3px rgba(40, 117, 181, 0.10);
 }
 
 .meeting-toolbar button {
+    min-height: 45px;
     padding: 13px 20px;
     border: none;
     border-radius: 8px;
@@ -88,13 +116,14 @@
     color: white;
     font-weight: bold;
     cursor: pointer;
+    transition: background 0.3s ease;
 }
 
 .meeting-toolbar button:hover {
     background: #142d4e;
 }
 
-/* Messages */
+/* MESSAGES */
 
 .meeting-message {
     padding: 14px;
@@ -102,6 +131,7 @@
     margin-bottom: 20px;
     background: #eef5ff;
     color: #174a7e;
+    line-height: 1.5;
 }
 
 .meeting-message.error {
@@ -114,14 +144,24 @@
     color: #166534;
 }
 
-/* Panneaux */
+.meeting-message.info {
+    background: #eef5ff;
+    color: #174a7e;
+}
+
+/* PANNEAUX */
 
 .meeting-panel {
+    min-width: 0;
     background: white;
     padding: 22px;
     border-radius: 12px;
     margin-bottom: 25px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.panel-header {
+    margin-bottom: 18px;
 }
 
 .meeting-panel h2 {
@@ -130,11 +170,12 @@
     font-size: 19px;
 }
 
-/* Tableaux */
+/* TABLEAUX */
 
 .table-container {
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .meeting-panel table {
@@ -149,12 +190,14 @@
     text-align: left;
     border-bottom: 1px solid #e5eaf0;
     font-size: 13px;
+    vertical-align: middle;
 }
 
 .meeting-panel th {
     background: #f1f5f9;
     color: #334155;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .meeting-panel td {
@@ -165,22 +208,25 @@
     background: #f8fafc;
 }
 
-/* Connexion */
+/* CONNEXION */
 
 #connectionStatus {
     margin-top: 20px;
     font-size: 13px;
+    color: #64748b;
 }
 
-/* Responsive */
+/* TABLETTES */
 
 @media (max-width: 1000px) {
     .meeting-stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 600px) {
+/* TELEPHONES */
+
+@media (max-width: 700px) {
     .meeting-content {
         padding: 15px;
     }
@@ -190,16 +236,20 @@
     }
 
     .meeting-banner h2 {
-        font-size: 20px;
+        font-size: 21px;
     }
 
     .meeting-stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
     .meeting-stats .stat-card {
         padding: 15px;
+    }
+
+    .meeting-stats .stat-card h3 {
+        font-size: 12px;
     }
 
     .meeting-stats .stat-card p {
@@ -214,9 +264,38 @@
     .meeting-toolbar select,
     .meeting-toolbar button {
         width: 100%;
+        min-width: 0;
     }
 
     .meeting-panel {
         padding: 15px;
+    }
+
+    .meeting-panel h2 {
+        font-size: 17px;
+    }
+}
+
+/* PETITS TELEPHONES */
+
+@media (max-width: 380px) {
+    .meeting-content {
+        padding: 10px;
+    }
+
+    .meeting-banner {
+        padding: 18px;
+    }
+
+    .meeting-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .meeting-stats .stat-card {
+        padding: 15px;
+    }
+
+    .meeting-panel {
+        padding: 12px;
     }
 }
