@@ -7,7 +7,10 @@
 
 document.addEventListener("DOMContentLoaded", async function () {
 
+    // ======================================
     // ÉLÉMENTS HTML
+    // ======================================
+
     const connectionStatus = document.getElementById("connectionStatus");
     const menuButton = document.getElementById("menuButton");
     const sidebar = document.getElementById("sidebar");
@@ -49,27 +52,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // ======================================
-    // VÉRIFICATION DE SUPABASE
-    // ======================================
-
-    if (
-        typeof supabaseClient === "undefined" ||
-        !supabaseClient
-    ) {
-        if (connectionStatus) {
-            connectionStatus.textContent =
-                "Service de connexion indisponible.";
-        }
-
-        afficherMessage(
-            "Impossible de vérifier votre accès. Réessayez plus tard.",
-            "error"
-        );
-
-        return;
-    }
-
-    // ======================================
     // ÉTAT DE LA CONNEXION INTERNET
     // ======================================
 
@@ -78,9 +60,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (!connectionStatus) return;
 
         if (navigator.onLine) {
+
             connectionStatus.textContent = "● En ligne";
             connectionStatus.classList.remove("offline");
+
         } else {
+
             connectionStatus.textContent = "● Hors ligne";
             connectionStatus.classList.add("offline");
         }
@@ -109,6 +94,28 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // ======================================
+    // VÉRIFICATION DE SUPABASE
+    // ======================================
+
+    if (
+        typeof supabaseClient === "undefined" ||
+        !supabaseClient
+    ) {
+
+        if (connectionStatus) {
+            connectionStatus.textContent =
+                "Service de connexion indisponible.";
+        }
+
+        afficherMessage(
+            "Impossible de vérifier votre accès. Vérifiez votre connexion et réessayez.",
+            "error"
+        );
+
+        return;
+    }
+
+    // ======================================
     // VÉRIFICATION ADMINISTRATEUR
     // ======================================
 
@@ -121,8 +128,14 @@ document.addEventListener("DOMContentLoaded", async function () {
                 error: sessionError
             } = await supabaseClient.auth.getSession();
 
-            if (sessionError || !sessionData.session) {
+            if (sessionError) {
+                throw sessionError;
+            }
+
+            if (!sessionData || !sessionData.session) {
+
                 window.location.replace("login.html");
+
                 return false;
             }
 
@@ -138,18 +151,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 .maybeSingle();
 
             if (profilError) {
-
-                console.error(
-                    "Erreur de vérification du profil :",
-                    profilError
-                );
-
-                afficherMessage(
-                    "Impossible de vérifier vos autorisations.",
-                    "error"
-                );
-
-                return false;
+                throw profilError;
             }
 
             if (!profil || profil.role !== "admin") {
@@ -161,7 +163,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 return false;
             }
 
-            // Afficher le profil administrateur
+            // AFFICHAGE DU PROFIL ADMINISTRATEUR
 
             const nom = profil.nom || "Administrateur";
 
@@ -174,6 +176,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
 
             if (adminAvatar) {
+
                 adminAvatar.textContent =
                     nom.trim().charAt(0).toUpperCase() || "A";
             }
@@ -188,7 +191,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
 
             afficherMessage(
-                "Une erreur est survenue pendant la vérification de votre accès.",
+                "Impossible de vérifier vos autorisations. Réessayez.",
                 "error"
             );
 
@@ -238,7 +241,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // ======================================
-    // BOUTON AJOUTER UN TRAVAILLEUR
+    // AJOUTER UN TRAVAILLEUR
     // ======================================
 
     if (addWorkerButton) {
@@ -260,8 +263,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         searchWorker.addEventListener("input", function () {
 
-            masquerMessage();
-
             afficherMessage(
                 "La recherche sera disponible lorsque les travailleurs seront chargés.",
                 "info"
@@ -277,8 +278,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         statusFilter.addEventListener("change", function () {
 
-            masquerMessage();
-
             afficherMessage(
                 "Le filtrage sera activé après le chargement des travailleurs.",
                 "info"
@@ -292,7 +291,11 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     if (logoutButton) {
 
+        const texteInitial = logoutButton.innerHTML;
+
         logoutButton.addEventListener("click", async function () {
+
+            if (logoutButton.disabled) return;
 
             const confirmation = confirm(
                 "Voulez-vous vraiment vous déconnecter ?"
@@ -323,12 +326,12 @@ document.addEventListener("DOMContentLoaded", async function () {
                 );
 
                 afficherMessage(
-                    "La déconnexion a échoué. Veuillez réessayer.",
+                    "La déconnexion a échoué. Vérifiez votre connexion et réessayez.",
                     "error"
                 );
 
                 logoutButton.disabled = false;
-                logoutButton.textContent = "Déconnexion";
+                logoutButton.innerHTML = texteInitial;
             }
         });
     }
@@ -352,6 +355,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
     }
 
-    demarrerModule();
+    await demarrerModule();
 
 });
