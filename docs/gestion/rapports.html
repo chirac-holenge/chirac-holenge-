@@ -12,34 +12,45 @@
 
 <body>
 
-<div class="dashboard-container">
+<div class="app-container">
 
     <aside class="sidebar" id="sidebar">
 
-        <div class="sidebar-header">
+        <div class="brand">
             <img src="../logo-novatech.png" alt="NOVATECH GROUP">
             <h2>NOVATECH GROUP</h2>
         </div>
 
-        <nav class="sidebar-menu">
-            <a href="dashboard.html">Tableau de bord</a>
-            <a href="departements.html">Départements</a>
-            <a href="personnel.html">Personnel</a>
-            <a href="presences.html">Présences</a>
-            <a href="conges.html">Congés</a>
-            <a href="finances.html">Finances et paie</a>
-            <a href="materiels.html">Matériel et stocks</a>
-            <a href="vehicules.html">Véhicules</a>
-            <a href="missions.html">Missions</a>
-            <a href="taches.html">Tâches et objectifs</a>
-            <a href="reunions.html">Réunions</a>
-            <a href="rapports.html" class="active">Rapports et évaluations</a>
+        <div class="admin-label">ESPACE ADMINISTRATION</div>
+
+        <nav class="navigation">
+
+            <a href="dashboard.html" class="nav-link">Tableau de bord</a>
+            <a href="departements.html" class="nav-link">Départements</a>
+            <a href="personnel.html" class="nav-link">Personnel</a>
+            <a href="presences.html" class="nav-link">Présences</a>
+            <a href="conges.html" class="nav-link">Congés et absences</a>
+            <a href="finances.html" class="nav-link">Finances et salaires</a>
+            <a href="materiels.html" class="nav-link">Matériels et stocks</a>
+            <a href="vehicules.html" class="nav-link">Véhicules</a>
+            <a href="missions.html" class="nav-link">Missions</a>
+            <a href="taches.html" class="nav-link">Tâches et objectifs</a>
+            <a href="reunions.html" class="nav-link">Réunions</a>
+            <a href="partenaires.html" class="nav-link">Partenaires</a>
+            <a href="rapports.html" class="nav-link active">Rapports et évaluations</a>
+
         </nav>
 
         <div class="sidebar-footer">
+
             <a href="../index.html" class="return-public">
                 Retour au site commercial
             </a>
+
+            <button id="logoutButton" class="logout-button">
+                Déconnexion
+            </button>
+
         </div>
 
     </aside>
@@ -47,23 +58,43 @@
     <main class="main-content">
 
         <header class="topbar">
-            <button id="menuButton" class="menu-button">☰</button>
 
-            <h1>Rapports et évaluations</h1>
-
-            <button id="logoutButton" class="logout-button">
-                Déconnexion
+            <button
+                id="menuButton"
+                class="menu-button"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+            >
+                ☰
             </button>
+
+            <div class="page-heading">
+                <h1>Rapports et évaluations</h1>
+                <p>Suivi administratif et performances des équipes</p>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+                    <span>Administrateur</span>
+                </div>
+            </div>
+
         </header>
 
-        <section class="report-content">
+        <section class="reports-content">
 
-            <div class="report-banner">
+            <div class="reports-banner">
+
+                <div class="banner-label">PILOTAGE ET PERFORMANCE</div>
+
                 <h2>Suivi des activités et performances</h2>
+
                 <p>
                     Centralisez les rapports, analysez les résultats
                     et évaluez les performances des équipes.
                 </p>
+
             </div>
 
             <div class="report-stats">
@@ -71,61 +102,83 @@
                 <div class="stat-card">
                     <h3>Total des rapports</h3>
                     <p id="totalReports">0</p>
+                    <small>Rapports enregistrés</small>
                 </div>
 
                 <div class="stat-card">
                     <h3>Rapports en attente</h3>
                     <p id="pendingReports">0</p>
+                    <small>À examiner</small>
                 </div>
 
                 <div class="stat-card">
                     <h3>Rapports validés</h3>
                     <p id="approvedReports">0</p>
+                    <small>Rapports approuvés</small>
                 </div>
 
                 <div class="stat-card">
                     <h3>Évaluations réalisées</h3>
                     <p id="totalEvaluations">0</p>
+                    <small>Suivi des travailleurs</small>
                 </div>
 
             </div>
 
-            <div class="report-toolbar">
+            <section class="report-panel">
 
-                <input
-                    type="search"
-                    id="searchReport"
-                    placeholder="Rechercher un rapport..."
-                >
+                <div class="section-heading">
+                    <div>
+                        <h2>Centre de consultation</h2>
+                        <p>Rechercher et filtrer les rapports reçus</p>
+                    </div>
+                </div>
 
-                <select id="reportType">
-                    <option value="">Tous les types</option>
-                    <option value="Quotidien">Quotidien</option>
-                    <option value="Hebdomadaire">Hebdomadaire</option>
-                    <option value="Mensuel">Mensuel</option>
-                    <option value="Département">Département</option>
-                    <option value="Mission">Mission</option>
-                </select>
+                <div class="report-toolbar">
 
-                <select id="reportStatus">
-                    <option value="">Tous les statuts</option>
-                    <option value="En attente">En attente</option>
-                    <option value="Validé">Validé</option>
-                    <option value="Rejeté">Rejeté</option>
-                </select>
+                    <input
+                        type="search"
+                        id="searchReport"
+                        placeholder="Rechercher un rapport..."
+                    >
 
-            </div>
+                    <select id="reportType">
+                        <option value="">Tous les types</option>
+                        <option value="Quotidien">Quotidien</option>
+                        <option value="Hebdomadaire">Hebdomadaire</option>
+                        <option value="Mensuel">Mensuel</option>
+                        <option value="Département">Département</option>
+                        <option value="Mission">Mission</option>
+                    </select>
 
-            <div id="reportMessage" class="report-message">
-                Module en préparation.
-            </div>
+                    <select id="reportStatus">
+                        <option value="">Tous les statuts</option>
+                        <option value="En attente">En attente</option>
+                        <option value="Validé">Validé</option>
+                        <option value="Rejeté">Rejeté</option>
+                    </select>
+
+                </div>
+
+                <div id="reportMessage" class="report-message">
+                    Module en préparation.
+                </div>
+
+            </section>
 
             <section class="report-panel">
 
-                <h2>Rapports des travailleurs et responsables</h2>
+                <div class="section-heading">
+                    <div>
+                        <h2>Rapports des travailleurs et responsables</h2>
+                        <p>Consultation et validation des rapports d'activité</p>
+                    </div>
+                </div>
 
                 <div class="table-container">
-                    <table>
+
+                    <table class="reports-table">
+
                         <thead>
                             <tr>
                                 <th>Date</th>
@@ -145,17 +198,26 @@
                                 </td>
                             </tr>
                         </tbody>
+
                     </table>
+
                 </div>
 
             </section>
 
             <section class="report-panel">
 
-                <h2>Évaluations des travailleurs</h2>
+                <div class="section-heading">
+                    <div>
+                        <h2>Évaluations des travailleurs</h2>
+                        <p>Suivi des résultats et performances individuelles</p>
+                    </div>
+                </div>
 
                 <div class="table-container">
-                    <table>
+
+                    <table class="reports-table">
+
                         <thead>
                             <tr>
                                 <th>Travailleur</th>
@@ -175,17 +237,26 @@
                                 </td>
                             </tr>
                         </tbody>
+
                     </table>
+
                 </div>
 
             </section>
 
             <section class="report-panel">
 
-                <h2>Recommandations et observations</h2>
+                <div class="section-heading">
+                    <div>
+                        <h2>Recommandations et observations</h2>
+                        <p>Actions proposées et suivi des améliorations</p>
+                    </div>
+                </div>
 
                 <div class="table-container">
-                    <table>
+
+                    <table class="reports-table">
+
                         <thead>
                             <tr>
                                 <th>Date</th>
@@ -203,12 +274,18 @@
                                 </td>
                             </tr>
                         </tbody>
+
                     </table>
+
                 </div>
 
             </section>
 
-            <div id="connectionStatus"></div>
+            <div id="connectionStatus" class="connection-status"></div>
+
+            <footer class="main-footer">
+                NOVATECH GROUP — Administration et suivi des performances
+            </footer>
 
         </section>
 
