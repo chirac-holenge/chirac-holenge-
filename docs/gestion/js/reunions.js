@@ -5,31 +5,69 @@ document.addEventListener("DOMContentLoaded", () => {
     const menuButton = document.getElementById("menuButton");
     const sidebar = document.getElementById("sidebar");
     const logoutButton = document.getElementById("logoutButton");
-    const meetingMessage = document.getElementById("meetingMessage");
+    const reportMessage = document.getElementById("reportMessage");
 
-    // Afficher les messages
+    // =====================================
+    // MENU HAMBURGER
+    // =====================================
+
+    if (menuButton && sidebar) {
+
+        menuButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+
+            const ouvert = sidebar.classList.toggle("open");
+
+            menuButton.setAttribute("aria-expanded", String(ouvert));
+        });
+
+        // Fermer en cliquant à l'extérieur
+        document.addEventListener("click", (event) => {
+
+            if (
+                sidebar.classList.contains("open") &&
+                !sidebar.contains(event.target) &&
+                !menuButton.contains(event.target)
+            ) {
+                sidebar.classList.remove("open");
+                menuButton.setAttribute("aria-expanded", "false");
+            }
+
+        });
+
+        // Fermer après sélection d'une page
+        document.querySelectorAll(".nav-link").forEach((link) => {
+
+            link.addEventListener("click", () => {
+                sidebar.classList.remove("open");
+                menuButton.setAttribute("aria-expanded", "false");
+            });
+
+        });
+
+    } else {
+        console.error("Bouton hamburger ou sidebar introuvable.");
+    }
+
+    // =====================================
+    // MESSAGES
+    // =====================================
+
     function afficherMessage(message, type = "info") {
-        if (!meetingMessage) return;
 
-        meetingMessage.textContent = message;
-        meetingMessage.className = "meeting-message " + type;
+        if (!reportMessage) return;
+
+        reportMessage.textContent = message;
+        reportMessage.className = "report-message " + type;
+
     }
 
-    // Vérifier Supabase
-    if (typeof supabaseClient === "undefined") {
-        if (connectionStatus) {
-            connectionStatus.textContent = "Supabase indisponible";
-        }
+    // =====================================
+    // CONNEXION INTERNET
+    // =====================================
 
-        afficherMessage(
-            "La connexion à Supabase n'est pas disponible.",
-            "error"
-        );
-        return;
-    }
-
-    // Vérifier Internet
     function verifierConnexion() {
+
         if (!connectionStatus) return;
 
         if (navigator.onLine) {
@@ -39,32 +77,61 @@ document.addEventListener("DOMContentLoaded", () => {
             connectionStatus.textContent = "Hors ligne";
             connectionStatus.className = "connection-offline";
         }
+
     }
+
+    verifierConnexion();
 
     window.addEventListener("online", verifierConnexion);
     window.addEventListener("offline", verifierConnexion);
 
-    verifierConnexion();
+    // =====================================
+    // STATISTIQUES
+    // =====================================
 
-    // Menu mobile
-    if (menuButton && sidebar) {
-        menuButton.addEventListener("click", () => {
-            sidebar.classList.toggle("active");
-        });
+    const statistiques = [
+        "totalReports",
+        "pendingReports",
+        "approvedReports",
+        "totalEvaluations"
+    ];
+
+    statistiques.forEach((id) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = "0";
+    });
+
+    // =====================================
+    // VÉRIFICATION SUPABASE
+    // =====================================
+
+    if (typeof supabaseClient === "undefined") {
+
+        afficherMessage(
+            "La connexion à Supabase n'est pas disponible.",
+            "error"
+        );
+
+        return;
     }
 
-    // Vérifier les droits administrateur
+    // =====================================
+    // VÉRIFICATION ADMINISTRATEUR
+    // =====================================
+
     async function verifierAdministrateur() {
+
         try {
-            const { data: sessionData, error: sessionError } =
+
+            const { data, error } =
                 await supabaseClient.auth.getSession();
 
-            if (sessionError || !sessionData.session) {
+            if (error || !data.session) {
                 window.location.href = "login.html";
                 return false;
             }
 
-            const user = sessionData.session.user;
+            const user = data.session.user;
 
             const { data: profil, error: profilError } =
                 await supabaseClient
@@ -74,17 +141,20 @@ document.addEventListener("DOMContentLoaded", () => {
                     .single();
 
             if (profilError || !profil || profil.role !== "admin") {
+
                 await supabaseClient.auth.signOut();
 
                 alert("Accès réservé à l'administrateur.");
 
                 window.location.href = "login.html";
+
                 return false;
             }
 
             return true;
 
         } catch (error) {
+
             console.error("Erreur de vérification :", error);
 
             afficherMessage(
@@ -94,59 +164,64 @@ document.addEventListener("DOMContentLoaded", () => {
 
             return false;
         }
+
     }
 
-    // Déconnexion
+    // =====================================
+    // DÉCONNEXION
+    // =====================================
+
     if (logoutButton) {
+
         logoutButton.addEventListener("click", async () => {
 
-            const confirmation = confirm(
-                "Voulez-vous vraiment vous déconnecter ?"
-            );
-
-            if (!confirmation) return;
-
-            const { error } = await supabaseClient.auth.signOut();
-
-            if (error) {
-                afficherMessage(
-                    "Erreur lors de la déconnexion.",
-                    "error"
-                );
+            if (!confirm("Voulez-vous vraiment vous déconnecter ?")) {
                 return;
             }
 
-            window.location.href = "login.html";
+            try {
+
+                const { error } = await supabaseClient.auth.signOut();
+
+                if (error) {
+                    afficherMessage("Erreur lors de la déconnexion.", "error");
+                    return;
+                }
+
+                window.location.href = "login.html";
+
+            } catch (error) {
+
+                console.error(error);
+
+                afficherMessage(
+                    "Une erreur est survenue pendant la déconnexion.",
+                    "error"
+                );
+
+            }
+
         });
+
     }
 
-    // Initialiser les statistiques
-    function initialiserStatistiques() {
+    // =====================================
+    // INITIALISATION
+    // =====================================
 
-        const totalMeetings = document.getElementById("totalMeetings");
-        const plannedMeetings = document.getElementById("plannedMeetings");
-        const completedMeetings = document.getElementById("completedMeetings");
-        const availableReports = document.getElementById("availableReports");
-
-        if (totalMeetings) totalMeetings.textContent = "0";
-        if (plannedMeetings) plannedMeetings.textContent = "0";
-        if (completedMeetings) completedMeetings.textContent = "0";
-        if (availableReports) availableReports.textContent = "0";
-    }
-
-    // Initialisation du module
     async function initialiserModule() {
 
         const autorise = await verifierAdministrateur();
 
         if (!autorise) return;
 
-        initialiserStatistiques();
-
         afficherMessage(
-            "Le module Réunions est préparé. La planification, les participants, les comptes rendus et les décisions seront activés après la configuration des tables et des règles de sécurité dans Supabase.",
+            "Le module Rapports et évaluations est prêt. " +
+            "Les fonctionnalités seront activées après la configuration " +
+            "des tables et des règles de sécurité dans Supabase.",
             "info"
         );
+
     }
 
     initialiserModule();
