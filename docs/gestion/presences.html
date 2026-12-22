@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152e">
 
-    <title>Gestion des présences | NOVATECH GROUP</title>
+    <title>Présences et temps | NOVATECH GROUP</title>
 
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/presences.css">
@@ -13,63 +14,120 @@
 
 <body>
 
-<div class="dashboard-container">
+<div class="app-container">
 
-    <!-- MENU LATÉRAL -->
     <aside class="sidebar" id="sidebar">
 
-        <div class="sidebar-header">
+        <div class="brand">
             <img src="../logo-novatech.png" alt="NOVATECH GROUP">
-            <h2>NOVATECH GROUP</h2>
+            <div>
+                <h2>NOVATECH</h2>
+                <span>GROUP</span>
+            </div>
         </div>
 
-        <nav class="sidebar-menu">
+        <div class="admin-label">
+            ESPACE ADMINISTRATEUR
+        </div>
 
-            <a href="dashboard.html">Tableau de bord</a>
-            <a href="departements.html">Départements</a>
-            <a href="personnel.html">Personnel</a>
-            <a href="presences.html" class="active">Présences</a>
-            <a href="#">Congés et absences</a>
-            <a href="#">Finances et paie</a>
-            <a href="#">Matériels et stocks</a>
-            <a href="#">Commerce</a>
-            <a href="#">Partenaires</a>
-            <a href="#">Rapports</a>
-            <a href="#">Administration</a>
+        <nav class="navigation" aria-label="Navigation administrateur">
+
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Vue d'ensemble
+            </a>
+
+            <a href="departements.html" class="nav-link">
+                <span>▤</span> Départements
+            </a>
+
+            <a href="personnel.html" class="nav-link">
+                <span>♙</span> Gestion du personnel
+            </a>
+
+            <a href="presences.html" class="nav-link active" aria-current="page">
+                <span>◷</span> Présences et temps
+            </a>
+
+            <a href="conges.html" class="nav-link">
+                <span>▣</span> Congés et absences
+            </a>
+
+            <a href="finances.html" class="nav-link">
+                <span>◇</span> Finances et salaires
+            </a>
+
+            <a href="materiels.html" class="nav-link">
+                <span>▦</span> Matériels et stocks
+            </a>
+
+            <a href="commerce.html" class="nav-link">
+                <span>◈</span> Commerce
+            </a>
+
+            <a href="partenaires.html" class="nav-link">
+                <span>♧</span> Partenaires
+            </a>
+
+            <a href="rapports.html" class="nav-link">
+                <span>▤</span> Rapports
+            </a>
+
+            <a href="administration.html" class="nav-link">
+                <span>⚙</span> Administration
+            </a>
 
         </nav>
 
         <div class="sidebar-footer">
+
+            <p>Innovation – Organisation – Performance</p>
+
             <a href="../index.html" class="return-public">
-                Retour au site commercial
+                ← Retour au site commercial
             </a>
+
+            <button id="logoutButton" type="button">
+                ↪ Déconnexion
+            </button>
+
         </div>
 
     </aside>
 
-    <!-- CONTENU PRINCIPAL -->
     <main class="main-content">
 
         <header class="topbar">
 
-            <button id="menuButton" class="menu-toggle">
+            <button
+                id="menuButton"
+                class="menu-button"
+                type="button"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false">
                 ☰
             </button>
 
-            <div class="topbar-title">
-                <h2>Gestion des présences</h2>
-                <p>Suivi des heures de travail et des présences</p>
+            <div class="page-heading">
+                <h1>Gestion des présences</h1>
+                <p>Suivi des heures de travail et des présences.</p>
             </div>
 
-            <button id="logoutButton" class="logout-button">
-                Déconnexion
-            </button>
+            <div class="topbar-actions">
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <strong>Administrateur</strong>
+                        <span>Administration générale</span>
+                    </div>
+                </div>
+
+            </div>
 
         </header>
 
         <section class="attendance-content">
 
-            <!-- BANNIÈRE -->
             <div class="attendance-banner">
                 <h1>Suivi des présences</h1>
 
@@ -79,7 +137,6 @@
                 </p>
             </div>
 
-            <!-- STATISTIQUES -->
             <div class="attendance-stats">
 
                 <div class="stat-card">
@@ -104,16 +161,11 @@
 
             </div>
 
-            <!-- DATE ET FILTRES -->
             <div class="attendance-toolbar">
 
                 <div class="date-filter">
                     <label for="attendanceDate">Date :</label>
-
-                    <input
-                        type="date"
-                        id="attendanceDate"
-                    >
+                    <input type="date" id="attendanceDate">
                 </div>
 
                 <select id="departmentFilter">
@@ -129,14 +181,13 @@
 
             </div>
 
-            <!-- MESSAGES -->
             <div
                 id="attendanceMessage"
                 class="attendance-message"
                 style="display:none;"
-            ></div>
+                role="status">
+            </div>
 
-            <!-- TABLEAU DES PRÉSENCES -->
             <div class="attendance-panel">
 
                 <div class="panel-heading">
@@ -164,13 +215,11 @@
                         </thead>
 
                         <tbody id="attendanceList">
-
                             <tr>
                                 <td colspan="6">
                                     Chargement des présences...
                                 </td>
                             </tr>
-
                         </tbody>
 
                     </table>
@@ -179,7 +228,6 @@
 
             </div>
 
-            <!-- INFORMATIONS -->
             <div class="attendance-note">
 
                 <h3>Gestion et validation</h3>
@@ -192,16 +240,19 @@
 
             </div>
 
-            <div class="connection-status">
-                <span id="connectionStatus">
-                    Vérification de la connexion...
-                </span>
-            </div>
-
         </section>
+
+        <footer class="main-footer">
+            NOVATECH GROUP © 2026 —
+            Innovation – Organisation – Performance
+        </footer>
 
     </main>
 
+</div>
+
+<div id="connectionStatus" class="connection-status">
+    Vérification de la connexion...
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
