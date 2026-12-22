@@ -6,20 +6,22 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // ==========================================
+    // ÉLÉMENTS DE LA PAGE
+    // ==========================================
+
     const connectionStatus = document.getElementById("connectionStatus");
     const menuButton = document.getElementById("menuButton");
     const sidebar = document.getElementById("sidebar");
     const logoutButton = document.getElementById("logoutButton");
     const attendanceMessage = document.getElementById("attendanceMessage");
 
-    // Vérification de Supabase
-    if (typeof supabaseClient === "undefined") {
-        afficherMessage("Connexion à Supabase indisponible.", "error");
-        return;
-    }
+    // ==========================================
+    // AFFICHAGE DES MESSAGES
+    // ==========================================
 
-    // Affichage des messages
     function afficherMessage(message, type = "info") {
+
         if (!attendanceMessage) return;
 
         attendanceMessage.textContent = message;
@@ -27,15 +29,53 @@ document.addEventListener("DOMContentLoaded", () => {
         attendanceMessage.style.display = "block";
     }
 
-    // État de la connexion Internet
+    // ==========================================
+    // MENU HAMBURGER
+    // ==========================================
+
+    if (menuButton && sidebar) {
+
+        menuButton.addEventListener("click", () => {
+
+            const ouvert = sidebar.classList.toggle("open");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(ouvert)
+            );
+        });
+
+        // Fermer le menu après avoir choisi une page
+        sidebar.querySelectorAll(".nav-link").forEach(lien => {
+
+            lien.addEventListener("click", () => {
+
+                sidebar.classList.remove("open");
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+            });
+        });
+    }
+
+    // ==========================================
+    // ÉTAT DE LA CONNEXION INTERNET
+    // ==========================================
+
     function verifierConnexionInternet() {
 
         if (connectionStatus) {
+
             connectionStatus.textContent = navigator.onLine
                 ? "En ligne"
                 : "Hors ligne";
 
-            connectionStatus.classList.toggle("offline", !navigator.onLine);
+            connectionStatus.classList.toggle(
+                "offline",
+                !navigator.onLine
+            );
         }
     }
 
@@ -44,14 +84,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     verifierConnexionInternet();
 
-    // Menu mobile
-    if (menuButton && sidebar) {
-        menuButton.addEventListener("click", () => {
-            sidebar.classList.toggle("active");
-        });
+    // ==========================================
+    // VÉRIFICATION DE SUPABASE
+    // ==========================================
+
+    if (typeof supabaseClient === "undefined") {
+
+        afficherMessage(
+            "Connexion à Supabase indisponible.",
+            "error"
+        );
+
+        return;
     }
 
-    // Vérification des droits administrateur
+    // ==========================================
+    // VÉRIFICATION DES DROITS ADMINISTRATEUR
+    // ==========================================
+
     async function verifierAdministrateur() {
 
         try {
@@ -60,6 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 await supabaseClient.auth.getSession();
 
             if (sessionError || !sessionData.session) {
+
                 window.location.href = "login.html";
                 return false;
             }
@@ -74,8 +125,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     .single();
 
             if (profilError || !profil || profil.role !== "admin") {
+
                 await supabaseClient.auth.signOut();
+
                 window.location.href = "login.html";
+
                 return false;
             }
 
@@ -83,7 +137,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (erreur) {
 
-            console.error("Erreur de vérification :", erreur);
+            console.error(
+                "Erreur de vérification :",
+                erreur
+            );
 
             afficherMessage(
                 "Impossible de vérifier les autorisations.",
@@ -94,7 +151,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Déconnexion
+    // ==========================================
+    // DÉCONNEXION
+    // ==========================================
+
     if (logoutButton) {
 
         logoutButton.addEventListener("click", async () => {
@@ -108,7 +168,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const { error } = await supabaseClient.auth.signOut();
 
             if (error) {
-                afficherMessage("La déconnexion a échoué.", "error");
+
+                afficherMessage(
+                    "La déconnexion a échoué.",
+                    "error"
+                );
+
                 return;
             }
 
@@ -116,7 +181,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Initialisation des statistiques
+    // ==========================================
+    // INITIALISATION DES STATISTIQUES
+    // ==========================================
+
     function initialiserStatistiques() {
 
         const presentCount = document.getElementById("presentCount");
@@ -130,19 +198,33 @@ document.addEventListener("DOMContentLoaded", () => {
         if (departureCount) departureCount.textContent = "0";
     }
 
-    // Initialisation de la date du jour
+    // ==========================================
+    // INITIALISATION DE LA DATE DU JOUR
+    // ==========================================
+
     const attendanceDate = document.getElementById("attendanceDate");
 
     if (attendanceDate) {
+
         const maintenant = new Date();
+
         const annee = maintenant.getFullYear();
-        const mois = String(maintenant.getMonth() + 1).padStart(2, "0");
-        const jour = String(maintenant.getDate()).padStart(2, "0");
+
+        const mois = String(
+            maintenant.getMonth() + 1
+        ).padStart(2, "0");
+
+        const jour = String(
+            maintenant.getDate()
+        ).padStart(2, "0");
 
         attendanceDate.value = `${annee}-${mois}-${jour}`;
     }
 
-    // Préparation des filtres
+    // ==========================================
+    // PRÉPARATION DES FILTRES
+    // ==========================================
+
     const departmentFilter = document.getElementById("departmentFilter");
     const attendanceFilter = document.getElementById("attendanceFilter");
 
@@ -155,18 +237,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (attendanceDate) {
-        attendanceDate.addEventListener("change", filtresEnPreparation);
+        attendanceDate.addEventListener(
+            "change",
+            filtresEnPreparation
+        );
     }
 
     if (departmentFilter) {
-        departmentFilter.addEventListener("change", filtresEnPreparation);
+        departmentFilter.addEventListener(
+            "change",
+            filtresEnPreparation
+        );
     }
 
     if (attendanceFilter) {
-        attendanceFilter.addEventListener("change", filtresEnPreparation);
+        attendanceFilter.addEventListener(
+            "change",
+            filtresEnPreparation
+        );
     }
 
-    // Démarrage du module
+    // ==========================================
+    // DÉMARRAGE DU MODULE
+    // ==========================================
+
     async function demarrerModule() {
 
         initialiserStatistiques();
