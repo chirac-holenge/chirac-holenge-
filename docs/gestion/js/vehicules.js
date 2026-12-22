@@ -7,61 +7,171 @@ document.addEventListener("DOMContentLoaded", () => {
     const logoutButton = document.getElementById("logoutButton");
     const vehicleMessage = document.getElementById("vehicleMessage");
 
-    // Vérifier la disponibilité de Supabase
+    // =====================================
+    // MENU HAMBURGER
+    // =====================================
+
+    if (menuButton && sidebar) {
+
+        menuButton.addEventListener("click", (event) => {
+
+            event.stopPropagation();
+
+            const ouvert = sidebar.classList.toggle("open");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(ouvert)
+            );
+
+        });
+
+        // Fermer en cliquant à l'extérieur
+        document.addEventListener("click", (event) => {
+
+            if (
+                sidebar.classList.contains("open") &&
+                !sidebar.contains(event.target) &&
+                !menuButton.contains(event.target)
+            ) {
+
+                sidebar.classList.remove("open");
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            }
+
+        });
+
+        // Fermer après sélection d'une page
+        document.querySelectorAll(".nav-link").forEach((link) => {
+
+            link.addEventListener("click", () => {
+
+                sidebar.classList.remove("open");
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            });
+
+        });
+
+    } else {
+        console.error("Bouton hamburger ou sidebar introuvable.");
+    }
+
+    // =====================================
+    // AFFICHAGE DES MESSAGES
+    // =====================================
+
+    function afficherMessage(message, type = "info") {
+
+        if (!vehicleMessage) return;
+
+        vehicleMessage.textContent = message;
+        vehicleMessage.className = "vehicle-message " + type;
+
+    }
+
+    // =====================================
+    // CONNEXION INTERNET
+    // =====================================
+
+    function verifierConnexion() {
+
+        if (!connectionStatus) return;
+
+        if (navigator.onLine) {
+
+            connectionStatus.textContent = "En ligne";
+            connectionStatus.className = "connection-online";
+
+        } else {
+
+            connectionStatus.textContent = "Hors ligne";
+            connectionStatus.className = "connection-offline";
+
+        }
+
+    }
+
+    verifierConnexion();
+
+    window.addEventListener("online", verifierConnexion);
+    window.addEventListener("offline", verifierConnexion);
+
+    // =====================================
+    // STATISTIQUES
+    // =====================================
+
+    function initialiserStatistiques() {
+
+        const statistiques = [
+            "totalVehicles",
+            "availableVehicles",
+            "vehiclesOnMission",
+            "vehiclesMaintenance"
+        ];
+
+        statistiques.forEach((id) => {
+
+            const element = document.getElementById(id);
+
+            if (element) {
+                element.textContent = "0";
+            }
+
+        });
+
+    }
+
+    initialiserStatistiques();
+
+    // =====================================
+    // VÉRIFICATION SUPABASE
+    // =====================================
+
     if (typeof supabaseClient === "undefined") {
+
         if (connectionStatus) {
             connectionStatus.textContent = "Supabase indisponible";
+            connectionStatus.className = "connection-offline";
         }
 
         afficherMessage(
             "La connexion à Supabase n'est pas disponible.",
             "error"
         );
+
+        console.error("supabaseClient est indisponible.");
+
         return;
+
     }
 
-    // Afficher les messages
-    function afficherMessage(message, type = "info") {
-        if (!vehicleMessage) return;
+    // =====================================
+    // VÉRIFICATION ADMINISTRATEUR
+    // =====================================
 
-        vehicleMessage.textContent = message;
-        vehicleMessage.className = "vehicle-message " + type;
-    }
-
-    // Vérifier la connexion Internet
-    function verifierConnexion() {
-        if (!connectionStatus) return;
-
-        if (navigator.onLine) {
-            connectionStatus.textContent = "En ligne";
-            connectionStatus.className = "connection-online";
-        } else {
-            connectionStatus.textContent = "Hors ligne";
-            connectionStatus.className = "connection-offline";
-        }
-    }
-
-    window.addEventListener("online", verifierConnexion);
-    window.addEventListener("offline", verifierConnexion);
-
-    verifierConnexion();
-
-    // Menu mobile
-    if (menuButton && sidebar) {
-        menuButton.addEventListener("click", () => {
-            sidebar.classList.toggle("active");
-        });
-    }
-
-    // Vérifier les droits administrateur
     async function verifierAdministrateur() {
+
         try {
+
             const { data: sessionData, error: sessionError } =
                 await supabaseClient.auth.getSession();
 
             if (sessionError || !sessionData.session) {
+
                 window.location.href = "login.html";
+
                 return false;
+
             }
 
             const user = sessionData.session.user;
@@ -74,17 +184,21 @@ document.addEventListener("DOMContentLoaded", () => {
                     .single();
 
             if (profilError || !profil || profil.role !== "admin") {
+
                 await supabaseClient.auth.signOut();
 
                 alert("Accès réservé à l'administrateur.");
 
                 window.location.href = "login.html";
+
                 return false;
+
             }
 
             return true;
 
         } catch (error) {
+
             console.error("Erreur de vérification :", error);
 
             afficherMessage(
@@ -93,11 +207,17 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             return false;
+
         }
+
     }
 
-    // Déconnexion
+    // =====================================
+    // DÉCONNEXION
+    // =====================================
+
     if (logoutButton) {
+
         logoutButton.addEventListener("click", async () => {
 
             const confirmation = confirm(
@@ -106,47 +226,58 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!confirmation) return;
 
-            const { error } = await supabaseClient.auth.signOut();
+            try {
 
-            if (error) {
+                const { error } =
+                    await supabaseClient.auth.signOut();
+
+                if (error) {
+
+                    afficherMessage(
+                        "Erreur lors de la déconnexion.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+                window.location.href = "login.html";
+
+            } catch (error) {
+
+                console.error("Erreur de déconnexion :", error);
+
                 afficherMessage(
-                    "Erreur lors de la déconnexion.",
+                    "Une erreur est survenue pendant la déconnexion.",
                     "error"
                 );
-                return;
+
             }
 
-            window.location.href = "login.html";
         });
+
     }
 
-    // Initialiser les statistiques
-    function initialiserStatistiques() {
+    // =====================================
+    // INITIALISATION DU MODULE
+    // =====================================
 
-        const totalVehicles = document.getElementById("totalVehicles");
-        const availableVehicles = document.getElementById("availableVehicles");
-        const vehiclesOnMission = document.getElementById("vehiclesOnMission");
-        const vehiclesMaintenance = document.getElementById("vehiclesMaintenance");
-
-        if (totalVehicles) totalVehicles.textContent = "0";
-        if (availableVehicles) availableVehicles.textContent = "0";
-        if (vehiclesOnMission) vehiclesOnMission.textContent = "0";
-        if (vehiclesMaintenance) vehiclesMaintenance.textContent = "0";
-    }
-
-    // Initialisation du module
     async function initialiserModule() {
 
         const autorise = await verifierAdministrateur();
 
         if (!autorise) return;
 
-        initialiserStatistiques();
-
         afficherMessage(
-            "Le module Véhicules est préparé. Les données seront activées après la configuration des tables et des règles de sécurité dans Supabase.",
+            "Le module Véhicules est prêt. Les données seront activées " +
+            "après la configuration des tables et des règles de sécurité " +
+            "dans Supabase.",
             "info"
         );
+
+        console.log("Module Véhicules prêt.");
+
     }
 
     initialiserModule();
