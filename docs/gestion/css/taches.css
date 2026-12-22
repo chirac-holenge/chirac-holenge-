@@ -1,67 +1,97 @@
 
-/* =================================
-   NOVATECH GROUP - TACHES ET OBJECTIFS
-================================= */
+/* ==========================================
+   NOVATECH GROUP - GESTION DES TÂCHES
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* CONTENU PRINCIPAL */
 
 .task-content {
+    width: 100%;
+    min-width: 0;
     padding: 25px;
 }
 
-/* Bannière */
+/* BANNIÈRE */
 
 .task-banner {
-    background: linear-gradient(135deg, #142d4e, #2875b5);
-    color: white;
-    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #102b50, #1768a5);
+    color: #ffffff;
+    padding: 32px;
     border-radius: 15px;
     margin-bottom: 25px;
 }
 
+.banner-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #bfdbfe;
+    margin-bottom: 12px;
+}
+
 .task-banner h2 {
     font-size: 25px;
-    margin-bottom: 10px;
+    line-height: 1.4;
+    margin-bottom: 12px;
 }
 
 .task-banner p {
-    line-height: 1.6;
+    max-width: 750px;
+    line-height: 1.7;
     opacity: 0.95;
+    font-size: 14px;
 }
 
-/* Statistiques */
+/* STATISTIQUES */
 
 .task-stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 25px;
 }
 
 .task-stats .stat-card {
-    background: white;
+    min-width: 0;
+    background: #ffffff;
     padding: 22px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-    border-left: 4px solid #2875b5;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid #1768a5;
+    transition: transform 0.2s ease;
+}
+
+.task-stats .stat-card:hover {
+    transform: translateY(-3px);
 }
 
 .task-stats .stat-card h3 {
     font-size: 14px;
     color: #64748b;
     margin-bottom: 12px;
+    line-height: 1.5;
 }
 
 .task-stats .stat-card p {
-    font-size: 27px;
+    font-size: 28px;
     font-weight: bold;
-    color: #142d4e;
+    color: #102b50;
 }
 
-/* Barre d'outils */
+/* BARRE D'OUTILS */
 
 .task-toolbar {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
+    flex-wrap: wrap;
     margin-bottom: 20px;
 }
 
@@ -73,35 +103,43 @@
     border: 1px solid #d5dce5;
     border-radius: 8px;
     outline: none;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
 }
 
 .task-toolbar input:focus,
 .task-toolbar select:focus {
-    border-color: #2875b5;
+    border-color: #1768a5;
+    box-shadow: 0 0 0 3px rgba(23, 104, 165, 0.10);
 }
 
 .task-toolbar button {
     padding: 13px 20px;
     border: none;
     border-radius: 8px;
-    background: #2875b5;
-    color: white;
+    background: #1768a5;
+    color: #ffffff;
     font-weight: bold;
     cursor: pointer;
+    transition: background 0.2s ease;
+    white-space: nowrap;
 }
 
 .task-toolbar button:hover {
-    background: #142d4e;
+    background: #102b50;
 }
 
-/* Messages */
+/* MESSAGES */
 
 .task-message {
-    padding: 14px;
+    padding: 14px 16px;
     border-radius: 8px;
     margin-bottom: 20px;
     background: #eef5ff;
     color: #174a7e;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 .task-message.error {
@@ -114,27 +152,45 @@
     color: #166534;
 }
 
-/* Panneaux */
+.task-message.info {
+    background: #eef5ff;
+    color: #174a7e;
+}
+
+/* PANNEAUX */
 
 .task-panel {
-    background: white;
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
     padding: 22px;
     border-radius: 12px;
     margin-bottom: 25px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 }
 
-.task-panel h2 {
-    color: #142d4e;
-    margin-bottom: 20px;
+.panel-header {
+    margin-bottom: 18px;
+}
+
+.panel-header h2 {
+    color: #102b50;
+    margin-bottom: 7px;
     font-size: 19px;
 }
 
-/* Tableaux */
+.panel-header p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* TABLEAUX */
 
 .table-container {
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .task-panel table {
@@ -149,12 +205,14 @@
     text-align: left;
     border-bottom: 1px solid #e5eaf0;
     font-size: 13px;
+    vertical-align: middle;
 }
 
 .task-panel th {
     background: #f1f5f9;
     color: #334155;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .task-panel td {
@@ -165,22 +223,33 @@
     background: #f8fafc;
 }
 
-/* Connexion */
+.task-panel tbody td[colspan] {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+/* CONNEXION */
 
 #connectionStatus {
     margin-top: 20px;
     font-size: 13px;
 }
 
-/* Responsive */
+/* TABLETTES */
 
 @media (max-width: 1000px) {
+
     .task-stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
 }
 
-@media (max-width: 600px) {
+/* TÉLÉPHONES */
+
+@media (max-width: 700px) {
+
     .task-content {
         padding: 15px;
     }
@@ -190,11 +259,15 @@
     }
 
     .task-banner h2 {
-        font-size: 20px;
+        font-size: 21px;
+    }
+
+    .task-banner p {
+        font-size: 13px;
     }
 
     .task-stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
@@ -202,21 +275,58 @@
         padding: 15px;
     }
 
+    .task-stats .stat-card h3 {
+        font-size: 12px;
+    }
+
     .task-stats .stat-card p {
-        font-size: 22px;
+        font-size: 23px;
     }
 
     .task-toolbar {
         flex-direction: column;
+        align-items: stretch;
     }
 
     .task-toolbar input,
     .task-toolbar select,
     .task-toolbar button {
         width: 100%;
+        min-width: 0;
     }
 
     .task-panel {
         padding: 15px;
     }
+
+    .panel-header h2 {
+        font-size: 17px;
+    }
+
+}
+
+/* PETITS ÉCRANS */
+
+@media (max-width: 380px) {
+
+    .task-content {
+        padding: 10px;
+    }
+
+    .task-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .task-banner {
+        padding: 18px;
+    }
+
+    .task-banner h2 {
+        font-size: 19px;
+    }
+
+    .task-panel {
+        padding: 12px;
+    }
+
 }
