@@ -6,6 +6,8 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+alert("PRESENCES.JS EST BIEN CHARGÉ !");
+
     // ==========================================
     // ÉLÉMENTS DE LA PAGE
     // ==========================================
