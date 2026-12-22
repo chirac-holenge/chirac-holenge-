@@ -9,10 +9,31 @@ document.addEventListener("DOMContentLoaded", () => {
     // Éléments de la page
     const connectionStatus = document.getElementById("connectionStatus");
     const menuButton = document.getElementById("menuButton");
-    const sidebar = document.querySelector(".sidebar");
+    const sidebar = document.getElementById("sidebar");
     const logoutButton = document.getElementById("logoutButton");
     const addDepartmentButton = document.getElementById("addDepartmentButton");
     const departmentMessage = document.getElementById("departmentMessage");
+
+    // Affichage des messages
+    function afficherMessage(message, type = "info") {
+        if (!departmentMessage) return;
+
+        departmentMessage.textContent = message;
+        departmentMessage.className = "department-message " + type;
+        departmentMessage.style.display = "block";
+    }
+
+    // Menu mobile
+    if (menuButton && sidebar) {
+        menuButton.addEventListener("click", () => {
+            const menuOuvert = sidebar.classList.toggle("open");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(menuOuvert)
+            );
+        });
+    }
 
     // Vérification de Supabase
     if (typeof supabaseClient === "undefined") {
@@ -36,21 +57,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     verifierConnexionInternet();
 
-    // Menu mobile
-    if (menuButton && sidebar) {
-        menuButton.addEventListener("click", () => {
-            sidebar.classList.toggle("active");
+    // Fermeture du menu après sélection d'une page
+    document.querySelectorAll(".nav-link").forEach(lien => {
+        lien.addEventListener("click", () => {
+            document.querySelectorAll(".nav-link").forEach(element => {
+                element.classList.remove("active");
+            });
+
+            lien.classList.add("active");
+
+            if (sidebar) {
+                sidebar.classList.remove("open");
+            }
+
+            if (menuButton) {
+                menuButton.setAttribute("aria-expanded", "false");
+            }
         });
-    }
-
-    // Affichage des messages
-    function afficherMessage(message, type = "info") {
-        if (!departmentMessage) return;
-
-        departmentMessage.textContent = message;
-        departmentMessage.className = "department-message " + type;
-        departmentMessage.style.display = "block";
-    }
+    });
 
     // Vérification de l'administrateur
     async function verifierAdministrateur() {
@@ -83,7 +107,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (erreur) {
             console.error("Erreur de vérification :", erreur);
-            afficherMessage("Impossible de vérifier les autorisations.", "error");
+            afficherMessage(
+                "Impossible de vérifier les autorisations.",
+                "error"
+            );
             return false;
         }
     }
@@ -98,10 +125,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!confirmation) return;
 
+            logoutButton.disabled = true;
+
             const { error } = await supabaseClient.auth.signOut();
 
             if (error) {
                 afficherMessage("La déconnexion a échoué.", "error");
+                logoutButton.disabled = false;
                 return;
             }
 
