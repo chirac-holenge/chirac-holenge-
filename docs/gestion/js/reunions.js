@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const menuButton = document.getElementById("menuButton");
     const sidebar = document.getElementById("sidebar");
     const logoutButton = document.getElementById("logoutButton");
-    const reportMessage = document.getElementById("reportMessage");
+    const meetingMessage = document.getElementById("meetingMessage");
 
     // =====================================
     // MENU HAMBURGER
@@ -55,10 +55,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function afficherMessage(message, type = "info") {
 
-        if (!reportMessage) return;
+        if (!meetingMessage) return;
 
-        reportMessage.textContent = message;
-        reportMessage.className = "report-message " + type;
+        meetingMessage.textContent = message;
+        meetingMessage.className = "meeting-message " + type;
 
     }
 
@@ -86,23 +86,28 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("offline", verifierConnexion);
 
     // =====================================
-    // STATISTIQUES
+    // STATISTIQUES DES REUNIONS
     // =====================================
 
     const statistiques = [
-        "totalReports",
-        "pendingReports",
-        "approvedReports",
-        "totalEvaluations"
+        "totalMeetings",
+        "plannedMeetings",
+        "completedMeetings",
+        "availableReports"
     ];
 
     statistiques.forEach((id) => {
+
         const element = document.getElementById(id);
-        if (element) element.textContent = "0";
+
+        if (element) {
+            element.textContent = "0";
+        }
+
     });
 
     // =====================================
-    // VÉRIFICATION SUPABASE
+    // VERIFICATION SUPABASE
     // =====================================
 
     if (typeof supabaseClient === "undefined") {
@@ -116,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =====================================
-    // VÉRIFICATION ADMINISTRATEUR
+    // VERIFICATION ADMINISTRATEUR
     // =====================================
 
     async function verifierAdministrateur() {
@@ -168,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =====================================
-    // DÉCONNEXION
+    // DECONNEXION
     // =====================================
 
     if (logoutButton) {
@@ -184,7 +189,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 const { error } = await supabaseClient.auth.signOut();
 
                 if (error) {
-                    afficherMessage("Erreur lors de la déconnexion.", "error");
+
+                    afficherMessage(
+                        "Erreur lors de la déconnexion.",
+                        "error"
+                    );
+
                     return;
                 }
 
@@ -216,8 +226,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!autorise) return;
 
         afficherMessage(
-            "Le module Rapports et évaluations est prêt. " +
-            "Les fonctionnalités seront activées après la configuration " +
+            "Le module Réunions est prêt. " +
+            "La programmation des réunions, la gestion des participants " +
+            "et les comptes rendus seront activés après la configuration " +
             "des tables et des règles de sécurité dans Supabase.",
             "info"
         );
