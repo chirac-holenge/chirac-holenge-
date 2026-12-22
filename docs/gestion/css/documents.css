@@ -1,54 +1,104 @@
+/* ==========================================
+   NOVATECH GROUP - DOSSIERS ET DOCUMENTS
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
 .document-content {
+    width: 100%;
+    min-width: 0;
     padding: 25px;
 }
 
+/* ==========================================
+   BANNIÈRE PRINCIPALE
+========================================== */
+
 .document-banner {
-    background: linear-gradient(135deg, #172b4d, #2874a6);
-    color: white;
-    padding: 30px;
-    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #102b50, #2874a6);
+    color: #ffffff;
+    padding: 32px;
+    border-radius: 16px;
     margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(16, 43, 80, 0.15);
 }
 
 .document-banner h2 {
     font-size: 25px;
     margin-bottom: 12px;
+    line-height: 1.4;
 }
 
 .document-banner p {
-    line-height: 1.6;
+    line-height: 1.7;
+    font-size: 14px;
+    max-width: 750px;
 }
+
+.banner-label {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   CARTES STATISTIQUES
+========================================== */
 
 .document-stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 25px;
 }
 
 .document-stats .stat-card {
-    background: white;
+    min-width: 0;
+    background: #ffffff;
     padding: 22px;
-    border-radius: 12px;
+    border-radius: 13px;
     border-left: 4px solid #2874a6;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.document-stats .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
 }
 
 .document-stats .stat-card h3 {
-    color: #555;
-    font-size: 14px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
     margin-bottom: 12px;
+    line-height: 1.5;
 }
 
 .document-stats .stat-card p {
     color: #172b4d;
     font-size: 28px;
     font-weight: bold;
+    overflow-wrap: anywhere;
 }
+
+/* ==========================================
+   BARRE DE RECHERCHE ET FILTRES
+========================================== */
 
 .document-toolbar {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
     margin-bottom: 20px;
 }
@@ -57,38 +107,84 @@
 .document-toolbar select {
     flex: 1;
     min-width: 180px;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background: white;
+    min-height: 44px;
+    padding: 12px 14px;
+    border: 1px solid #dbe2ea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #263b55;
     font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.document-toolbar input:focus,
+.document-toolbar select:focus {
+    border-color: #2874a6;
+    box-shadow: 0 0 0 3px rgba(40, 116, 166, 0.12);
 }
 
 .document-toolbar button {
+    min-height: 44px;
     background: #2874a6;
-    color: white;
+    color: #ffffff;
     border: none;
-    padding: 12px 18px;
-    border-radius: 8px;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .document-toolbar button:hover {
     background: #172b4d;
+    transform: translateY(-1px);
 }
+
+/* ==========================================
+   MESSAGES DU MODULE
+========================================== */
 
 .document-message {
     display: none;
-    padding: 13px;
+    padding: 14px 16px;
     margin-bottom: 18px;
-    border-radius: 8px;
+    border-radius: 9px;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
+.document-message.success {
+    display: block;
+    background: #e8f7ee;
+    color: #176b3a;
+    border: 1px solid #b9e5c9;
+}
+
+.document-message.error {
+    display: block;
+    background: #fff0f0;
+    color: #a52626;
+    border: 1px solid #f0c2c2;
+}
+
+.document-message.info {
+    display: block;
+    background: #edf5ff;
+    color: #20558a;
+    border: 1px solid #c9def5;
+}
+
+/* ==========================================
+   PANNEAUX DES DOCUMENTS
+========================================== */
+
 .document-panel {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
+    min-width: 0;
+    background: #ffffff;
+    padding: 23px;
+    border-radius: 13px;
     margin-bottom: 22px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 }
@@ -96,12 +192,32 @@
 .document-panel h2 {
     color: #172b4d;
     font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 18px;
 }
+
+.panel-header h2 {
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   TABLEAUX
+========================================== */
 
 .table-container {
     width: 100%;
     overflow-x: auto;
+    border-radius: 8px;
 }
 
 .document-panel table {
@@ -112,42 +228,94 @@
 
 .document-panel th,
 .document-panel td {
-    padding: 13px;
+    padding: 14px;
     text-align: left;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #edf0f4;
     font-size: 14px;
+    line-height: 1.5;
+    vertical-align: middle;
 }
 
 .document-panel th {
     background: #f3f6fa;
     color: #263b55;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .document-panel td {
-    color: #555;
+    color: #526174;
 }
+
+.document-panel tbody tr:hover {
+    background: #f8fafc;
+}
+
+.document-panel tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================
+   BOUTONS D'ACTION DANS LES TABLEAUX
+========================================== */
+
+.document-panel button {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.document-panel button:hover {
+    opacity: 0.85;
+}
+
+/* ==========================================
+   NOTE DE SÉCURITÉ
+========================================== */
 
 .document-security-note {
     background: #fff7e6;
     border-left: 4px solid #d99a21;
     color: #66501f;
     padding: 18px;
-    border-radius: 8px;
+    border-radius: 9px;
     line-height: 1.7;
     margin-bottom: 20px;
+    font-size: 14px;
 }
+
+/* ==========================================
+   ÉTAT DE CONNEXION
+========================================== */
 
 #connectionStatus {
     padding: 12px;
-    color: #555;
+    color: #64748b;
     font-size: 13px;
+    line-height: 1.6;
 }
+
+/* ==========================================
+   TABLETTES
+========================================== */
 
 @media (max-width: 1000px) {
     .document-stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .document-content {
+        padding: 20px;
     }
 }
+
+/* ==========================================
+   TÉLÉPHONES
+========================================== */
 
 @media (max-width: 600px) {
     .document-content {
@@ -155,20 +323,30 @@
     }
 
     .document-banner {
-        padding: 22px;
+        padding: 22px 18px;
+        border-radius: 12px;
     }
 
     .document-banner h2 {
         font-size: 20px;
     }
 
+    .document-banner p {
+        font-size: 13px;
+    }
+
     .document-stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
     .document-stats .stat-card {
-        padding: 15px;
+        padding: 15px 12px;
+        border-radius: 10px;
+    }
+
+    .document-stats .stat-card h3 {
+        font-size: 12px;
     }
 
     .document-stats .stat-card p {
@@ -177,15 +355,46 @@
 
     .document-toolbar {
         flex-direction: column;
+        align-items: stretch;
     }
 
     .document-toolbar input,
     .document-toolbar select,
     .document-toolbar button {
         width: 100%;
+        min-width: 0;
     }
 
     .document-panel {
         padding: 15px;
+        border-radius: 10px;
+    }
+
+    .document-panel h2 {
+        font-size: 17px;
+    }
+
+    .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .document-security-note {
+        padding: 14px;
+        font-size: 13px;
+    }
+}
+
+/* ==========================================
+   PETITS ÉCRANS
+========================================== */
+
+@media (max-width: 360px) {
+    .document-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .document-banner h2 {
+        font-size: 18px;
     }
 }
