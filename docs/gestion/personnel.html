@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152e">
 
     <title>Gestion du personnel | NOVATECH GROUP</title>
 
@@ -13,36 +14,83 @@
 
 <body>
 
-<div class="dashboard-container">
+<div class="app-container">
 
-    <!-- MENU LATÉRAL -->
+    <!-- MENU LATERAL -->
     <aside class="sidebar" id="sidebar">
 
-        <div class="sidebar-header">
-            <img src="../logo-novatech.png" alt="Logo NOVATECH GROUP">
-            <h2>NOVATECH GROUP</h2>
+        <div class="brand">
+            <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+            <div>
+                <h2>NOVATECH</h2>
+                <span>GROUP</span>
+            </div>
         </div>
 
-        <nav class="sidebar-menu">
+        <div class="admin-label">
+            ESPACE ADMINISTRATEUR
+        </div>
 
-            <a href="dashboard.html">Tableau de bord</a>
-            <a href="departements.html">Départements</a>
-            <a href="personnel.html" class="active" aria-current="page">Personnel</a>
-            <a href="presences.html">Présences</a>
-            <a href="conges.html">Congés et absences</a>
-            <a href="finances.html">Finances et paie</a>
-            <a href="materiels.html">Matériels et stocks</a>
-            <a href="commerce.html">Commerce</a>
-            <a href="partenaires.html">Partenaires</a>
-            <a href="rapports.html">Rapports</a>
-            <a href="administration.html">Administration</a>
+        <nav class="navigation">
+
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Vue d'ensemble
+            </a>
+
+            <a href="departements.html" class="nav-link">
+                <span>▤</span> Départements
+            </a>
+
+            <a href="personnel.html" class="nav-link active" aria-current="page">
+                <span>♙</span> Gestion du personnel
+            </a>
+
+            <a href="presences.html" class="nav-link">
+                <span>◷</span> Présences et temps
+            </a>
+
+            <a href="conges.html" class="nav-link">
+                <span>▣</span> Congés et absences
+            </a>
+
+            <a href="finances.html" class="nav-link">
+                <span>◇</span> Finances et salaires
+            </a>
+
+            <a href="materiels.html" class="nav-link">
+                <span>▦</span> Matériels et stocks
+            </a>
+
+            <a href="commerce.html" class="nav-link">
+                <span>◈</span> Commerce
+            </a>
+
+            <a href="partenaires.html" class="nav-link">
+                <span>♧</span> Partenaires
+            </a>
+
+            <a href="rapports.html" class="nav-link">
+                <span>▤</span> Rapports
+            </a>
+
+            <a href="administration.html" class="nav-link">
+                <span>⚙</span> Administration
+            </a>
 
         </nav>
 
         <div class="sidebar-footer">
+
+            <p>Innovation – Organisation – Performance</p>
+
             <a href="../index.html" class="return-public">
-                Retour au site commercial
+                ← Retour au site commercial
             </a>
+
+            <button id="logoutButton" type="button">
+                ↪ Déconnexion
+            </button>
+
         </div>
 
     </aside>
@@ -50,13 +98,13 @@
     <!-- CONTENU PRINCIPAL -->
     <main class="main-content">
 
-        <!-- BARRE SUPÉRIEURE -->
+        <!-- BARRE SUPERIEURE -->
         <header class="topbar">
 
             <button
                 type="button"
                 id="menuButton"
-                class="menu-toggle"
+                class="menu-button"
                 aria-label="Ouvrir le menu"
                 aria-controls="sidebar"
                 aria-expanded="false"
@@ -64,42 +112,51 @@
                 ☰
             </button>
 
-            <div class="topbar-title">
-                <h2>Gestion du personnel</h2>
+            <div class="page-heading">
+                <h1>Gestion du personnel</h1>
                 <p>Administration des travailleurs de NOVATECH GROUP</p>
             </div>
 
-            <div class="admin-profile">
-                <div class="admin-avatar" id="adminAvatar">A</div>
+            <div class="topbar-actions">
 
-                <div>
-                    <strong id="adminName">Administrateur</strong>
-                    <span id="adminRole">Administrateur</span>
+                <div class="admin-profile">
+                    <div class="profile-avatar" id="adminAvatar">A</div>
+
+                    <div>
+                        <strong id="adminName">Administrateur</strong>
+                        <span id="adminRole">Administration générale</span>
+                    </div>
                 </div>
-            </div>
 
-            <button
-                type="button"
-                id="logoutButton"
-                class="logout-button"
-            >
-                Déconnexion
-            </button>
+                <button
+                    type="button"
+                    id="logoutButtonTop"
+                    class="logout-button"
+                >
+                    Déconnexion
+                </button>
+
+            </div>
 
         </header>
 
-        <!-- CONTENU -->
+        <!-- SECTION PERSONNEL -->
         <section class="personnel-content">
 
+            <!-- BANNIERE -->
             <div class="personnel-banner">
+
                 <div>
+                    <span>NOVATECH GROUP</span>
+
                     <h1>Gestion du personnel</h1>
 
                     <p>
                         Organisez, suivez et gérez les travailleurs
-                        de tous les départements.
+                        de tous les départements de votre entreprise.
                     </p>
                 </div>
+
             </div>
 
             <!-- STATISTIQUES -->
@@ -127,7 +184,7 @@
 
             </div>
 
-            <!-- OUTILS -->
+            <!-- BARRE D'OUTILS -->
             <div class="personnel-toolbar">
 
                 <div class="search-box">
@@ -139,7 +196,10 @@
                     >
                 </div>
 
-                <select id="statusFilter" aria-label="Filtrer par statut">
+                <select
+                    id="statusFilter"
+                    aria-label="Filtrer par statut"
+                >
                     <option value="all">Tous les statuts</option>
                     <option value="active">Actifs</option>
                     <option value="inactive">Inactifs</option>
@@ -161,15 +221,17 @@
             ></div>
 
             <!-- LISTE DES TRAVAILLEURS -->
-            <div class="personnel-panel">
+            <section class="personnel-panel">
 
                 <div class="panel-heading">
+
                     <h2>Liste des travailleurs</h2>
 
                     <p>
-                        Retrouvez les informations et les affectations
+                        Consultez les informations et les affectations
                         de chaque membre du personnel.
                     </p>
+
                 </div>
 
                 <div class="table-responsive">
@@ -201,9 +263,9 @@
 
                 </div>
 
-            </div>
+            </section>
 
-            <!-- ÉTAT DE CONNEXION -->
+            <!-- CONNEXION -->
             <div class="connection-status">
                 <span id="connectionStatus">
                     Vérification de la connexion...
@@ -211,6 +273,12 @@
             </div>
 
         </section>
+
+        <!-- PIED DE PAGE -->
+        <footer class="main-footer">
+            NOVATECH GROUP © 2026 —
+            Innovation – Organisation – Performance
+        </footer>
 
     </main>
 
