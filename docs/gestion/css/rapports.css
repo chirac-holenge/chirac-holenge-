@@ -1,230 +1,383 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+/* ==========================================
+   NOVATECH GROUP - RAPPORTS ET ÉVALUATIONS
+========================================== */
 
-    const connectionStatus = document.getElementById("connectionStatus");
-    const menuButton = document.getElementById("menuButton");
-    const sidebar = document.getElementById("sidebar");
-    const logoutButton = document.getElementById("logoutButton");
-    const reportMessage = document.getElementById("reportMessage");
+* {
+    box-sizing: border-box;
+}
 
-    // =====================================
-    // MENU HAMBURGER
-    // =====================================
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #243247;
+}
 
-    if (menuButton && sidebar) {
+/* ==========================================
+   CONTENU PRINCIPAL
+========================================== */
 
-        menuButton.addEventListener("click", (event) => {
-            event.stopPropagation();
+.reports-content {
+    width: 100%;
+    padding: 25px;
+    min-width: 0;
+}
 
-            const ouvert = sidebar.classList.toggle("open");
+/* ==========================================
+   EN-TÊTE
+========================================== */
 
-            menuButton.setAttribute("aria-expanded", String(ouvert));
-        });
+.page-heading h1 {
+    margin: 0;
+    color: #142d4e;
+    font-size: 23px;
+}
 
-        // Fermer en cliquant à l'extérieur
-        document.addEventListener("click", (event) => {
+.page-heading p {
+    margin: 5px 0 0;
+    color: #718096;
+    font-size: 13px;
+}
 
-            if (
-                sidebar.classList.contains("open") &&
-                !sidebar.contains(event.target) &&
-                !menuButton.contains(event.target)
-            ) {
-                sidebar.classList.remove("open");
-                menuButton.setAttribute("aria-expanded", "false");
-            }
+.topbar-actions {
+    display: flex;
+    align-items: center;
+}
 
-        });
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
 
-        // Fermer après sélection d'une page
-        document.querySelectorAll(".nav-link").forEach((link) => {
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e1edff;
+    color: #1d5d9b;
+    font-weight: bold;
+}
 
-            link.addEventListener("click", () => {
-                sidebar.classList.remove("open");
-                menuButton.setAttribute("aria-expanded", "false");
-            });
+/* ==========================================
+   BANNIÈRE
+========================================== */
 
-        });
+.reports-banner {
+    background: linear-gradient(135deg, #142d4e, #2875b5);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(20, 45, 78, 0.12);
+}
 
-    } else {
-        console.error("Bouton hamburger ou sidebar introuvable.");
+.banner-label {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.reports-banner h2 {
+    font-size: 25px;
+    margin: 0 0 10px;
+}
+
+.reports-banner p {
+    line-height: 1.7;
+    opacity: 0.95;
+    margin: 0;
+    max-width: 700px;
+}
+
+/* ==========================================
+   STATISTIQUES
+========================================== */
+
+.report-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.report-stats .stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid #2875b5;
+    min-width: 0;
+}
+
+.report-stats .stat-card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0 0 12px;
+}
+
+.report-stats .stat-card p {
+    font-size: 27px;
+    font-weight: bold;
+    color: #142d4e;
+    margin: 0 0 8px;
+}
+
+.report-stats .stat-card small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* ==========================================
+   PANNEAUX
+========================================== */
+
+.report-panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    min-width: 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: #142d4e;
+    margin: 0 0 7px;
+    font-size: 19px;
+}
+
+.section-heading p {
+    color: #8491a3;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ==========================================
+   RECHERCHE ET FILTRES
+========================================== */
+
+.report-toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.report-toolbar input,
+.report-toolbar select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+    background: white;
+    color: #334155;
+    outline: none;
+    font-size: 13px;
+}
+
+.report-toolbar input:focus,
+.report-toolbar select:focus {
+    border-color: #2875b5;
+    box-shadow: 0 0 0 3px rgba(40, 117, 181, 0.1);
+}
+
+/* ==========================================
+   MESSAGES
+========================================== */
+
+.report-message {
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    background: #eef5ff;
+    color: #174a7e;
+    font-size: 13px;
+}
+
+.report-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.report-message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* ==========================================
+   TABLEAUX
+========================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e8edf3;
+    border-radius: 8px;
+}
+
+.reports-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.reports-table th,
+.reports-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5eaf0;
+    font-size: 13px;
+}
+
+.reports-table th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.reports-table td {
+    color: #475569;
+}
+
+.reports-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.reports-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================
+   CONNEXION
+========================================== */
+
+.connection-status {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* ==========================================
+   PIED DE PAGE
+========================================== */
+
+.main-footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 20px 10px;
+    border-top: 1px solid #e5eaf0;
+    margin-top: 25px;
+}
+
+/* ==========================================
+   RESPONSIVE - TABLETTES
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .report-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    // =====================================
-    // MESSAGES
-    // =====================================
+}
 
-    function afficherMessage(message, type = "info") {
+/* ==========================================
+   RESPONSIVE - TÉLÉPHONES
+========================================== */
 
-        if (!reportMessage) return;
+@media (max-width: 700px) {
 
-        reportMessage.textContent = message;
-        reportMessage.className = "report-message " + type;
-
+    .reports-content {
+        padding: 15px;
     }
 
-    // =====================================
-    // CONNEXION INTERNET
-    // =====================================
-
-    function verifierConnexion() {
-
-        if (!connectionStatus) return;
-
-        if (navigator.onLine) {
-            connectionStatus.textContent = "En ligne";
-            connectionStatus.className = "connection-online";
-        } else {
-            connectionStatus.textContent = "Hors ligne";
-            connectionStatus.className = "connection-offline";
-        }
-
+    .reports-banner {
+        padding: 22px;
     }
 
-    verifierConnexion();
-
-    window.addEventListener("online", verifierConnexion);
-    window.addEventListener("offline", verifierConnexion);
-
-    // =====================================
-    // STATISTIQUES
-    // =====================================
-
-    const statistiques = [
-        "totalReports",
-        "pendingReports",
-        "approvedReports",
-        "totalEvaluations"
-    ];
-
-    statistiques.forEach((id) => {
-        const element = document.getElementById(id);
-        if (element) element.textContent = "0";
-    });
-
-    // =====================================
-    // VÉRIFICATION SUPABASE
-    // =====================================
-
-    if (typeof supabaseClient === "undefined") {
-
-        afficherMessage(
-            "La connexion à Supabase n'est pas disponible.",
-            "error"
-        );
-
-        return;
+    .reports-banner h2 {
+        font-size: 20px;
     }
 
-    // =====================================
-    // VÉRIFICATION ADMINISTRATEUR
-    // =====================================
-
-    async function verifierAdministrateur() {
-
-        try {
-
-            const { data, error } =
-                await supabaseClient.auth.getSession();
-
-            if (error || !data.session) {
-                window.location.href = "login.html";
-                return false;
-            }
-
-            const user = data.session.user;
-
-            const { data: profil, error: profilError } =
-                await supabaseClient
-                    .from("profils")
-                    .select("role")
-                    .eq("id", user.id)
-                    .single();
-
-            if (profilError || !profil || profil.role !== "admin") {
-
-                await supabaseClient.auth.signOut();
-
-                alert("Accès réservé à l'administrateur.");
-
-                window.location.href = "login.html";
-
-                return false;
-            }
-
-            return true;
-
-        } catch (error) {
-
-            console.error("Erreur de vérification :", error);
-
-            afficherMessage(
-                "Impossible de vérifier les autorisations.",
-                "error"
-            );
-
-            return false;
-        }
-
+    .report-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
     }
 
-    // =====================================
-    // DÉCONNEXION
-    // =====================================
-
-    if (logoutButton) {
-
-        logoutButton.addEventListener("click", async () => {
-
-            if (!confirm("Voulez-vous vraiment vous déconnecter ?")) {
-                return;
-            }
-
-            try {
-
-                const { error } = await supabaseClient.auth.signOut();
-
-                if (error) {
-                    afficherMessage("Erreur lors de la déconnexion.", "error");
-                    return;
-                }
-
-                window.location.href = "login.html";
-
-            } catch (error) {
-
-                console.error(error);
-
-                afficherMessage(
-                    "Une erreur est survenue pendant la déconnexion.",
-                    "error"
-                );
-
-            }
-
-        });
-
+    .report-stats .stat-card {
+        padding: 15px;
     }
 
-    // =====================================
-    // INITIALISATION
-    // =====================================
-
-    async function initialiserModule() {
-
-        const autorise = await verifierAdministrateur();
-
-        if (!autorise) return;
-
-        afficherMessage(
-            "Le module Rapports et évaluations est prêt. " +
-            "Les fonctionnalités seront activées après la configuration " +
-            "des tables et des règles de sécurité dans Supabase.",
-            "info"
-        );
-
+    .report-stats .stat-card h3 {
+        font-size: 12px;
     }
 
-    initialiserModule();
+    .report-stats .stat-card p {
+        font-size: 22px;
+    }
 
-});
+    .report-toolbar {
+        grid-template-columns: 1fr;
+    }
 
+    .report-panel {
+        padding: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .topbar-actions {
+        display: none;
+    }
+
+    .page-heading h1 {
+        font-size: 17px;
+    }
+
+}
+
+/* ==========================================
+   PETITS TÉLÉPHONES
+========================================== */
+
+@media (max-width: 380px) {
+
+    .report-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-content {
+        padding: 12px;
+    }
+
+    .reports-banner {
+        padding: 18px;
+    }
+
+}
