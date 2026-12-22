@@ -1,63 +1,91 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dossiers et documents | NOVATECH GROUP</title>
+    <title>Dossiers et documents - NOVATECH GROUP</title>
 
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/documents.css">
 </head>
+
 <body>
 
-<div class="dashboard-container">
+<div class="app-container">
 
     <aside class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <img src="../logo-novatech.png" alt="NOVATECH">
+
+        <div class="brand">
+            <img src="../logo-novatech.png" alt="NOVATECH GROUP">
             <h2>NOVATECH GROUP</h2>
         </div>
 
-        <nav class="sidebar-menu">
-            <a href="dashboard.html">Tableau de bord</a>
-            <a href="departements.html">Départements</a>
-            <a href="personnel.html">Personnel</a>
-            <a href="presences.html">Présences</a>
-            <a href="conges.html">Congés</a>
-            <a href="finances.html">Finances et paie</a>
-            <a href="materiels.html">Matériels et stocks</a>
-            <a href="vehicules.html">Véhicules</a>
-            <a href="missions.html">Missions</a>
-            <a href="taches.html">Tâches et objectifs</a>
-            <a href="reunions.html">Réunions</a>
-            <a href="rapports.html">Rapports</a>
-            <a href="formations.html">Formations et certificats</a>
-            <a href="documents.html" class="active">Dossiers et documents</a>
+        <div class="admin-label">ESPACE ADMINISTRATION</div>
+
+        <nav class="navigation">
+
+            <a href="dashboard.html" class="nav-link">Tableau de bord</a>
+            <a href="departements.html" class="nav-link">Départements</a>
+            <a href="personnel.html" class="nav-link">Personnel</a>
+            <a href="presences.html" class="nav-link">Présences</a>
+            <a href="conges.html" class="nav-link">Congés</a>
+            <a href="finances.html" class="nav-link">Finances et paie</a>
+            <a href="materiels.html" class="nav-link">Matériel et stocks</a>
+            <a href="vehicules.html" class="nav-link">Véhicules</a>
+            <a href="missions.html" class="nav-link">Missions</a>
+            <a href="taches.html" class="nav-link">Tâches et objectifs</a>
+            <a href="reunions.html" class="nav-link">Réunions</a>
+            <a href="partenaires.html" class="nav-link">Partenaires</a>
+            <a href="rapports.html" class="nav-link">Rapports et évaluations</a>
+            <a href="documents.html" class="nav-link active">Dossiers et documents</a>
+
         </nav>
 
         <div class="sidebar-footer">
-            <a href="../index.html">Retour au site commercial</a>
+
+            <a href="../index.html" class="return-public">
+                Retour au site commercial
+            </a>
+
+            <button id="logoutButton" class="logout-button">
+                Déconnexion
+            </button>
+
         </div>
+
     </aside>
 
     <main class="main-content">
 
         <header class="topbar">
-            <button id="menuButton" class="menu-button">☰</button>
-            <h1>Dossiers et documents</h1>
-            <button id="logoutButton" class="logout-button">
-                Déconnexion
+
+            <button
+                id="menuButton"
+                class="menu-button"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+            >
+                ☰
             </button>
+
+            <h1>Dossiers et documents</h1>
+
         </header>
 
         <section class="document-content">
 
             <div class="document-banner">
+
+                <span class="banner-label">NOVATECH GROUP</span>
+
                 <h2>Gestion administrative du personnel</h2>
+
                 <p>
                     Centralisez les dossiers, contrats et documents
                     professionnels des travailleurs de NOVATECH GROUP.
                 </p>
+
             </div>
 
             <div class="document-stats">
@@ -108,12 +136,18 @@
 
             </div>
 
-            <div id="documentMessage" class="document-message"></div>
+            <div id="documentMessage" class="document-message">
+                Module en préparation.
+            </div>
 
             <section class="document-panel">
-                <h2>Dossiers des travailleurs</h2>
+
+                <div class="panel-header">
+                    <h2>Dossiers des travailleurs</h2>
+                </div>
 
                 <div class="table-container">
+
                     <table>
                         <thead>
                             <tr>
@@ -134,13 +168,19 @@
                             </tr>
                         </tbody>
                     </table>
+
                 </div>
+
             </section>
 
             <section class="document-panel">
-                <h2>Documents administratifs</h2>
+
+                <div class="panel-header">
+                    <h2>Documents administratifs</h2>
+                </div>
 
                 <div class="table-container">
+
                     <table>
                         <thead>
                             <tr>
@@ -161,13 +201,19 @@
                             </tr>
                         </tbody>
                     </table>
+
                 </div>
+
             </section>
 
             <section class="document-panel">
-                <h2>Cartes professionnelles</h2>
+
+                <div class="panel-header">
+                    <h2>Cartes professionnelles</h2>
+                </div>
 
                 <div class="table-container">
+
                     <table>
                         <thead>
                             <tr>
@@ -188,24 +234,32 @@
                             </tr>
                         </tbody>
                     </table>
+
                 </div>
+
             </section>
 
             <div class="document-security-note">
+
                 <strong>Confidentialité et sécurité :</strong>
-                les contrats, pièces personnelles et documents confidentiels
+
+                Les contrats, pièces personnelles et documents confidentiels
                 doivent être accessibles uniquement aux administrateurs
                 autorisés. Les responsables de département ne doivent pas
                 accéder aux dossiers confidentiels sans autorisation.
+
             </div>
 
-            <p id="connectionStatus">
-                Vérification de la connexion...
-            </p>
+            <div id="connectionStatus"></div>
 
         </section>
 
+        <footer class="main-footer">
+            © NOVATECH GROUP - Administration
+        </footer>
+
     </main>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
