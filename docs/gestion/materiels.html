@@ -4,58 +4,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matériel et Stocks - NOVATECH GROUP</title>
+    <meta name="theme-color" content="#07152e">
+
+    <title>Matériels et stocks | NOVATECH GROUP</title>
 
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/materiels.css">
 </head>
+
 <body>
 
-<div class="dashboard-container">
+<div class="app-container">
+
+    <!-- MENU LATERAL -->
 
     <aside class="sidebar" id="sidebar">
 
-        <div class="sidebar-header">
+        <div class="brand">
             <img src="../logo-novatech.png" alt="NOVATECH GROUP">
-            <h2>NOVATECH GROUP</h2>
+
+            <div>
+                <h2>NOVATECH</h2>
+                <span>GROUP</span>
+            </div>
         </div>
 
-        <nav class="sidebar-menu">
-            <a href="dashboard.html">Tableau de bord</a>
-            <a href="departements.html">Départements</a>
-            <a href="personnel.html">Personnel</a>
-            <a href="presences.html">Présences</a>
-            <a href="conges.html">Congés et absences</a>
-            <a href="finances.html">Finances et paie</a>
-            <a href="materiels.html" class="active">Matériel et stocks</a>
+        <div class="admin-label">
+            ESPACE ADMINISTRATION
+        </div>
+
+        <nav class="navigation">
+
+            <a href="dashboard.html" class="nav-link">
+                <span>📊</span>
+                Tableau de bord
+            </a>
+
+            <a href="departements.html" class="nav-link">
+                <span>🏢</span>
+                Départements
+            </a>
+
+            <a href="personnel.html" class="nav-link">
+                <span>👥</span>
+                Gestion du personnel
+            </a>
+
+            <a href="presences.html" class="nav-link">
+                <span>📅</span>
+                Présences
+            </a>
+
+            <a href="conges.html" class="nav-link">
+                <span>🗓️</span>
+                Congés et absences
+            </a>
+
+            <a href="finances.html" class="nav-link">
+                <span>💰</span>
+                Finances et salaires
+            </a>
+
+            <a href="materiels.html" class="nav-link active" aria-current="page">
+                <span>📦</span>
+                Gestion des matériels
+            </a>
+
+            <a href="commerce.html" class="nav-link">
+                <span>🛒</span>
+                Gestion commerciale
+            </a>
+
+            <a href="partenaires.html" class="nav-link">
+                <span>🤝</span>
+                Partenaires
+            </a>
+
+            <a href="rapports.html" class="nav-link">
+                <span>📈</span>
+                Rapports
+            </a>
+
+            <a href="administration.html" class="nav-link">
+                <span>⚙️</span>
+                Administration
+            </a>
+
         </nav>
 
         <div class="sidebar-footer">
+
+            <p>NOVATECH GROUP</p>
+
             <a href="../index.html" class="return-public">
                 ← Retour au site commercial
             </a>
+
+            <button id="logoutButton" type="button">
+                Déconnexion
+            </button>
+
         </div>
 
     </aside>
 
+    <!-- CONTENU PRINCIPAL -->
+
     <main class="main-content">
 
         <header class="topbar">
-            <button id="menuButton" class="menu-button">☰</button>
-            <h2>Matériel et Stocks</h2>
-            <button id="logoutButton">Déconnexion</button>
+
+            <button
+                id="menuButton"
+                class="menu-button"
+                type="button"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <div class="page-heading">
+                <h1>Matériels et stocks</h1>
+                <p>Gestion des équipements de NOVATECH GROUP</p>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+                        <strong>Administrateur</strong>
+                        <span>Espace sécurisé</span>
+                    </div>
+                </div>
+            </div>
+
         </header>
+
+        <!-- MODULE MATERIELS -->
 
         <section class="equipment-content">
 
             <div class="equipment-banner">
+
                 <h1>Gestion du matériel et des stocks</h1>
+
                 <p>
                     Suivez les équipements, les fournitures,
                     les entrées, les sorties et les attributions
                     de matériel de NOVATECH GROUP.
                 </p>
+
             </div>
+
+            <!-- STATISTIQUES -->
 
             <div class="equipment-stats">
 
@@ -80,6 +183,8 @@
                 </div>
 
             </div>
+
+            <!-- FILTRES ET ACTIONS -->
 
             <div class="equipment-toolbar">
 
@@ -107,23 +212,34 @@
                     <option value="endommage">Endommagé</option>
                 </select>
 
-                <button id="addEquipmentButton">
+                <button id="addEquipmentButton" type="button">
                     + Ajouter un matériel
                 </button>
 
             </div>
 
-            <div id="equipmentMessage" class="equipment-message"></div>
+            <div
+                id="equipmentMessage"
+                class="equipment-message"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+            <!-- INVENTAIRE -->
 
             <div class="equipment-panel">
 
                 <div class="panel-header">
-                    <h2>Inventaire du matériel</h2>
+                    <div>
+                        <h2>Inventaire du matériel</h2>
+                        <p>Liste des équipements et fournitures enregistrés.</p>
+                    </div>
                 </div>
 
                 <div class="table-container">
 
-                    <table>
+                    <table class="equipment-table">
+
                         <thead>
                             <tr>
                                 <th>Référence</th>
@@ -144,21 +260,28 @@
                                 </td>
                             </tr>
                         </tbody>
+
                     </table>
 
                 </div>
 
             </div>
 
+            <!-- MOUVEMENTS DE STOCK -->
+
             <div class="equipment-panel">
 
                 <div class="panel-header">
-                    <h2>Derniers mouvements de stock</h2>
+                    <div>
+                        <h2>Derniers mouvements de stock</h2>
+                        <p>Historique des entrées, sorties, attributions et retours.</p>
+                    </div>
                 </div>
 
                 <div class="table-container">
 
-                    <table>
+                    <table class="equipment-table">
+
                         <thead>
                             <tr>
                                 <th>Date</th>
@@ -177,34 +300,53 @@
                                 </td>
                             </tr>
                         </tbody>
+
                     </table>
 
                 </div>
 
             </div>
 
+            <!-- SECURITE -->
+
             <div class="equipment-note">
-                <h3>Gestion et traçabilité du matériel</h3>
+
+                <h3>🔐 Gestion et traçabilité du matériel</h3>
+
                 <p>
                     Chaque entrée, sortie, attribution ou retour
                     devra être enregistré avec son responsable,
                     sa date et son historique.
                 </p>
+
                 <p>
                     Les suppressions et corrections sensibles
                     seront réservées aux administrateurs autorisés.
                 </p>
-            </div>
 
-            <div id="connectionStatus">
-                Vérification de la connexion...
             </div>
 
         </section>
 
+        <!-- CONNEXION -->
+
+        <div
+            id="connectionStatus"
+            class="connection-status"
+            role="status"
+        >
+            Vérification de la connexion...
+        </div>
+
+        <footer class="main-footer">
+            © NOVATECH GROUP - Gestion des matériels et des stocks
+        </footer>
+
     </main>
 
 </div>
+
+<!-- SCRIPTS -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase.js"></script>
