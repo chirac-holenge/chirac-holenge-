@@ -2,10 +2,12 @@
 // ==========================================
 // NOVATECH GROUP
 // MODULE : GESTION DU PERSONNEL
+// PHASE 1 : INTERFACE GITHUB
 // ==========================================
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async function () {
 
+    // ÉLÉMENTS HTML
     const connectionStatus = document.getElementById("connectionStatus");
     const menuButton = document.getElementById("menuButton");
     const sidebar = document.getElementById("sidebar");
@@ -13,14 +15,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const addWorkerButton = document.getElementById("addWorkerButton");
     const personnelMessage = document.getElementById("personnelMessage");
 
-    // Vérification de Supabase
-    if (typeof supabaseClient === "undefined") {
-        afficherMessage("Connexion à Supabase indisponible.", "error");
-        return;
-    }
+    const adminName = document.getElementById("adminName");
+    const adminAvatar = document.getElementById("adminAvatar");
+    const adminRole = document.getElementById("adminRole");
 
-    // Affichage des messages
+    const totalWorkers = document.getElementById("totalWorkers");
+    const activeWorkers = document.getElementById("activeWorkers");
+    const inactiveWorkers = document.getElementById("inactiveWorkers");
+    const totalDepartments = document.getElementById("totalDepartments");
+
+    const searchWorker = document.getElementById("searchWorker");
+    const statusFilter = document.getElementById("statusFilter");
+    const workersList = document.getElementById("workersList");
+
+    // ======================================
+    // AFFICHAGE DES MESSAGES
+    // ======================================
+
     function afficherMessage(message, type = "info") {
+
         if (!personnelMessage) return;
 
         personnelMessage.textContent = message;
@@ -28,14 +41,48 @@ document.addEventListener("DOMContentLoaded", () => {
         personnelMessage.style.display = "block";
     }
 
-    // Connexion Internet
-    function verifierConnexionInternet() {
-        if (connectionStatus) {
-            connectionStatus.textContent = navigator.onLine
-                ? "En ligne"
-                : "Hors ligne";
+    function masquerMessage() {
 
-            connectionStatus.classList.toggle("offline", !navigator.onLine);
+        if (!personnelMessage) return;
+
+        personnelMessage.style.display = "none";
+    }
+
+    // ======================================
+    // VÉRIFICATION DE SUPABASE
+    // ======================================
+
+    if (
+        typeof supabaseClient === "undefined" ||
+        !supabaseClient
+    ) {
+        if (connectionStatus) {
+            connectionStatus.textContent =
+                "Service de connexion indisponible.";
+        }
+
+        afficherMessage(
+            "Impossible de vérifier votre accès. Réessayez plus tard.",
+            "error"
+        );
+
+        return;
+    }
+
+    // ======================================
+    // ÉTAT DE LA CONNEXION INTERNET
+    // ======================================
+
+    function verifierConnexionInternet() {
+
+        if (!connectionStatus) return;
+
+        if (navigator.onLine) {
+            connectionStatus.textContent = "● En ligne";
+            connectionStatus.classList.remove("offline");
+        } else {
+            connectionStatus.textContent = "● Hors ligne";
+            connectionStatus.classList.add("offline");
         }
     }
 
@@ -44,55 +91,208 @@ document.addEventListener("DOMContentLoaded", () => {
 
     verifierConnexionInternet();
 
-    // Menu mobile
+    // ======================================
+    // MENU MOBILE
+    // ======================================
+
     if (menuButton && sidebar) {
-        menuButton.addEventListener("click", () => {
-            sidebar.classList.toggle("active");
+
+        menuButton.addEventListener("click", function () {
+
+            const ouvert = sidebar.classList.toggle("open");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(ouvert)
+            );
         });
     }
 
-    // Vérification des droits administrateur
+    // ======================================
+    // VÉRIFICATION ADMINISTRATEUR
+    // ======================================
+
     async function verifierAdministrateur() {
 
         try {
-            const { data: sessionData, error: sessionError } =
-                await supabaseClient.auth.getSession();
+
+            const {
+                data: sessionData,
+                error: sessionError
+            } = await supabaseClient.auth.getSession();
 
             if (sessionError || !sessionData.session) {
-                window.location.href = "login.html";
+                window.location.replace("login.html");
                 return false;
             }
 
             const utilisateur = sessionData.session.user;
 
-            const { data: profil, error: profilError } =
-                await supabaseClient
-                    .from("profils")
-                    .select("role")
-                    .eq("id", utilisateur.id)
-                    .single();
+            const {
+                data: profil,
+                error: profilError
+            } = await supabaseClient
+                .from("profils")
+                .select("nom, role")
+                .eq("id", utilisateur.id)
+                .maybeSingle();
 
-            if (profilError || !profil || profil.role !== "admin") {
-                await supabaseClient.auth.signOut();
-                window.location.href = "login.html";
+            if (profilError) {
+
+                console.error(
+                    "Erreur de vérification du profil :",
+                    profilError
+                );
+
+                afficherMessage(
+                    "Impossible de vérifier vos autorisations.",
+                    "error"
+                );
+
                 return false;
+            }
+
+            if (!profil || profil.role !== "admin") {
+
+                await supabaseClient.auth.signOut();
+
+                window.location.replace("login.html");
+
+                return false;
+            }
+
+            // Afficher le profil administrateur
+
+            const nom = profil.nom || "Administrateur";
+
+            if (adminName) {
+                adminName.textContent = nom;
+            }
+
+            if (adminRole) {
+                adminRole.textContent = "Administrateur";
+            }
+
+            if (adminAvatar) {
+                adminAvatar.textContent =
+                    nom.trim().charAt(0).toUpperCase() || "A";
             }
 
             return true;
 
         } catch (erreur) {
-            console.error("Erreur de vérification :", erreur);
+
+            console.error(
+                "Erreur de vérification administrateur :",
+                erreur
+            );
+
             afficherMessage(
-                "Impossible de vérifier les autorisations.",
+                "Une erreur est survenue pendant la vérification de votre accès.",
                 "error"
             );
+
             return false;
         }
     }
 
-    // Déconnexion
+    // ======================================
+    // STATISTIQUES EN ATTENTE
+    // ======================================
+
+    function initialiserStatistiques() {
+
+        if (totalWorkers) {
+            totalWorkers.textContent = "—";
+        }
+
+        if (activeWorkers) {
+            activeWorkers.textContent = "—";
+        }
+
+        if (inactiveWorkers) {
+            inactiveWorkers.textContent = "—";
+        }
+
+        if (totalDepartments) {
+            totalDepartments.textContent = "—";
+        }
+    }
+
+    // ======================================
+    // LISTE DES TRAVAILLEURS
+    // ======================================
+
+    function initialiserListe() {
+
+        if (!workersList) return;
+
+        workersList.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    La liste des travailleurs sera disponible
+                    après la connexion du module à Supabase.
+                </td>
+            </tr>
+        `;
+    }
+
+    // ======================================
+    // BOUTON AJOUTER UN TRAVAILLEUR
+    // ======================================
+
+    if (addWorkerButton) {
+
+        addWorkerButton.addEventListener("click", function () {
+
+            afficherMessage(
+                "La création des comptes individuels sera activée pendant la phase de connexion à Supabase.",
+                "info"
+            );
+        });
+    }
+
+    // ======================================
+    // RECHERCHE
+    // ======================================
+
+    if (searchWorker) {
+
+        searchWorker.addEventListener("input", function () {
+
+            masquerMessage();
+
+            afficherMessage(
+                "La recherche sera disponible lorsque les travailleurs seront chargés.",
+                "info"
+            );
+        });
+    }
+
+    // ======================================
+    // FILTRE PAR STATUT
+    // ======================================
+
+    if (statusFilter) {
+
+        statusFilter.addEventListener("change", function () {
+
+            masquerMessage();
+
+            afficherMessage(
+                "Le filtrage sera activé après le chargement des travailleurs.",
+                "info"
+            );
+        });
+    }
+
+    // ======================================
+    // DÉCONNEXION
+    // ======================================
+
     if (logoutButton) {
-        logoutButton.addEventListener("click", async () => {
+
+        logoutButton.addEventListener("click", async function () {
 
             const confirmation = confirm(
                 "Voulez-vous vraiment vous déconnecter ?"
@@ -100,74 +300,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!confirmation) return;
 
-            const { error } = await supabaseClient.auth.signOut();
+            logoutButton.disabled = true;
+            logoutButton.textContent = "Déconnexion...";
 
-            if (error) {
-                afficherMessage("La déconnexion a échoué.", "error");
-                return;
+            try {
+
+                const {
+                    error
+                } = await supabaseClient.auth.signOut();
+
+                if (error) {
+                    throw error;
+                }
+
+                window.location.replace("login.html");
+
+            } catch (erreur) {
+
+                console.error(
+                    "Erreur de déconnexion :",
+                    erreur
+                );
+
+                afficherMessage(
+                    "La déconnexion a échoué. Veuillez réessayer.",
+                    "error"
+                );
+
+                logoutButton.disabled = false;
+                logoutButton.textContent = "Déconnexion";
             }
-
-            window.location.href = "login.html";
         });
     }
 
-    // Préparation des statistiques
-    function initialiserStatistiques() {
+    // ======================================
+    // DÉMARRAGE DU MODULE
+    // ======================================
 
-        const totalWorkers = document.getElementById("totalWorkers");
-        const activeWorkers = document.getElementById("activeWorkers");
-        const inactiveWorkers = document.getElementById("inactiveWorkers");
-        const totalDepartments = document.getElementById("totalDepartments");
-
-        if (totalWorkers) totalWorkers.textContent = "0";
-        if (activeWorkers) activeWorkers.textContent = "0";
-        if (inactiveWorkers) inactiveWorkers.textContent = "0";
-        if (totalDepartments) totalDepartments.textContent = "0";
-    }
-
-    // Bouton ajouter un travailleur
-    if (addWorkerButton) {
-        addWorkerButton.addEventListener("click", () => {
-            afficherMessage(
-                "La création et l'affectation des travailleurs seront activées après la configuration de Supabase.",
-                "info"
-            );
-        });
-    }
-
-    // Recherche préparatoire
-    const searchWorker = document.getElementById("searchWorker");
-    const statusFilter = document.getElementById("statusFilter");
-
-    if (searchWorker) {
-        searchWorker.addEventListener("input", () => {
-            afficherMessage(
-                "La recherche sera activée lorsque les travailleurs seront chargés depuis Supabase.",
-                "info"
-            );
-        });
-    }
-
-    if (statusFilter) {
-        statusFilter.addEventListener("change", () => {
-            afficherMessage(
-                "Le filtrage sera activé après la connexion à Supabase.",
-                "info"
-            );
-        });
-    }
-
-    // Démarrage du module
     async function demarrerModule() {
 
         initialiserStatistiques();
+        initialiserListe();
 
         const autorise = await verifierAdministrateur();
 
         if (!autorise) return;
 
         afficherMessage(
-            "Bienvenue dans la gestion du personnel. Le module est prêt pour sa connexion à Supabase.",
+            "Bienvenue dans la gestion du personnel. L'interface est prête pour la phase de connexion des données.",
             "success"
         );
     }
