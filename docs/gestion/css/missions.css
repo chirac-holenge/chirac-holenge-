@@ -1,65 +1,95 @@
 
-/* =================================
-   NOVATECH GROUP - GESTION MISSIONS
-================================= */
+/* ==========================================
+   NOVATECH GROUP - GESTION DES MISSIONS
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* CONTENU PRINCIPAL */
 
 .mission-content {
+    width: 100%;
+    min-width: 0;
     padding: 25px;
 }
 
-/* Bannière */
+/* BANNIÈRE */
 
 .mission-banner {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(135deg, #102b50, #1768a5);
-    color: white;
-    padding: 30px;
+    color: #ffffff;
+    padding: 32px;
     border-radius: 15px;
     margin-bottom: 25px;
 }
 
+.banner-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #bfdbfe;
+    margin-bottom: 12px;
+}
+
 .mission-banner h2 {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     font-size: 25px;
+    line-height: 1.4;
 }
 
 .mission-banner p {
-    line-height: 1.6;
+    max-width: 750px;
+    line-height: 1.7;
     opacity: 0.95;
+    font-size: 14px;
 }
 
-/* Statistiques */
+/* STATISTIQUES */
 
 .mission-stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 25px;
 }
 
 .mission-stats .stat-card {
-    background: white;
+    min-width: 0;
+    background: #ffffff;
     padding: 22px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
     border-left: 4px solid #1768a5;
+    transition: transform 0.2s ease;
+}
+
+.mission-stats .stat-card:hover {
+    transform: translateY(-3px);
 }
 
 .mission-stats .stat-card h3 {
     font-size: 14px;
     color: #64748b;
     margin-bottom: 12px;
+    line-height: 1.5;
 }
 
 .mission-stats .stat-card p {
-    font-size: 27px;
+    font-size: 28px;
     font-weight: bold;
     color: #102b50;
 }
 
-/* Barre d'outils */
+/* BARRE D'OUTILS */
 
 .mission-toolbar {
     display: flex;
+    align-items: center;
     gap: 12px;
     flex-wrap: wrap;
     margin-bottom: 20px;
@@ -73,11 +103,15 @@
     border: 1px solid #d5dce5;
     border-radius: 8px;
     outline: none;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
 }
 
 .mission-toolbar input:focus,
 .mission-toolbar select:focus {
     border-color: #1768a5;
+    box-shadow: 0 0 0 3px rgba(23, 104, 165, 0.10);
 }
 
 .mission-toolbar button {
@@ -85,23 +119,27 @@
     border: none;
     border-radius: 8px;
     background: #1768a5;
-    color: white;
+    color: #ffffff;
     font-weight: bold;
     cursor: pointer;
+    transition: background 0.2s ease;
+    white-space: nowrap;
 }
 
 .mission-toolbar button:hover {
     background: #102b50;
 }
 
-/* Messages */
+/* MESSAGES */
 
 .mission-message {
-    padding: 14px;
+    padding: 14px 16px;
     border-radius: 8px;
     margin-bottom: 20px;
     background: #eef5ff;
     color: #174a7e;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 .mission-message.error {
@@ -114,25 +152,45 @@
     color: #166534;
 }
 
-/* Tableaux */
+.mission-message.info {
+    background: #eef5ff;
+    color: #174a7e;
+}
+
+/* PANNEAUX */
 
 .mission-panel {
-    background: white;
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
     padding: 22px;
     border-radius: 12px;
     margin-bottom: 25px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 }
 
-.mission-panel h2 {
+.panel-header {
+    margin-bottom: 18px;
+}
+
+.panel-header h2 {
     color: #102b50;
-    margin-bottom: 20px;
+    margin-bottom: 7px;
     font-size: 19px;
 }
+
+.panel-header p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* TABLEAUX */
 
 .table-container {
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .mission-panel table {
@@ -147,12 +205,14 @@
     text-align: left;
     border-bottom: 1px solid #e5eaf0;
     font-size: 13px;
+    vertical-align: middle;
 }
 
 .mission-panel th {
     background: #f1f5f9;
     color: #334155;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .mission-panel td {
@@ -163,22 +223,33 @@
     background: #f8fafc;
 }
 
-/* Connexion */
+.mission-panel tbody td[colspan] {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+/* CONNEXION */
 
 #connectionStatus {
     margin-top: 20px;
     font-size: 13px;
 }
 
-/* Adaptation mobile */
+/* TABLETTES */
 
 @media (max-width: 1000px) {
+
     .mission-stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
 }
 
-@media (max-width: 600px) {
+/* TÉLÉPHONES */
+
+@media (max-width: 700px) {
+
     .mission-content {
         padding: 15px;
     }
@@ -188,11 +259,15 @@
     }
 
     .mission-banner h2 {
-        font-size: 20px;
+        font-size: 21px;
+    }
+
+    .mission-banner p {
+        font-size: 13px;
     }
 
     .mission-stats {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
@@ -200,21 +275,58 @@
         padding: 15px;
     }
 
+    .mission-stats .stat-card h3 {
+        font-size: 12px;
+    }
+
     .mission-stats .stat-card p {
-        font-size: 22px;
+        font-size: 23px;
     }
 
     .mission-toolbar {
         flex-direction: column;
+        align-items: stretch;
     }
 
     .mission-toolbar input,
     .mission-toolbar select,
     .mission-toolbar button {
         width: 100%;
+        min-width: 0;
     }
 
     .mission-panel {
         padding: 15px;
     }
+
+    .panel-header h2 {
+        font-size: 17px;
+    }
+
+}
+
+/* PETITS ÉCRANS */
+
+@media (max-width: 380px) {
+
+    .mission-content {
+        padding: 10px;
+    }
+
+    .mission-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-banner {
+        padding: 18px;
+    }
+
+    .mission-banner h2 {
+        font-size: 19px;
+    }
+
+    .mission-panel {
+        padding: 12px;
+    }
+
 }
