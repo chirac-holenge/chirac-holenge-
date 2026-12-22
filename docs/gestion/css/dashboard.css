@@ -27,9 +27,18 @@ button, select {
     font: inherit;
 }
 
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+    outline: 3px solid #65a9ee;
+    outline-offset: 3px;
+}
+
 .app-container {
     min-height: 100vh;
 }
+
+/* MENU LATERAL */
 
 .sidebar {
     width: var(--sidebar-width);
@@ -112,6 +121,8 @@ button, select {
     color: white;
 }
 
+/* PIED DU MENU */
+
 .sidebar-footer {
     padding: 18px;
     border-top: 1px solid rgba(255,255,255,0.1);
@@ -132,11 +143,38 @@ button, select {
     background: transparent;
     color: white;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .sidebar-footer button:hover {
     background: #173c68;
 }
+
+.sidebar-footer button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.return-public {
+    display: block;
+    width: 100%;
+    padding: 12px 8px;
+    margin-bottom: 10px;
+    border: 1px solid #456180;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.return-public:hover {
+    background: #173c68;
+}
+
+/* CONTENU PRINCIPAL */
 
 .main-content {
     margin-left: var(--sidebar-width);
@@ -210,6 +248,8 @@ button, select {
     margin-top: 4px;
 }
 
+/* MENU MOBILE */
+
 .menu-button {
     display: none;
     width: 40px;
@@ -221,6 +261,8 @@ button, select {
     font-size: 20px;
     cursor: pointer;
 }
+
+/* BANNIERE D'ACCUEIL */
 
 .welcome-banner {
     margin-top: 28px;
@@ -259,6 +301,8 @@ button, select {
     opacity: 0.6;
 }
 
+/* TITRES DE SECTION */
+
 .section-title {
     margin: 30px 0 18px;
     display: flex;
@@ -288,6 +332,8 @@ button, select {
     color: var(--text);
     outline: none;
 }
+
+/* STATISTIQUES */
 
 .stats-grid {
     display: grid;
@@ -352,6 +398,8 @@ button, select {
     color: #9aa6b6;
 }
 
+/* PANNEAUX */
+
 .content-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
@@ -402,6 +450,8 @@ button, select {
     line-height: 1.6;
 }
 
+/* ACTIVITES */
+
 .activity-panel {
     margin-top: 20px;
     min-height: 150px;
@@ -413,6 +463,8 @@ button, select {
     color: var(--muted);
     padding: 30px 10px 10px;
 }
+
+/* ETAT DE CONNEXION */
 
 .connection-status {
     position: fixed;
@@ -426,6 +478,8 @@ button, select {
     z-index: 50;
 }
 
+/* TABLETTES */
+
 @media (max-width: 1100px) {
     .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -436,7 +490,10 @@ button, select {
     }
 }
 
+/* TELEPHONES */
+
 @media (max-width: 700px) {
+
     :root {
         --sidebar-width: 270px;
     }
@@ -540,7 +597,10 @@ button, select {
     }
 }
 
+/* PETITS TELEPHONES */
+
 @media (max-width: 380px) {
+
     .stats-grid {
         grid-template-columns: 1fr;
     }
@@ -548,25 +608,5 @@ button, select {
     .section-title {
         flex-direction: column;
     }
-}
-
-
-.return-public {
-    display: block;
-    width: 100%;
-    padding: 12px 8px;
-    margin-bottom: 10px;
-    border: 1px solid #456180;
-    border-radius: 8px;
-    color: white;
-    text-align: center;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.return-public:hover {
-    background: #173c68;
 }
 
