@@ -1,70 +1,43 @@
 
-// ==========================================
-// NOVATECH GROUP
-// MODULE : GESTION DES DÉPARTEMENTS
-// ==========================================
+document.addEventListener("DOMContentLoaded", async function () {
 
-document.addEventListener("DOMContentLoaded", () => {
-
-    // Éléments de la page
-    const connectionStatus = document.getElementById("connectionStatus");
-    const menuButton = document.getElementById("menuButton");
     const sidebar = document.getElementById("sidebar");
+    const menuButton = document.getElementById("menuButton");
     const logoutButton = document.getElementById("logoutButton");
+    const connectionStatus = document.getElementById("connectionStatus");
+
     const addDepartmentButton = document.getElementById("addDepartmentButton");
     const departmentMessage = document.getElementById("departmentMessage");
 
-    // Affichage des messages
-    function afficherMessage(message, type = "info") {
-        if (!departmentMessage) return;
+    // ======================================
+    // MENU MOBILE
+    // ======================================
 
-        departmentMessage.textContent = message;
-        departmentMessage.className = "department-message " + type;
-        departmentMessage.style.display = "block";
-    }
-
-    // Menu mobile
     if (menuButton && sidebar) {
-        menuButton.addEventListener("click", () => {
-            const menuOuvert = sidebar.classList.toggle("open");
+        menuButton.addEventListener("click", function () {
+
+            const ouvert = sidebar.classList.toggle("open");
 
             menuButton.setAttribute(
                 "aria-expanded",
-                String(menuOuvert)
+                String(ouvert)
             );
         });
     }
 
-    // Vérification de Supabase
-    if (typeof supabaseClient === "undefined") {
-        afficherMessage("Connexion à Supabase indisponible.", "error");
-        return;
-    }
+    // ======================================
+    // FERMER LE MENU APRÈS SÉLECTION
+    // ======================================
 
-    // État de connexion Internet
-    function verifierConnexionInternet() {
-        if (connectionStatus) {
-            connectionStatus.textContent = navigator.onLine
-                ? "En ligne"
-                : "Hors ligne";
+    document.querySelectorAll(".nav-link").forEach(function (link) {
 
-            connectionStatus.classList.toggle("offline", !navigator.onLine);
-        }
-    }
+        link.addEventListener("click", function () {
 
-    window.addEventListener("online", verifierConnexionInternet);
-    window.addEventListener("offline", verifierConnexionInternet);
-
-    verifierConnexionInternet();
-
-    // Fermeture du menu après sélection d'une page
-    document.querySelectorAll(".nav-link").forEach(lien => {
-        lien.addEventListener("click", () => {
-            document.querySelectorAll(".nav-link").forEach(element => {
-                element.classList.remove("active");
+            document.querySelectorAll(".nav-link").forEach(function (item) {
+                item.classList.remove("active");
             });
 
-            lien.classList.add("active");
+            link.classList.add("active");
 
             if (sidebar) {
                 sidebar.classList.remove("open");
@@ -76,48 +49,108 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Vérification de l'administrateur
-    async function verifierAdministrateur() {
+    // ======================================
+    // MESSAGES
+    // ======================================
 
-        try {
-            const { data: sessionData, error: sessionError } =
-                await supabaseClient.auth.getSession();
+    function afficherMessage(message, type = "info") {
 
-            if (sessionError || !sessionData.session) {
-                window.location.href = "login.html";
-                return false;
-            }
+        if (!departmentMessage) return;
 
-            const utilisateur = sessionData.session.user;
+        departmentMessage.textContent = message;
+        departmentMessage.className = "department-message " + type;
+        departmentMessage.style.display = "block";
+    }
 
-            const { data: profil, error: profilError } =
-                await supabaseClient
-                    .from("profils")
-                    .select("role")
-                    .eq("id", utilisateur.id)
-                    .single();
+    // ======================================
+    // VÉRIFICATION SUPABASE
+    // ======================================
 
-            if (profilError || !profil || profil.role !== "admin") {
-                await supabaseClient.auth.signOut();
-                window.location.href = "login.html";
-                return false;
-            }
+    if (
+        typeof supabaseClient === "undefined" ||
+        !supabaseClient
+    ) {
+        if (connectionStatus) {
+            connectionStatus.textContent = "Erreur : Supabase non disponible";
+        }
 
-            return true;
+        afficherMessage("Connexion à Supabase indisponible.", "error");
+        return;
+    }
 
-        } catch (erreur) {
-            console.error("Erreur de vérification :", erreur);
-            afficherMessage(
-                "Impossible de vérifier les autorisations.",
-                "error"
-            );
-            return false;
+    // ======================================
+    // CONNEXION INTERNET
+    // ======================================
+
+    function actualiserConnexion() {
+
+        if (!connectionStatus) return;
+
+        if (navigator.onLine) {
+            connectionStatus.textContent = "● En ligne";
+            connectionStatus.style.background = "#e3f7ec";
+            connectionStatus.style.color = "#16834b";
+        } else {
+            connectionStatus.textContent = "● Hors ligne";
+            connectionStatus.style.background = "#fde8e8";
+            connectionStatus.style.color = "#c0392b";
         }
     }
 
-    // Déconnexion
+    actualiserConnexion();
+
+    window.addEventListener("online", actualiserConnexion);
+    window.addEventListener("offline", actualiserConnexion);
+
+    // ======================================
+    // VÉRIFICATION ADMINISTRATEUR
+    // ======================================
+
+    async function verifierAdministrateur() {
+
+        const {
+            data: sessionData,
+            error: sessionError
+        } = await supabaseClient.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const utilisateur = sessionData.session.user;
+
+        const {
+            data: profil,
+            error: profilError
+        } = await supabaseClient
+            .from("profils")
+            .select("role")
+            .eq("id", utilisateur.id)
+            .maybeSingle();
+
+        if (profilError) {
+            console.error("Erreur de vérification :", profilError);
+            afficherMessage("Impossible de vérifier les autorisations.", "error");
+            return false;
+        }
+
+        if (!profil || profil.role !== "admin") {
+            await supabaseClient.auth.signOut();
+            window.location.replace("login.html");
+            return false;
+        }
+
+        return true;
+    }
+
+    // ======================================
+    // DÉCONNEXION
+    // ======================================
+
     if (logoutButton) {
-        logoutButton.addEventListener("click", async () => {
+
+        logoutButton.addEventListener("click", async function () {
 
             const confirmation = confirm(
                 "Voulez-vous vraiment vous déconnecter ?"
@@ -126,30 +159,43 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!confirmation) return;
 
             logoutButton.disabled = true;
+            logoutButton.textContent = "Déconnexion...";
 
             const { error } = await supabaseClient.auth.signOut();
 
             if (error) {
+                console.error("Erreur de déconnexion :", error);
+
                 afficherMessage("La déconnexion a échoué.", "error");
+
                 logoutButton.disabled = false;
+                logoutButton.textContent = "↪ Déconnexion";
                 return;
             }
 
-            window.location.href = "login.html";
+            window.location.replace("login.html");
         });
     }
 
-    // Bouton Nouveau département
+    // ======================================
+    // NOUVEAU DÉPARTEMENT
+    // ======================================
+
     if (addDepartmentButton) {
-        addDepartmentButton.addEventListener("click", () => {
+
+        addDepartmentButton.addEventListener("click", function () {
+
             afficherMessage(
-                "La création des départements sera activée après la configuration de la base de données Supabase.",
+                "La création des départements sera activée après la configuration de Supabase.",
                 "info"
             );
         });
     }
 
-    // Préparation des statistiques
+    // ======================================
+    // STATISTIQUES
+    // ======================================
+
     function initialiserStatistiques() {
 
         const departmentTotal = document.getElementById("departmentTotal");
@@ -161,8 +207,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (activeTotal) activeTotal.textContent = "0";
     }
 
-    // Démarrage du module
-    async function demarrerModule() {
+    // ======================================
+    // DÉMARRAGE
+    // ======================================
+
+    try {
 
         initialiserStatistiques();
 
@@ -174,8 +223,15 @@ document.addEventListener("DOMContentLoaded", () => {
             "Bienvenue dans la gestion des départements. Le module est prêt pour sa connexion à Supabase.",
             "success"
         );
-    }
 
-    demarrerModule();
+    } catch (erreur) {
+
+        console.error("Erreur de démarrage :", erreur);
+
+        afficherMessage(
+            "Une erreur est survenue lors du chargement du module.",
+            "error"
+        );
+    }
 
 });
