@@ -1,12 +1,10 @@
 
-// ==========================================
-// NOVATECH GROUP
-// MODULE : GESTION DES PRÉSENCES
-// ==========================================
+/* ==========================================
+   NOVATECH GROUP
+   MODULE : GESTION DES PRÉSENCES
+========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-
-alert("PRESENCES.JS EST BIEN CHARGÉ !");
 
     // ==========================================
     // ÉLÉMENTS DE LA PAGE
@@ -17,6 +15,54 @@ alert("PRESENCES.JS EST BIEN CHARGÉ !");
     const sidebar = document.getElementById("sidebar");
     const logoutButton = document.getElementById("logoutButton");
     const attendanceMessage = document.getElementById("attendanceMessage");
+
+    // ==========================================
+    // MENU HAMBURGER
+    // ==========================================
+
+    if (menuButton && sidebar) {
+
+        menuButton.onclick = function (event) {
+
+            event.preventDefault();
+
+            const menuOuvert = sidebar.classList.contains("open");
+
+            if (menuOuvert) {
+                sidebar.classList.remove("open");
+            } else {
+                sidebar.classList.add("open");
+            }
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(!menuOuvert)
+            );
+
+            menuButton.setAttribute(
+                "aria-label",
+                menuOuvert ? "Ouvrir le menu" : "Fermer le menu"
+            );
+        }
+
+        // Fermer le menu après sélection d'une page
+        sidebar.querySelectorAll(".nav-link").forEach(lien => {
+
+            lien.addEventListener("click", () => {
+
+                sidebar.classList.remove("open");
+
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Ouvrir le menu");
+            });
+
+        });
+
+    } else {
+
+        console.error("Bouton hamburger ou sidebar introuvable.");
+
+    }
 
     // ==========================================
     // AFFICHAGE DES MESSAGES
@@ -32,53 +78,21 @@ alert("PRESENCES.JS EST BIEN CHARGÉ !");
     }
 
     // ==========================================
-    // MENU HAMBURGER
-    // ==========================================
-
-    if (menuButton && sidebar) {
-
-        menuButton.addEventListener("click", () => {
-
-            const ouvert = sidebar.classList.toggle("open");
-
-            menuButton.setAttribute(
-                "aria-expanded",
-                String(ouvert)
-            );
-        });
-
-        // Fermer le menu après avoir choisi une page
-        sidebar.querySelectorAll(".nav-link").forEach(lien => {
-
-            lien.addEventListener("click", () => {
-
-                sidebar.classList.remove("open");
-
-                menuButton.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-            });
-        });
-    }
-
-    // ==========================================
-    // ÉTAT DE LA CONNEXION INTERNET
+    // CONNEXION INTERNET
     // ==========================================
 
     function verifierConnexionInternet() {
 
-        if (connectionStatus) {
+        if (!connectionStatus) return;
 
-            connectionStatus.textContent = navigator.onLine
-                ? "En ligne"
-                : "Hors ligne";
+        connectionStatus.textContent = navigator.onLine
+            ? "En ligne"
+            : "Hors ligne";
 
-            connectionStatus.classList.toggle(
-                "offline",
-                !navigator.onLine
-            );
-        }
+        connectionStatus.classList.toggle(
+            "offline",
+            !navigator.onLine
+        );
     }
 
     window.addEventListener("online", verifierConnexionInternet);
@@ -101,7 +115,7 @@ alert("PRESENCES.JS EST BIEN CHARGÉ !");
     }
 
     // ==========================================
-    // VÉRIFICATION DES DROITS ADMINISTRATEUR
+    // VÉRIFICATION ADMINISTRATEUR
     // ==========================================
 
     async function verifierAdministrateur() {
@@ -131,7 +145,6 @@ alert("PRESENCES.JS EST BIEN CHARGÉ !");
                 await supabaseClient.auth.signOut();
 
                 window.location.href = "login.html";
-
                 return false;
             }
 
@@ -139,10 +152,7 @@ alert("PRESENCES.JS EST BIEN CHARGÉ !");
 
         } catch (erreur) {
 
-            console.error(
-                "Erreur de vérification :",
-                erreur
-            );
+            console.error("Erreur de vérification :", erreur);
 
             afficherMessage(
                 "Impossible de vérifier les autorisations.",
@@ -184,7 +194,7 @@ alert("PRESENCES.JS EST BIEN CHARGÉ !");
     }
 
     // ==========================================
-    // INITIALISATION DES STATISTIQUES
+    // STATISTIQUES
     // ==========================================
 
     function initialiserStatistiques() {
@@ -201,7 +211,7 @@ alert("PRESENCES.JS EST BIEN CHARGÉ !");
     }
 
     // ==========================================
-    // INITIALISATION DE LA DATE DU JOUR
+    // DATE DU JOUR
     // ==========================================
 
     const attendanceDate = document.getElementById("attendanceDate");
@@ -211,20 +221,14 @@ alert("PRESENCES.JS EST BIEN CHARGÉ !");
         const maintenant = new Date();
 
         const annee = maintenant.getFullYear();
-
-        const mois = String(
-            maintenant.getMonth() + 1
-        ).padStart(2, "0");
-
-        const jour = String(
-            maintenant.getDate()
-        ).padStart(2, "0");
+        const mois = String(maintenant.getMonth() + 1).padStart(2, "0");
+        const jour = String(maintenant.getDate()).padStart(2, "0");
 
         attendanceDate.value = `${annee}-${mois}-${jour}`;
     }
 
     // ==========================================
-    // PRÉPARATION DES FILTRES
+    // FILTRES
     // ==========================================
 
     const departmentFilter = document.getElementById("departmentFilter");
@@ -239,24 +243,15 @@ alert("PRESENCES.JS EST BIEN CHARGÉ !");
     }
 
     if (attendanceDate) {
-        attendanceDate.addEventListener(
-            "change",
-            filtresEnPreparation
-        );
+        attendanceDate.addEventListener("change", filtresEnPreparation);
     }
 
     if (departmentFilter) {
-        departmentFilter.addEventListener(
-            "change",
-            filtresEnPreparation
-        );
+        departmentFilter.addEventListener("change", filtresEnPreparation);
     }
 
     if (attendanceFilter) {
-        attendanceFilter.addEventListener(
-            "change",
-            filtresEnPreparation
-        );
+        attendanceFilter.addEventListener("change", filtresEnPreparation);
     }
 
     // ==========================================
