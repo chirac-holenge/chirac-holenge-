@@ -1,33 +1,41 @@
 
-/* ==========================================
-   NOVATECH GROUP
-   Tableau de bord administrateur
-   ========================================== */
-
 document.addEventListener("DOMContentLoaded", async function () {
-
     const sidebar = document.getElementById("sidebar");
     const menuButton = document.getElementById("menuButton");
     const logoutButton = document.getElementById("logoutButton");
     const connectionStatus = document.getElementById("connectionStatus");
 
-    // Vérifier que Supabase est disponible
-    if (typeof supabaseClient === "undefined") {
-        connectionStatus.textContent =
-            "Erreur de connexion à Supabase";
+    const adminName = document.getElementById("adminName");
+    const adminAvatar = document.getElementById("adminAvatar");
+    const adminRole = document.getElementById("adminRole");
+
+    const workersCount = document.getElementById("workersCount");
+    const departmentsCount = document.getElementById("departmentsCount");
+
+    // Vérifier la disponibilité de Supabase
+    if (
+        typeof supabaseClient === "undefined" ||
+        !supabaseClient
+    ) {
+        if (connectionStatus) {
+            connectionStatus.textContent =
+                "Erreur : Supabase non disponible";
+        }
         return;
     }
 
-    // Afficher l'état de connexion
+    // Afficher l'état de connexion Internet
     function actualiserConnexion() {
+        if (!connectionStatus) return;
+
         if (navigator.onLine) {
             connectionStatus.textContent = "● En ligne";
             connectionStatus.style.background = "#e3f7ec";
             connectionStatus.style.color = "#16834b";
         } else {
             connectionStatus.textContent = "● Hors ligne";
-            connectionStatus.style.background = "#fff0df";
-            connectionStatus.style.color = "#b66b16";
+            connectionStatus.style.background = "#fde8e8";
+            connectionStatus.style.color = "#c0392b";
         }
     }
 
@@ -39,14 +47,18 @@ document.addEventListener("DOMContentLoaded", async function () {
     // Menu mobile
     if (menuButton && sidebar) {
         menuButton.addEventListener("click", function () {
-            sidebar.classList.toggle("open");
+            const ouvert = sidebar.classList.toggle("open");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(ouvert)
+            );
         });
     }
 
-    // Navigation du menu
+    // Fermer le menu après sélection
     document.querySelectorAll(".nav-link").forEach(function (link) {
         link.addEventListener("click", function () {
-
             document.querySelectorAll(".nav-link").forEach(function (item) {
                 item.classList.remove("active");
             });
@@ -56,14 +68,19 @@ document.addEventListener("DOMContentLoaded", async function () {
             if (sidebar) {
                 sidebar.classList.remove("open");
             }
+
+            if (menuButton) {
+                menuButton.setAttribute("aria-expanded", "false");
+            }
         });
     });
 
-    // Vérifier la session administrateur
+    // Vérifier que l'utilisateur est un administrateur
     async function verifierAdministrateur() {
-
-        const { data: sessionData, error: sessionError } =
-            await supabaseClient.auth.getSession();
+        const {
+            data: sessionData,
+            error: sessionError
+        } = await supabaseClient.auth.getSession();
 
         if (sessionError || !sessionData.session) {
             window.location.replace("login.html");
@@ -72,76 +89,137 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const utilisateur = sessionData.session.user;
 
-        const { data: profil, error: profilError } =
-            await supabaseClient
-                .from("profils")
-                .select("role")
-                .eq("id", utilisateur.id)
-                .maybeSingle();
+        const {
+            data: profil,
+            error: profilError
+        } = await supabaseClient
+            .from("profils")
+            .select("nom, role")
+            .eq("id", utilisateur.id)
+            .maybeSingle();
 
-        if (profilError || !profil || profil.role !== "admin") {
+        if (profilError) {
+            console.error(
+                "Erreur de vérification du profil :",
+                profilError
+            );
 
+            if (connectionStatus) {
+                connectionStatus.textContent =
+                    "Impossible de vérifier les autorisations";
+            }
+
+            return false;
+        }
+
+        if (!profil || profil.role !== "admin") {
             await supabaseClient.auth.signOut();
-
             window.location.replace("login.html");
             return false;
+        }
+
+        // Afficher les informations de l'administrateur
+        const nom = profil.nom || "Administrateur";
+
+        if (adminName) {
+            adminName.textContent = nom;
+        }
+
+        if (adminRole) {
+            adminRole.textContent = "Administrateur";
+        }
+
+        if (adminAvatar) {
+            adminAvatar.textContent =
+                nom.trim().charAt(0).toUpperCase() || "A";
         }
 
         return true;
     }
 
     // Charger le nombre de travailleurs
-    async function chargerStatistiques() {
+    async function chargerNombreTravailleurs() {
+        if (!workersCount) return;
 
-        const { count, error } = await supabaseClient
+        workersCount.textContent = "…";
+
+        const {
+            count,
+            error
+        } = await supabaseClient
             .from("travailleurs")
-            .select("*", { count: "exact", head: true });
-
-        const workersCount =
-            document.getElementById("workersCount");
+            .select("*", {
+                count: "exact",
+                head: true
+            });
 
         if (error) {
-            console.error("Erreur travailleurs :", error);
+            console.error(
+                "Erreur de comptage des travailleurs :",
+                error
+            );
 
-            if (workersCount) {
-                workersCount.textContent = "Erreur";
-            }
-
+            workersCount.textContent = "—";
             return;
         }
 
-        if (workersCount) {
-            workersCount.textContent = count ?? 0;
+        workersCount.textContent = count ?? 0;
+    }
+
+    // Charger le nombre de départements
+    async function chargerNombreDepartements() {
+        if (!departmentsCount) return;
+
+        departmentsCount.textContent = "…";
+
+        const {
+            count,
+            error
+        } = await supabaseClient
+            .from("departements")
+            .select("*", {
+                count: "exact",
+                head: true
+            });
+
+        if (error) {
+            console.error(
+                "Erreur de comptage des départements :",
+                error
+            );
+
+            departmentsCount.textContent = "—";
+            return;
         }
+
+        departmentsCount.textContent = count ?? 0;
     }
 
     // Déconnexion
     if (logoutButton) {
-
         logoutButton.addEventListener("click", async function () {
-
             const confirmation = confirm(
                 "Voulez-vous vraiment vous déconnecter ?"
             );
 
-            if (!confirmation) {
-                return;
-            }
+            if (!confirmation) return;
 
             logoutButton.disabled = true;
             logoutButton.textContent = "Déconnexion...";
 
-            const { error } =
-                await supabaseClient.auth.signOut();
+            const {
+                error
+            } = await supabaseClient.auth.signOut();
 
             if (error) {
                 console.error("Erreur de déconnexion :", error);
 
-                alert("La déconnexion a échoué. Réessayez.");
+                alert(
+                    "La déconnexion a échoué. Veuillez réessayer."
+                );
 
                 logoutButton.disabled = false;
-                logoutButton.textContent = "↪ Déconnexion";
-
+                logoutButton.textContent = "Déconnexion";
                 return;
             }
 
@@ -149,28 +227,31 @@ document.addEventListener("DOMContentLoaded", async function () {
         });
     }
 
-    // Initialisation sécurisée
+    // Initialisation du tableau de bord
     try {
-
         const autorise = await verifierAdministrateur();
 
-        if (!autorise) {
-            return;
+        if (!autorise) return;
+
+        await Promise.all([
+            chargerNombreTravailleurs(),
+            chargerNombreDepartements()
+        ]);
+
+        if (connectionStatus && navigator.onLine) {
+            connectionStatus.textContent =
+                "Connecté à NOVATECH";
         }
 
-        await chargerStatistiques();
+    } catch (erreur) {
+        console.error(
+            "Erreur d'initialisation du tableau de bord :",
+            erreur
+        );
 
-        connectionStatus.textContent =
-            navigator.onLine
-                ? "● Connecté à NOVATECH"
-                : "● Hors ligne";
-
-    } catch (error) {
-
-        console.error("Erreur du tableau de bord :", error);
-
-        connectionStatus.textContent =
-            "Erreur de chargement du tableau de bord";
+        if (connectionStatus) {
+            connectionStatus.textContent =
+                "Erreur de chargement du tableau de bord";
+        }
     }
-
 });
