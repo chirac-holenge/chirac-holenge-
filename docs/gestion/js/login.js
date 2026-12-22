@@ -48,7 +48,15 @@ form.addEventListener("submit", async function (event) {
     loginButton.textContent = "CONNEXION EN COURS...";
     afficherMessage("");
 
+    let authentifie = false;
+
     try {
+        if (typeof supabaseClient === "undefined") {
+            throw new Error(
+                "La connexion au service Supabase est indisponible."
+            );
+        }
+
         const email = convertirIdentifiant(identifiant);
 
         // 1. Authentification Supabase
@@ -62,7 +70,13 @@ form.addEventListener("submit", async function (event) {
             throw error;
         }
 
+        authentifie = true;
+
         const utilisateur = data.user;
+
+        if (!utilisateur) {
+            throw new Error("Utilisateur introuvable.");
+        }
 
         // 2. Vérifier le profil administrateur
         const { data: profil, error: erreurProfil } =
@@ -100,14 +114,12 @@ form.addEventListener("submit", async function (event) {
         }
 
         if (!travailleur) {
-            await supabaseClient.auth.signOut();
             throw new Error(
                 "Ce compte n'est pas autorisé à accéder à la plateforme."
             );
         }
 
         if (travailleur.actif !== true) {
-            await supabaseClient.auth.signOut();
             throw new Error(
                 "Votre compte est actuellement désactivé. Contactez l'administration."
             );
@@ -123,6 +135,19 @@ form.addEventListener("submit", async function (event) {
 
     } catch (error) {
         console.error("Erreur de connexion :", error);
+
+        // Fermer la session si l'authentification avait réussi
+        // mais qu'une vérification ultérieure a échoué.
+        if (authentifie) {
+            try {
+                await supabaseClient.auth.signOut();
+            } catch (erreurDeconnexion) {
+                console.error(
+                    "Erreur lors de la fermeture de session :",
+                    erreurDeconnexion
+                );
+            }
+        }
 
         afficherMessage(
             error.message || "Une erreur est survenue. Réessayez."
