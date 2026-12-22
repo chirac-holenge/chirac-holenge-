@@ -1,23 +1,15 @@
 
+document.addEventListener("DOMContentLoaded", function () {
 
-document.addEventListener("DOMContentLoaded", () => {
+    // =====================================
+    // ÉLÉMENTS HTML
+    // =====================================
 
-    const connectionStatus = document.getElementById("connectionStatus");
-    const menuButton = document.getElementById("menuButton");
     const sidebar = document.getElementById("sidebar");
+    const menuButton = document.getElementById("menuButton");
     const logoutButton = document.getElementById("logoutButton");
+    const connectionStatus = document.getElementById("connectionStatus");
     const missionMessage = document.getElementById("missionMessage");
-
-    // =====================================
-    // AFFICHAGE DES MESSAGES
-    // =====================================
-
-    function afficherMessage(message, type = "info") {
-        if (!missionMessage) return;
-
-        missionMessage.textContent = message;
-        missionMessage.className = "mission-message " + type;
-    }
 
     // =====================================
     // MENU HAMBURGER
@@ -25,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (menuButton && sidebar) {
 
-        menuButton.addEventListener("click", () => {
+        menuButton.addEventListener("click", function () {
 
             const ouvert = sidebar.classList.toggle("open");
 
@@ -36,36 +28,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        // Fermer le menu après sélection d'un lien
-        sidebar.querySelectorAll(".nav-link").forEach(lien => {
+    }
 
-            lien.addEventListener("click", () => {
+    // Fermer le menu après sélection
+    document.querySelectorAll(".nav-link").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            if (sidebar) {
                 sidebar.classList.remove("open");
+            }
+
+            if (menuButton) {
                 menuButton.setAttribute("aria-expanded", "false");
-            });
-
-        });
-
-        // Fermer en cliquant à l'extérieur
-        document.addEventListener("click", event => {
-
-            if (
-                sidebar.classList.contains("open") &&
-                !sidebar.contains(event.target) &&
-                !menuButton.contains(event.target)
-            ) {
-
-                sidebar.classList.remove("open");
-                menuButton.setAttribute("aria-expanded", "false");
-
             }
 
         });
 
+    });
+
+    // =====================================
+    // AFFICHAGE DES MESSAGES
+    // =====================================
+
+    function afficherMessage(message, type = "info") {
+
+        if (!missionMessage) return;
+
+        missionMessage.textContent = message;
+        missionMessage.className = "mission-message " + type;
+
     }
 
     // =====================================
-    // VÉRIFICATION DE LA CONNEXION INTERNET
+    // CONNEXION INTERNET
     // =====================================
 
     function verifierConnexion() {
@@ -74,12 +70,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (navigator.onLine) {
 
-            connectionStatus.textContent = "En ligne";
+            connectionStatus.textContent = "● En ligne";
             connectionStatus.className = "connection-online";
 
         } else {
 
-            connectionStatus.textContent = "Hors ligne";
+            connectionStatus.textContent = "● Hors ligne";
             connectionStatus.className = "connection-offline";
 
         }
@@ -95,57 +91,49 @@ document.addEventListener("DOMContentLoaded", () => {
     // STATISTIQUES
     // =====================================
 
-    function initialiserStatistiques() {
+    const statistiques = [
+        "totalMissions",
+        "activeMissions",
+        "completedMissions",
+        "pendingMissions"
+    ];
 
-        const totalMissions = document.getElementById("totalMissions");
-        const activeMissions = document.getElementById("activeMissions");
-        const completedMissions = document.getElementById("completedMissions");
-        const pendingMissions = document.getElementById("pendingMissions");
+    statistiques.forEach(function (id) {
 
-        if (totalMissions) {
-            totalMissions.textContent = "0";
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.textContent = "0";
         }
 
-        if (activeMissions) {
-            activeMissions.textContent = "0";
-        }
-
-        if (completedMissions) {
-            completedMissions.textContent = "0";
-        }
-
-        if (pendingMissions) {
-            pendingMissions.textContent = "0";
-        }
-
-    }
+    });
 
     // =====================================
-    // VÉRIFICATION ADMINISTRATEUR
+    // VÉRIFICATION SUPABASE
     // =====================================
 
     async function verifierAdministrateur() {
 
         try {
 
-            const { data: sessionData, error: sessionError } =
+            const { data, error } =
                 await supabaseClient.auth.getSession();
 
-            if (sessionError || !sessionData.session) {
+            if (error || !data.session) {
 
-                window.location.href = "login.html";
+                window.location.replace("login.html");
                 return false;
 
             }
 
-            const user = sessionData.session.user;
+            const utilisateur = data.session.user;
 
             const { data: profil, error: profilError } =
                 await supabaseClient
                     .from("profils")
                     .select("role")
-                    .eq("id", user.id)
-                    .single();
+                    .eq("id", utilisateur.id)
+                    .maybeSingle();
 
             if (
                 profilError ||
@@ -157,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 alert("Accès réservé à l'administrateur.");
 
-                window.location.href = "login.html";
+                window.location.replace("login.html");
 
                 return false;
 
@@ -165,12 +153,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             return true;
 
-        } catch (error) {
+        } catch (erreur) {
 
-            console.error(
-                "Erreur de vérification administrateur :",
-                error
-            );
+            console.error("Erreur administrateur :", erreur);
 
             afficherMessage(
                 "Impossible de vérifier les autorisations.",
@@ -189,13 +174,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (logoutButton) {
 
-        logoutButton.addEventListener("click", async () => {
+        logoutButton.addEventListener("click", async function () {
 
-            const confirmation = confirm(
-                "Voulez-vous vraiment vous déconnecter ?"
-            );
-
-            if (!confirmation) return;
+            if (!confirm("Voulez-vous vraiment vous déconnecter ?")) {
+                return;
+            }
 
             if (
                 typeof supabaseClient === "undefined" ||
@@ -217,24 +200,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     await supabaseClient.auth.signOut();
 
                 if (error) {
-
-                    afficherMessage(
-                        "Erreur lors de la déconnexion.",
-                        "error"
-                    );
-
-                    return;
-
+                    throw error;
                 }
 
-                window.location.href = "login.html";
+                window.location.replace("login.html");
 
-            } catch (error) {
+            } catch (erreur) {
 
-                console.error("Erreur de déconnexion :", error);
+                console.error("Erreur déconnexion :", erreur);
 
                 afficherMessage(
-                    "Une erreur est survenue pendant la déconnexion.",
+                    "La déconnexion a échoué. Réessayez.",
                     "error"
                 );
 
@@ -250,8 +226,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function initialiserModule() {
 
-        initialiserStatistiques();
-
         if (
             typeof supabaseClient === "undefined" ||
             !supabaseClient
@@ -260,7 +234,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (connectionStatus) {
                 connectionStatus.textContent =
                     "Supabase indisponible";
-                connectionStatus.className = "connection-offline";
             }
 
             afficherMessage(
