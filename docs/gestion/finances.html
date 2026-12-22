@@ -1,208 +1,487 @@
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finances et Paie - NOVATECH GROUP</title>
+
+    <meta name="theme-color" content="#07152e">
+
+    <title>Finances et salaires | NOVATECH GROUP</title>
 
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/finances.css">
 </head>
+
 <body>
 
-<div class="dashboard-container">
+<div class="app-container">
+
+    <!-- ==================================
+         MENU LATERAL
+    =================================== -->
 
     <aside class="sidebar" id="sidebar">
 
-        <div class="sidebar-header">
+        <div class="brand">
+
             <img src="../logo-novatech.png" alt="NOVATECH GROUP">
-            <h2>NOVATECH GROUP</h2>
+
+            <div>
+                <h2>NOVATECH</h2>
+                <span>GROUP</span>
+            </div>
+
         </div>
 
-        <nav class="sidebar-menu">
-            <a href="dashboard.html">Tableau de bord</a>
-            <a href="departements.html">Départements</a>
-            <a href="personnel.html">Personnel</a>
-            <a href="presences.html">Présences</a>
-            <a href="conges.html">Congés et absences</a>
-            <a href="finances.html" class="active">Finances et paie</a>
+        <div class="admin-label">
+            ESPACE ADMINISTRATION
+        </div>
+
+        <nav class="navigation">
+
+            <a href="dashboard.html" class="nav-link">
+                <span>📊</span>
+                Tableau de bord
+            </a>
+
+            <a href="departements.html" class="nav-link">
+                <span>🏢</span>
+                Départements
+            </a>
+
+            <a href="personnel.html" class="nav-link">
+                <span>👥</span>
+                Gestion du personnel
+            </a>
+
+            <a href="presences.html" class="nav-link">
+                <span>📅</span>
+                Présences
+            </a>
+
+            <a href="conges.html" class="nav-link">
+                <span>🗓️</span>
+                Congés et absences
+            </a>
+
+            <a href="finances.html" class="nav-link active" aria-current="page">
+                <span>💰</span>
+                Finances et salaires
+            </a>
+
+            <a href="materiels.html" class="nav-link">
+                <span>📦</span>
+                Gestion des matériels
+            </a>
+
+            <a href="commerce.html" class="nav-link">
+                <span>🛒</span>
+                Gestion commerciale
+            </a>
+
+            <a href="partenaires.html" class="nav-link">
+                <span>🤝</span>
+                Partenaires
+            </a>
+
+            <a href="rapports.html" class="nav-link">
+                <span>📈</span>
+                Rapports
+            </a>
+
+            <a href="administration.html" class="nav-link">
+                <span>⚙️</span>
+                Administration
+            </a>
+
         </nav>
 
         <div class="sidebar-footer">
+
+            <p>NOVATECH GROUP</p>
+
             <a href="../index.html" class="return-public">
                 ← Retour au site commercial
             </a>
+
+            <button id="logoutButton" type="button">
+                Déconnexion
+            </button>
+
         </div>
 
     </aside>
 
+    <!-- ==================================
+         CONTENU PRINCIPAL
+    =================================== -->
+
     <main class="main-content">
 
+        <!-- BARRE SUPERIEURE -->
+
         <header class="topbar">
-            <button id="menuButton" class="menu-button">☰</button>
 
-            <h2>Finances et Paie</h2>
+            <button
+                id="menuButton"
+                class="menu-button"
+                type="button"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
 
-            <button id="logoutButton">Déconnexion</button>
+            <div class="page-heading">
+
+                <h1>Finances et salaires</h1>
+
+                <p>
+                    Administration financière de NOVATECH GROUP
+                </p>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="admin-profile">
+
+                    <div class="profile-avatar">
+                        A
+                    </div>
+
+                    <div>
+                        <strong>Administrateur</strong>
+                        <span>Espace sécurisé</span>
+                    </div>
+
+                </div>
+
+            </div>
+
         </header>
+
+        <!-- ==================================
+             MODULE FINANCES
+        =================================== -->
 
         <section class="finance-content">
 
+            <!-- BANNIERE -->
+
             <div class="finance-banner">
+
                 <h1>Gestion financière et salariale</h1>
+
                 <p>
                     Gérez les salaires, les avances, les primes,
                     les déductions et les paiements des travailleurs.
+                    Suivez chaque opération financière en USD.
                 </p>
+
             </div>
+
+            <!-- STATISTIQUES -->
 
             <div class="finance-stats">
 
                 <div class="stat-card">
+
                     <h3>Masse salariale</h3>
+
                     <p id="totalPayroll">0 USD</p>
+
                 </div>
 
                 <div class="stat-card">
+
                     <h3>Salaires payés</h3>
+
                     <p id="paidSalaries">0</p>
+
                 </div>
 
                 <div class="stat-card">
+
                     <h3>Salaires en attente</h3>
+
                     <p id="pendingSalaries">0</p>
+
                 </div>
 
                 <div class="stat-card">
+
                     <h3>Avances en cours</h3>
+
                     <p id="activeAdvances">0</p>
+
                 </div>
 
             </div>
+
+            <!-- FILTRES -->
 
             <div class="finance-toolbar">
 
-                <div>
-                    <label for="payrollMonth">Mois de paie</label>
-                    <input type="month" id="payrollMonth">
+                <div class="filter-group">
+
+                    <label for="payrollMonth">
+                        Mois de paie
+                    </label>
+
+                    <input
+                        type="month"
+                        id="payrollMonth"
+                    >
+
                 </div>
 
-                <div>
-                    <label for="salaryDepartment">Département</label>
+                <div class="filter-group">
+
+                    <label for="salaryDepartment">
+                        Département
+                    </label>
+
                     <select id="salaryDepartment">
-                        <option value="">Tous les départements</option>
+
+                        <option value="">
+                            Tous les départements
+                        </option>
+
                     </select>
+
                 </div>
 
-                <div>
-                    <label for="salaryStatus">Statut du paiement</label>
+                <div class="filter-group">
+
+                    <label for="salaryStatus">
+                        Statut du paiement
+                    </label>
+
                     <select id="salaryStatus">
-                        <option value="">Tous les statuts</option>
-                        <option value="paid">Payé</option>
-                        <option value="pending">En attente</option>
-                        <option value="approved">Validé</option>
+
+                        <option value="">
+                            Tous les statuts
+                        </option>
+
+                        <option value="pending">
+                            En attente
+                        </option>
+
+                        <option value="approved">
+                            Salaire validé
+                        </option>
+
+                        <option value="paid">
+                            Salaire payé
+                        </option>
+
                     </select>
+
                 </div>
 
             </div>
+
+            <!-- GESTION DES SALAIRES -->
 
             <div class="finance-panel">
 
                 <div class="panel-header">
-                    <h2>Gestion des salaires</h2>
-                    <button id="addSalaryButton">
+
+                    <div>
+
+                        <h2>Gestion des salaires</h2>
+
+                        <p>
+                            Préparation, validation et suivi des salaires.
+                        </p>
+
+                    </div>
+
+                    <button
+                        id="addSalaryButton"
+                        type="button"
+                    >
                         + Préparer un salaire
                     </button>
+
                 </div>
 
-                <div id="financeMessage" class="finance-message"></div>
+                <div
+                    id="financeMessage"
+                    class="finance-message"
+                    style="display: none;"
+                    role="status"
+                    aria-live="polite"
+                ></div>
 
                 <div class="table-container">
-                    <table>
+
+                    <table class="finance-table">
+
                         <thead>
+
                             <tr>
+
                                 <th>Travailleur</th>
+
                                 <th>Département</th>
+
                                 <th>Salaire mensuel</th>
+
                                 <th>Avances</th>
+
                                 <th>Déductions</th>
+
                                 <th>Net à payer</th>
+
                                 <th>Statut</th>
+
                                 <th>Actions</th>
+
                             </tr>
+
                         </thead>
 
                         <tbody id="salaryList">
+
                             <tr>
+
                                 <td colspan="8">
                                     Les données financières seront disponibles
                                     après la configuration de Supabase.
                                 </td>
+
                             </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
 
             </div>
+
+            <!-- HISTORIQUE DES PAIEMENTS -->
 
             <div class="finance-panel">
 
                 <div class="panel-header">
-                    <h2>Historique des paiements</h2>
+
+                    <div>
+
+                        <h2>Historique des paiements</h2>
+
+                        <p>
+                            Suivi des paiements réellement exécutés.
+                        </p>
+
+                    </div>
+
                 </div>
 
                 <div class="table-container">
-                    <table>
+
+                    <table class="finance-table">
+
                         <thead>
+
                             <tr>
+
                                 <th>Travailleur</th>
+
                                 <th>Période</th>
+
                                 <th>Montant</th>
+
                                 <th>Mode de paiement</th>
+
                                 <th>Date de paiement</th>
+
                                 <th>Référence</th>
+
                             </tr>
+
                         </thead>
 
                         <tbody id="paymentHistory">
+
                             <tr>
+
                                 <td colspan="6">
                                     Aucun historique disponible pour le moment.
                                 </td>
+
                             </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
 
             </div>
 
+            <!-- CONFIDENTIALITE ET SECURITE -->
+
             <div class="finance-note">
+
                 <h3>🔐 Confidentialité financière</h3>
+
                 <p>
                     Les salaires, avances, primes, déductions et historiques
                     de paiement sont des informations strictement confidentielles.
                     Leur consultation et leur gestion sont réservées aux
                     administrateurs autorisés.
                 </p>
-                <p>
-                    Toute validation de paiement devra être enregistrée
-                    et contrôlée avant son exécution.
-                </p>
-            </div>
 
-            <div id="connectionStatus">
-                Vérification de la connexion...
+                <p>
+                    Un salaire validé ne signifie pas que le paiement a été
+                    effectué. Le statut « payé » ne sera enregistré qu'après
+                    confirmation réelle de l'opération financière.
+                </p>
+
+                <p>
+                    Chaque paiement devra conserver sa date, son montant,
+                    son mode de paiement et sa référence de vérification.
+                </p>
+
             </div>
 
         </section>
+
+        <!-- STATUT DE CONNEXION -->
+
+        <div
+            id="connectionStatus"
+            class="connection-status"
+            role="status"
+        >
+            Vérification de la connexion...
+        </div>
+
+        <!-- PIED DE PAGE -->
+
+        <footer class="main-footer">
+
+            © NOVATECH GROUP - Gestion financière et salariale
+
+        </footer>
 
     </main>
 
 </div>
 
+<!-- ======================================
+     SCRIPTS
+======================================= -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script src="../supabase.js"></script>
+
 <script src="js/finances.js"></script>
 
 </body>
