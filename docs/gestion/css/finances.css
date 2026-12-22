@@ -1,496 +1,266 @@
 
-/* ==========================================
-   NOVATECH GROUP
-   MODULE : FINANCES ET SALAIRES
-   DESIGN RESPONSIVE
-========================================== */
+document.addEventListener("DOMContentLoaded", () => {
 
-/* CONTENU PRINCIPAL */
+    // =====================================
+    // MENU HAMBURGER — PRIORITÉ
+    // =====================================
 
-.finance-content {
-    width: 100%;
-    padding: 25px 0;
-    color: #263449;
-}
+    const menuButton = document.getElementById("menuButton");
+    const sidebar = document.getElementById("sidebar");
 
-/* ==========================================
-   BANNIERE FINANCIERE
-========================================== */
+    if (menuButton && sidebar) {
 
-.finance-banner {
-    background: linear-gradient(135deg, #102b50, #1769aa);
-    color: #ffffff;
-    padding: 35px;
-    border-radius: 18px;
-    margin-bottom: 25px;
-    box-shadow: 0 8px 22px rgba(16, 43, 80, 0.12);
-}
+        menuButton.addEventListener("click", function () {
 
-.finance-banner h1 {
-    margin: 0 0 12px;
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.3;
-}
+            const ouvert = sidebar.classList.toggle("open");
 
-.finance-banner p {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.8;
-    opacity: 0.93;
-    max-width: 750px;
-}
+            menuButton.setAttribute("aria-expanded", String(ouvert));
 
-/* ==========================================
-   STATISTIQUES FINANCIERES
-========================================== */
+            menuButton.setAttribute(
+                "aria-label",
+                ouvert ? "Fermer le menu" : "Ouvrir le menu"
+            );
 
-.finance-stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 25px;
-}
+        });
 
-.finance-stats .stat-card {
-    min-width: 0;
-    background: #ffffff;
-    padding: 22px;
-    border-radius: 15px;
-    border: 1px solid #edf0f5;
-    border-left: 4px solid #1769aa;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.045);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
+        sidebar.querySelectorAll(".nav-link").forEach(lien => {
 
-.finance-stats .stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.07);
-}
+            lien.addEventListener("click", () => {
 
-.finance-stats .stat-card h3 {
-    color: #687386;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.5;
-    margin: 0 0 12px;
-}
+                sidebar.classList.remove("open");
 
-.finance-stats .stat-card p {
-    color: #102b50;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.3;
-    margin: 0;
-    overflow-wrap: anywhere;
-}
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Ouvrir le menu");
 
-/* ==========================================
-   BARRE DES FILTRES
-========================================== */
+            });
 
-.finance-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    align-items: end;
-    background: #ffffff;
-    padding: 20px;
-    border: 1px solid #edf0f5;
-    border-radius: 15px;
-    margin-bottom: 25px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
-}
+        });
 
-.finance-toolbar .filter-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-    min-width: 180px;
-}
+    } else {
 
-.finance-toolbar label {
-    font-weight: 600;
-    color: #334155;
-    font-size: 13px;
-}
+        console.error("Bouton hamburger ou menu latéral introuvable.");
 
-.finance-toolbar input,
-.finance-toolbar select {
-    width: 100%;
-    min-height: 45px;
-    padding: 11px 13px;
-    border: 1px solid #dbe2ea;
-    border-radius: 9px;
-    font-size: 14px;
-    font-family: inherit;
-    background: #ffffff;
-    color: #263449;
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.finance-toolbar input:focus,
-.finance-toolbar select:focus {
-    border-color: #1769aa;
-    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.10);
-}
-
-/* ==========================================
-   PANNEAUX FINANCIERS
-========================================== */
-
-.finance-panel {
-    width: 100%;
-    background: #ffffff;
-    padding: 24px;
-    border: 1px solid #edf0f5;
-    border-radius: 15px;
-    margin-bottom: 25px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-}
-
-.panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 22px;
-}
-
-.panel-header h2 {
-    color: #102b50;
-    margin: 0 0 7px;
-    font-size: 20px;
-    font-weight: 700;
-}
-
-.panel-header p {
-    color: #687386;
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 0;
-}
-
-/* BOUTONS */
-
-.panel-header button {
-    background: #1769aa;
-    color: #ffffff;
-    border: none;
-    min-height: 44px;
-    padding: 12px 18px;
-    border-radius: 9px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    font-family: inherit;
-    transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.panel-header button:hover {
-    background: #102b50;
-    transform: translateY(-1px);
-}
-
-.panel-header button:focus-visible {
-    outline: 3px solid rgba(23, 105, 170, 0.3);
-    outline-offset: 3px;
-}
-
-/* ==========================================
-   TABLEAUX FINANCIERS
-========================================== */
-
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-    border-radius: 10px;
-    -webkit-overflow-scrolling: touch;
-}
-
-.finance-panel table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 850px;
-    background: #ffffff;
-}
-
-.finance-panel th,
-.finance-panel td {
-    padding: 15px 13px;
-    text-align: left;
-    border-bottom: 1px solid #edf0f4;
-    white-space: nowrap;
-    vertical-align: middle;
-}
-
-.finance-panel th {
-    background: #f3f6fa;
-    color: #102b50;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.finance-panel td {
-    color: #475569;
-    font-size: 14px;
-}
-
-.finance-panel tbody tr {
-    transition: background 0.2s ease;
-}
-
-.finance-panel tbody tr:hover {
-    background: #f8faff;
-}
-
-.finance-panel tbody tr:last-child td {
-    border-bottom: none;
-}
-
-.finance-panel tbody td[colspan] {
-    text-align: center;
-    padding: 30px 15px;
-    white-space: normal;
-    color: #687386;
-    line-height: 1.7;
-}
-
-/* ==========================================
-   MESSAGES DU MODULE
-========================================== */
-
-.finance-message {
-    padding: 14px 16px;
-    margin-bottom: 18px;
-    border-radius: 9px;
-    font-size: 14px;
-    line-height: 1.6;
-    border: 1px solid transparent;
-}
-
-.finance-message.success {
-    display: block;
-    background: #e8f7ee;
-    color: #176b3a;
-    border-color: #c9ebd6;
-}
-
-.finance-message.error {
-    display: block;
-    background: #fdecec;
-    color: #a32626;
-    border-color: #f5cccc;
-}
-
-.finance-message.info {
-    display: block;
-    background: #eaf3ff;
-    color: #14528a;
-    border-color: #cfe2fa;
-}
-
-/* ==========================================
-   CONFIDENTIALITE FINANCIERE
-========================================== */
-
-.finance-note {
-    background: #eaf3ff;
-    border-left: 4px solid #1769aa;
-    padding: 22px;
-    border-radius: 11px;
-    margin-bottom: 25px;
-}
-
-.finance-note h3 {
-    color: #102b50;
-    font-size: 16px;
-    margin: 0 0 12px;
-}
-
-.finance-note p {
-    color: #475569;
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 10px;
-}
-
-.finance-note p:last-child {
-    margin-bottom: 0;
-}
-
-/* ==========================================
-   STATUT DE CONNEXION
-========================================== */
-
-.connection-status {
-    position: fixed;
-    right: 18px;
-    bottom: 18px;
-    z-index: 1000;
-    max-width: calc(100% - 36px);
-    padding: 10px 15px;
-    background: #ffffff;
-    color: #687386;
-    border: 1px solid #e5eaf0;
-    border-radius: 9px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    font-size: 12px;
-}
-
-/* ==========================================
-   PIED DE PAGE
-========================================== */
-
-.main-footer {
-    padding: 20px 0;
-    margin-top: 25px;
-    border-top: 1px solid #e9edf2;
-    color: #8792a2;
-    font-size: 12px;
-    text-align: center;
-}
-
-/* ==========================================
-   TABLETTES
-========================================== */
-
-@media (max-width: 1000px) {
-
-    .finance-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .finance-banner {
-        padding: 30px;
+    // =====================================
+    // AUTRES ÉLÉMENTS
+    // =====================================
+
+    const connectionStatus = document.getElementById("connectionStatus");
+    const logoutButton = document.getElementById("logoutButton");
+    const financeMessage = document.getElementById("financeMessage");
+    const addSalaryButton = document.getElementById("addSalaryButton");
+
+    function afficherMessage(message, type = "info") {
+
+        if (!financeMessage) return;
+
+        financeMessage.textContent = message;
+        financeMessage.className = "finance-message " + type;
+        financeMessage.style.display = "block";
+
     }
 
-}
+    // =====================================
+    // CONNEXION INTERNET
+    // =====================================
 
-/* ==========================================
-   MOBILES
-========================================== */
+    function verifierConnexionInternet() {
 
-@media (max-width: 700px) {
+        if (!connectionStatus) return;
 
-    .finance-content {
-        padding: 15px 0;
+        if (navigator.onLine) {
+            connectionStatus.textContent = "● Connexion Internet disponible";
+            connectionStatus.style.color = "#15803d";
+        } else {
+            connectionStatus.textContent = "● Connexion Internet indisponible";
+            connectionStatus.style.color = "#dc2626";
+        }
+
     }
 
-    .finance-banner {
-        padding: 25px 18px;
-        border-radius: 13px;
-        margin-bottom: 18px;
+    window.addEventListener("online", verifierConnexionInternet);
+    window.addEventListener("offline", verifierConnexionInternet);
+
+    verifierConnexionInternet();
+
+    // =====================================
+    // STATISTIQUES
+    // =====================================
+
+    function initialiserStatistiques() {
+
+        const total = document.getElementById("totalPayroll");
+        const payes = document.getElementById("paidSalaries");
+        const attente = document.getElementById("pendingSalaries");
+        const avances = document.getElementById("activeAdvances");
+
+        if (total) total.textContent = "0 USD";
+        if (payes) payes.textContent = "0";
+        if (attente) attente.textContent = "0";
+        if (avances) avances.textContent = "0";
+
     }
 
-    .finance-banner h1 {
-        font-size: 23px;
+    // =====================================
+    // VÉRIFICATION SUPABASE
+    // =====================================
+
+    function supabaseDisponible() {
+
+        return (
+            typeof supabaseClient !== "undefined" &&
+            supabaseClient &&
+            supabaseClient.auth
+        );
+
     }
 
-    .finance-banner p {
-        font-size: 14px;
+    // =====================================
+    // VÉRIFICATION ADMINISTRATEUR
+    // =====================================
+
+    async function verifierAdministrateur() {
+
+        try {
+
+            const { data, error } =
+                await supabaseClient.auth.getSession();
+
+            if (error || !data.session) {
+                window.location.href = "login.html";
+                return false;
+            }
+
+            const utilisateur = data.session.user;
+
+            const { data: profil, error: profilError } =
+                await supabaseClient
+                    .from("profils")
+                    .select("role")
+                    .eq("id", utilisateur.id)
+                    .single();
+
+            if (profilError || !profil || profil.role !== "admin") {
+
+                await supabaseClient.auth.signOut();
+
+                alert("Accès réservé aux administrateurs.");
+
+                window.location.href = "login.html";
+
+                return false;
+
+            }
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Erreur administrateur :", error);
+
+            afficherMessage(
+                "Impossible de vérifier les autorisations.",
+                "error"
+            );
+
+            return false;
+
+        }
+
     }
 
-    .finance-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        margin-bottom: 18px;
+    // =====================================
+    // DÉCONNEXION
+    // =====================================
+
+    if (logoutButton) {
+
+        logoutButton.addEventListener("click", async () => {
+
+            if (!confirm("Voulez-vous vraiment vous déconnecter ?")) {
+                return;
+            }
+
+            if (!supabaseDisponible()) {
+                afficherMessage("Connexion Supabase indisponible.", "error");
+                return;
+            }
+
+            try {
+
+                const { error } = await supabaseClient.auth.signOut();
+
+                if (error) {
+                    afficherMessage("Erreur pendant la déconnexion.", "error");
+                    return;
+                }
+
+                window.location.href = "login.html";
+
+            } catch (error) {
+
+                console.error(error);
+
+                afficherMessage("Erreur pendant la déconnexion.", "error");
+
+            }
+
+        });
+
     }
 
-    .finance-stats .stat-card {
-        padding: 15px;
-        border-radius: 11px;
+    // =====================================
+    // PRÉPARATION DES SALAIRES
+    // =====================================
+
+    if (addSalaryButton) {
+
+        addSalaryButton.addEventListener("click", () => {
+
+            afficherMessage(
+                "Cette fonctionnalité sera activée après la configuration de la base de données.",
+                "info"
+            );
+
+        });
+
     }
 
-    .finance-stats .stat-card h3 {
-        font-size: 12px;
-        margin-bottom: 9px;
+    // =====================================
+    // INITIALISATION
+    // =====================================
+
+    async function initialiserModule() {
+
+        initialiserStatistiques();
+
+        if (!supabaseDisponible()) {
+
+            afficherMessage(
+                "La connexion à Supabase n'est pas disponible.",
+                "error"
+            );
+
+            if (connectionStatus) {
+                connectionStatus.textContent = "Connexion indisponible";
+                connectionStatus.style.color = "#dc2626";
+            }
+
+            return;
+        }
+
+        const autorise = await verifierAdministrateur();
+
+        if (!autorise) return;
+
+        afficherMessage(
+            "Accès administrateur confirmé. Le module financier sera activé après la configuration des tables et des règles de sécurité.",
+            "info"
+        );
+
     }
 
-    .finance-stats .stat-card p {
-        font-size: 21px;
-    }
+    initialiserModule();
 
-    .finance-toolbar {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 15px;
-        gap: 12px;
-        margin-bottom: 18px;
-    }
-
-    .finance-toolbar .filter-group {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .finance-toolbar input,
-    .finance-toolbar select {
-        width: 100%;
-    }
-
-    .finance-panel {
-        padding: 15px;
-        border-radius: 12px;
-        margin-bottom: 18px;
-    }
-
-    .panel-header {
-        align-items: stretch;
-    }
-
-    .panel-header h2 {
-        font-size: 18px;
-    }
-
-    .panel-header button {
-        width: 100%;
-    }
-
-    .finance-note {
-        padding: 16px;
-    }
-
-    .connection-status {
-        right: 10px;
-        bottom: 10px;
-        max-width: calc(100% - 20px);
-        font-size: 11px;
-    }
-
-    .main-footer {
-        padding: 15px 0;
-    }
-
-}
-
-/* ==========================================
-   TRES PETITS ECRANS
-========================================== */
-
-@media (max-width: 380px) {
-
-    .finance-banner h1 {
-        font-size: 20px;
-    }
-
-    .finance-stats {
-        gap: 8px;
-    }
-
-    .finance-stats .stat-card {
-        padding: 12px;
-    }
-
-    .finance-stats .stat-card p {
-        font-size: 19px;
-    }
-
-    .finance-panel {
-        padding: 12px;
-    }
-
-}
+});
