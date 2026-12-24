@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inscription vendeur - NOVATECH MARKETPLACE</title>
+
+    <meta name="description" content="Inscrivez-vous comme vendeur sur NOVATECH MARKETPLACE.">
+
+    <link rel="stylesheet" href="marketplace.css">
+
+    <style>
+        .seller-register {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .register-card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 35px rgba(0,0,0,.08);
+        }
+
+        .register-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-heading h1 {
+            color: #07152e;
+            margin-bottom: 12px;
+        }
+
+        .register-heading p {
+            color: #78869b;
+            line-height: 1.7;
+        }
+
+        .register-section {
+            margin-top: 30px;
+        }
+
+        .register-section h2 {
+            font-size: 18px;
+            color: #1769aa;
+            border-bottom: 1px solid #e5eaf1;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #26364c;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+            font: inherit;
+            outline: none;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #1769aa;
+            box-shadow: 0 0 0 3px rgba(23,105,170,.1);
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .register-info {
+            background: #eef5fc;
+            border-left: 4px solid #1769aa;
+            padding: 15px;
+            border-radius: 8px;
+            color: #29445f;
+            line-height: 1.6;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .register-conditions {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 25px;
+            line-height: 1.6;
+            font-size: 14px;
+            color: #39485c;
+        }
+
+        .register-conditions input {
+            margin-top: 5px;
+        }
+
+        .register-submit {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            background: #1769aa;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .register-submit:hover {
+            background: #07152e;
+        }
+
+        .register-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 9px;
+            line-height: 1.6;
+        }
+
+        .register-message.success {
+            display: block;
+            background: #e8f7ee;
+            color: #176438;
+        }
+
+        .register-message.error {
+            display: block;
+            background: #fff0f0;
+            color: #a12626;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media(max-width: 600px) {
+            .seller-register {
+                margin: 20px auto;
+                padding: 12px;
+            }
+
+            .register-card {
+                padding: 22px 16px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="market-header">
+    <div class="header-container">
+
+        <a href="index.html" class="brand">
+            <img src="../logo-novatech.png" alt="NOVATECH GROUP">
+
+            <div class="brand-text">
+                <strong>NOVATECH</strong>
+                <span>MARKETPLACE</span>
+            </div>
+        </a>
+
+        <a href="index.html" class="btn btn-outline">
+            Retour
+        </a>
+
+    </div>
+</header>
+
+<main>
+
+<section class="seller-register">
+
+    <div class="register-card">
+
+        <div class="register-heading">
+
+            <span class="hero-label">
+                ESPACE VENDEURS
+            </span>
+
+            <h1>Devenez vendeur NOVATECH</h1>
+
+            <p>
+                Rejoignez NOVATECH MARKETPLACE et développez
+                votre activité commerciale en République
+                Démocratique du Congo.
+            </p>
+
+        </div>
+
+        <form id="sellerRegisterForm">
+
+            <div class="register-section">
+
+                <h2>1. Type de vendeur</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label for="sellerType">
+                            Vous êtes *
+                        </label>
+
+                        <select id="sellerType" name="sellerType" required>
+                            <option value="">Choisir</option>
+                            <option value="particulier">Particulier</option>
+                            <option value="entreprise">Entreprise</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="register-section">
+
+                <h2>2. Informations personnelles</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="firstName">Prénom *</label>
+                        <input type="text" id="firstName"
+                               name="firstName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Nom *</label>
+                        <input type="text" id="lastName"
+                               name="lastName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sellerPhone">Téléphone *</label>
+                        <input type="tel" id="sellerPhone"
+                               name="sellerPhone"
+                               placeholder="+243..."
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sellerEmail">Adresse e-mail</label>
+                        <input type="email" id="sellerEmail"
+                               name="sellerEmail">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="register-section">
+
+                <h2>3. Informations commerciales</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label for="businessName">
+                            Nom du commerce ou de l'entreprise
+                        </label>
+
+                        <input type="text" id="businessName"
+                               name="businessName">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessCategory">
+                            Secteur d'activité *
+                        </label>
+
+                        <select id="businessCategory"
+                                name="businessCategory" required>
+
+                            <option value="">Choisir une catégorie</option>
+                            <option value="electronique">Téléphones et électronique</option>
+                            <option value="mode">Mode et habillement</option>
+                            <option value="immobilier">Immobilier</option>
+                            <option value="vehicules">Véhicules</option>
+                            <option value="mobilier">Maison et mobilier</option>
+                            <option value="equipements">Matériels et équipements</option>
+                            <option value="agriculture">Agriculture</option>
+                            <option value="autres">Autres activités</option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sellerCity">Ville *</label>
+
+                        <input type="text" id="sellerCity"
+                               name="sellerCity"
+                               placeholder="Ex : Kinshasa"
+                               required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="sellerAddress">Adresse *</label>
+
+                        <input type="text" id="sellerAddress"
+                               name="sellerAddress"
+                               placeholder="Commune, quartier, avenue..."
+                               required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="businessDescription">
+                            Présentez votre activité *
+                        </label>
+
+                        <textarea id="businessDescription"
+                                  name="businessDescription"
+                                  placeholder="Décrivez vos produits ou services..."
+                                  required></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="register-info">
+                <strong>Important :</strong>
+
+                Votre inscription ne signifie pas que votre
+                compte vendeur est automatiquement approuvé.
+
+                L'administration NOVATECH examinera votre dossier.
+                Vous pourrez publier vos annonces après validation.
+            </div>
+
+            <label class="register-conditions">
+
+                <input type="checkbox"
+                       id="acceptConditions"
+                       required>
+
+                <span>
+                    Je confirme l'exactitude des informations fournies
+                    et j'accepte les conditions d'utilisation de
+                    NOVATECH MARKETPLACE.
+                </span>
+
+            </label>
+
+            <button type="submit" class="register-submit">
+                Envoyer ma demande d'inscription
+            </button>
+
+            <div id="registerMessage"
+                 class="register-message"
+                 role="status"
+                 aria-live="polite"></div>
+
+        </form>
+
+        <a href="index.html" class="back-home">
+            ← Retour à NOVATECH MARKETPLACE
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="market-footer">
+    <div class="footer-bottom">
+        <p>
+            © 2026 NOVATECH GROUP - Tous droits réservés.
+        </p>
+        <p>NOVATECH MARKETPLACE | RDC</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const form = document.getElementById("sellerRegisterForm");
+    const sellerType = document.getElementById("sellerType");
+    const businessName = document.getElementById("businessName");
+    const message = document.getElementById("registerMessage");
+
+    sellerType.addEventListener("change", () => {
+
+        if (sellerType.value === "entreprise") {
+            businessName.required = true;
+        } else {
+            businessName.required = false;
+        }
+
+    });
+
+    form.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        message.className = "register-message success";
+
+        message.textContent =
+            "Votre formulaire est correctement rempli. " +
+            "L'enregistrement des demandes sera activé lors " +
+            "de la connexion à la base de données NOVATECH.";
+
+        message.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>
